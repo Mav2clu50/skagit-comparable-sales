@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.11 (December 24, 2026), fixes from the check of the live site
+
+- The sentence about land now says it may explain part of the difference only when it runs the same way as the prices. Otherwise it only states whether most of these homes have more or less land. The report follows the same rule.
+- The map has a legend when homes are colored by year built or quality.
+- Filters say market value, not assessed.
+- When an area is drawn, or the search is held to what is on the map, a short list says so and offers to clear it.
+- A home sold together with a parcel that is not next door now shows that sale and why it is not used.
+- Spanish: homes sold with other parcels read fully in Spanish in Compare and the report.
+- Reports no longer leave a blank where a parcel has no acreage on record.
+- No scores, limits, or picks changed.
+
+**Learned in review**
+
+- The land sentence was checked for whether it appeared, not for whether it was true. On 1,468 homes it appeared 256 times and pointed the wrong way 124 times. The test now checks the direction.
+
 ## 0.10 (December 24, 2026), first version on GitHub
 
 - Properties with 5 or more units show no comparables and point to the office.

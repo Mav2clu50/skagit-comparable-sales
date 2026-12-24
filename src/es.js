@@ -42,6 +42,9 @@ Preset: my changes|Ajuste: mis cambios
 Draw an area|Dibujar un área
 Drag around an area|Arrastre alrededor de un área
 Clear the area|Quitar el área
+Look past the edge of the map|Buscar más allá del borde del mapa
+Nothing close enough has sold in the area you drew.|No se ha vendido nada lo bastante parecido en el área que dibujó.
+Nothing close enough has sold on the map right now.|No se ha vendido nada lo bastante parecido en el mapa que ve ahora.
 Only what is on the map|Solo lo que está en el mapa
 Color homes by|Colorear casas por
 Assessed value per sq ft|Valor de mercado por pie²
@@ -109,8 +112,10 @@ It is below all of them.|Está por debajo de todas.
 There can be good reasons, such as condition or features not shown here.|Puede haber buenas razones, como el estado de la casa o características que no se ven aquí.
 If something looks off, call us.|Si algo no parece correcto, llámenos.
 We are glad to look at it with you.|Con gusto lo revisamos con usted.
-Keep land in mind: most of these homes sit on less land than this one, which explains part of any difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen menos terreno que esta, y eso explica parte de cualquier diferencia.
-Keep land in mind: most of these homes sit on more land than this one, which explains part of any difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen más terreno que esta, y eso explica parte de cualquier diferencia.
+Keep land in mind: most of these homes sit on less land than this one, which may explain part of the difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen menos terreno que esta, y eso puede explicar parte de la diferencia.
+Keep land in mind: most of these homes sit on less land than this one.|Tenga en cuenta el terreno: la mayoría de estas casas tienen menos terreno que esta.
+Keep land in mind: most of these homes sit on more land than this one, which may explain part of the difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen más terreno que esta, y eso puede explicar parte de la diferencia.
+Keep land in mind: most of these homes sit on more land than this one.|Tenga en cuenta el terreno: la mayoría de estas casas tienen más terreno que esta.
 These sales did not set your value.|Estas ventas no fijaron su valor.
 The office updates values with a yearly study of the sales in each neighborhood, not a handful of comparables.|La oficina actualiza los valores con un estudio anual de las ventas de cada vecindario, no con unas pocas comparables.
 Use these to see how the result lines up.|Úselas para ver si el resultado tiene sentido.
@@ -720,8 +725,10 @@ These sales did not set the value.|Estas ventas no fijaron el valor.
 The market value is about the same as the middle sale price.|El valor de mercado es casi igual al precio de venta mediano.
 It is above every sale here.|Está por encima de todas estas ventas.
 There can be good reasons, and we are glad to look at it with you.|Puede haber buenas razones, y con gusto lo revisamos con usted.
-Most of these homes have less land, which explains part of the difference.|La mayoría de estas casas tienen menos terreno, y eso explica parte de la diferencia.
-Most of these homes have more land, which explains part of the difference.|La mayoría de estas casas tienen más terreno, y eso explica parte de la diferencia.
+Most of these homes have less land, which may explain part of the difference.|La mayoría de estas casas tienen menos terreno, y eso puede explicar parte de la diferencia.
+Most of these homes have less land than this one.|La mayoría de estas casas tienen menos terreno que esta.
+Most of these homes have more land, which may explain part of the difference.|La mayoría de estas casas tienen más terreno, y eso puede explicar parte de la diferencia.
+Most of these homes have more land than this one.|La mayoría de estas casas tienen más terreno que esta.
 The rest are the closest matches outside it.|Las demás son las más parecidas fuera de él.
 Try a longer sale period.|Pruebe con un período de ventas más largo.
 To see more:|Para ver más:
@@ -951,8 +958,17 @@ is {#} parcels sold together: {*}.|son $1 parcelas vendidas juntas: $2.
 is {#} parcels compared as one property: {*}.|son $1 parcelas comparadas como una propiedad: $2.
 {*} (home, {*})|$1 (casa, $2)
 {*} (land, {*})|$1 (terreno, $2)
-{*} (land, )|$1 (terreno)
+{*} (home)|$1 (casa)
+{*} (land)|$1 (terreno)
 city {*}|ciudad $1
+Only {#} close enough in the area you drew.|Solo $1 lo bastante parecidas en el área que dibujó.
+Only {#} close enough on the map right now.|Solo $1 lo bastante parecidas en el mapa que ve ahora.
+This home sold {#} for {#}.|Esta casa se vendió el $1 por $2.
+That price also bought {#} other parcel that is not next door, so it is not the price of this home alone.|Ese precio también incluyó $1 parcela más que no está al lado, así que no es el precio de esta casa sola.
+That price also bought {#} other parcels that are not next door, so it is not the price of this home alone.|Ese precio también incluyó $1 parcelas más que no están al lado, así que no es el precio de esta casa sola.
+{#} market value|valor de mercado de $1
+parcels in the sale {#}|parcelas en la venta $1
+other living area on the property {#}|otra superficie habitable en la propiedad $1
 neighborhood {*}|vecindario $1
 property type {*}|tipo de propiedad $1
 building style {*}|estilo de la casa $1
