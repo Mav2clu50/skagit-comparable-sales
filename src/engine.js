@@ -1,0 +1,155 @@
+/* ===== Matching engine: pure functions, no page access ===== */
+const QN=["","Low","Fair","Average","Good","Very good","Excellent"];
+const DAY=864e5, MI=5280;
+const DEF={
+  weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
+  limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,big:false,far:10},
+  curve:{sizeZero:35,sizeTotal:30,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:2,viewMiss:30,viewDiff:60,unitMiss:10},
+  lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:2.5,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
+  screen:{low:50,high:200,minPrice:1000,built:true},
+  count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, valueDate:"2026-01-01", per:"36", where:"auto",
+  /* each inspection cycle starts from the county standard. Only what is listed here is different */
+  cycles:{2:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},6:{lean_size:2.7,lean_qual:11,lean_cond:4.5,lean_lot:7,lean_site:0,lean_gar:1,lean_bath:1,lean_view:5}}
+};
+const CYCLES={1:"Burlington",2:"La Conner and Conway",3:"Anacortes",4:"Sedro Woolley",5:"Concrete and Darrington",6:"Mount Vernon"},CYR={Burlington:1,"La Conner":2,Conway:2,Anacortes:3,"Sedro Woolley":4,Hamilton:4,Lyman:4,Concrete:5,Darrington:5,"Mount Vernon":6},cyOf=p=>p&&CYR[p.reg]||0;
+/* the rules for one property: county standard, then its cycle, then anything loosened for this search */
+function eff(cfg,s){ const o=cfg.cycles&&cfg.cycles[cyOf(s)],l=cfg.loose; if(!o&&!l) return cfg; const c={...cfg,weights:{...cfg.weights},limits:{...cfg.limits},curve:{...cfg.curve},lean:{...cfg.lean}}; for(const k in o||{}){ const i=k.indexOf("_"),g=k.slice(0,i); if(c[g]) c[g][k.slice(i+1)]=o[k]; } if(l) Object.assign(c.limits,l); return c; }
+const BIG="Multifamily 5 or more",DUO="2 to 4 units",unitsOf=p=>p.use===DUO?p.un||homesOf(p):homesOf(p),unitDiff=(s,c)=>(s.use===DUO||s.hm>1||c.hm>1)&&!(s.pk||c.pk)&&unitsOf(s)!==unitsOf(c);
+/* far: past the distance limit, or in another area when there is no map location */
+const farOff=(s,c,mi)=>{ if(s.nb&&s.nb===c.nb) return false; const d=dist(s,c); return d===null?s.reg!==c.reg:d>mi*MI; };
+const FACT=[["size","Living area"],["location","Location"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
+const clamp=v=>Math.max(0,Math.min(1,v));
+const has=v=>v!==null&&v!==undefined&&v!=="";
+const dist=(a,b)=>has(a.x)&&has(b.x)?Math.hypot(a.x-b.x,a.y-b.y):null;
+function styleKey(s){ // stories, basement, family
+  s=String(s||"").toUpperCase().trim();
+  if(!s) return null;
+  if(/^(SW|DW|TW|PM|PARK|MOD)/.test(s)) return {f:"mh",st:1,b:0,s};
+  if(/^(C|C\d|CA|CB|CC|CD)$/.test(s)) return {f:"condo",st:1,b:0,s};
+  if(/^(TH|DX|TX|FX|DUP|TRI$)/.test(s)) return {f:"attached",st:2,b:0,s};
+  if(/^(SE|S|B|TL|SL)$/.test(s)) return {f:"house",st:1.5,b:1,s};
+  const m=s.match(/^(\d(?:\.5)?)/);
+  return {f:"house",st:m?+m[1]:1,b:/B/.test(s)?1:0,s};
+}
+function simStyle(a,b,K=DEF.curve){
+  const p=styleKey(a),q=styleKey(b); if(!p||!q) return null;
+  if(p.s===q.s) return 1;
+  if(p.f!==q.f) return 0;
+  return clamp(1-K.storyDrop/100*Math.abs(p.st-q.st)-(p.b!==q.b?K.bsmtDrop/100:0)-(p.b&&q.b?0.1:0));
+}
+/* a view that is not noted is unknown, not "no view", so two homes with nothing noted leave this item out */
+function simView(a,b,K=DEF.curve){ const k=v=>has(v)&&v!=="None",A=k(a),B=k(b); if(!A&&!B) return a==="None"&&b==="None"?1:null; if(A!==B) return K.viewMiss/100; const t=v=>v.split(",")[0],l=v=>/limited/.test(v); return (t(a)===t(b)?1:K.viewDiff/100)-(l(a)!==l(b)?.25:0); }
+/* inside one neighborhood the land table says it best: the same home site base is the same kind of site. Across neighborhoods, compare the views */
+function simSite(s,c,K=DEF.curve){ if(s.lb&&c.lb&&s.nb&&s.nb===c.nb&&s.lm===c.lm){ const t=clamp(1-Math.log(Math.max(s.lb,c.lb)/Math.min(s.lb,c.lb))/Math.log(K.siteZero)); const v=simView(s.view,c.view,K); return v===null||s.vt||c.vt?t:.6*t+.4*v; } return simView(s.view,c.view,K); }
+const onWater=p=>p.wf===1;
+function ageOf(p,m=.5){ if(has(p.yb)&&has(p.eyb)) return p.yb*(1-m)+p.eyb*m; return has(p.yb)?p.yb:(has(p.eyb)?p.eyb:null); }
+/* each factor returns 0 to 1, or null when either side is missing */
+function factors(s,c,cfg){
+  const f={},K=cfg.curve||DEF.curve,pt=K.sizeTotal/100;
+  const pc=(a,b)=>clamp(1-Math.abs(b-a)/a/(K.sizeZero/100));
+  f.size=has(s.sf)&&has(c.sf)&&s.sf>0?(has(s.tsf)&&has(c.tsf)?(1-pt)*pc(s.sf,c.sf)+pt*pc(s.tsf,c.tsf):pc(s.sf,c.sf)):null;
+  const d=dist(s,c),rt=K.regTop/100,ot=K.outTop/100;
+  if(s.nb&&s.nb===c.nb) f.location=1-K.mileDrop/100*clamp((d===null?0:d)/MI);
+  else if(s.reg&&s.reg===c.reg) f.location=rt-(rt-Math.min(rt,ot))*clamp((d===null?MI*2:d)/(K.regMiles*MI));
+  else f.location=ot-ot*clamp((d===null?MI*10:d)/(2*K.regMiles*MI));
+  f.quality=has(s.q)&&has(c.q)?clamp(1-K.qualStep/100*Math.abs(s.q-c.q)):null;
+  f.condition=has(s.cd)&&has(c.cd)?clamp(1-K.condStep/100*Math.abs(s.cd-c.cd)):null;
+  const a=ageOf(s,K.ageEff/100),b=ageOf(c,K.ageEff/100);
+  f.age=a!==null&&b!==null?clamp(1-Math.abs(a-b)/K.ageZero):null;
+  f.style=simStyle(s.style,c.style,K);
+  f.lot=s.lot>0&&c.lot>0?clamp(1-Math.log(Math.max(s.lot,c.lot)/Math.min(s.lot,c.lot))/Math.log(K.lotZero)):null;
+  f.date=clamp(1-Math.abs(c.sale.t-Date.parse(cfg.valueDate))/DAY/30.4375/K.dateZero);
+  f.view=simSite(s,c,K);
+  return f;
+}
+function score(s,c,cfg){
+  const f=factors(s,c,cfg); let n=0,w=0,all=0; const miss=[];
+  for(const [k] of FACT){ const wt=+cfg.weights[k]||0; if(f[k]===undefined) continue; all+=wt; if(f[k]===null){ if(wt) miss.push(k); continue;} n+=wt*f[k]; w+=wt; }
+  const q=unitDiff(s,c)?(cfg.curve||DEF.curve).unitMiss||0:0; return {score:w?Math.max(0,100*n/w-q):0,f,miss,known:all?w/all:0};
+}
+const own=p=>p.hm||(p.sf>0?1:0),homesOf=p=>p.pk?p.pk.homes:own(p),idsOf=p=>p.pk?p.pk.ids:[p.id];
+/* hard limits, in the order they are reported. Returns the first one failed, or "" */
+const GATES=[
+  ["self","The home being compared",()=>true],
+  ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok],
+  ["multi","Sold with other parcels",(s,c,L,m)=>m==="av"||!c.pk||L.multi],
+  ["after","Sold after the valuation date",(s,c,L,m,v)=>L.after!==false||!(v&&c.sale.t>=Date.parse(v)+DAY)],
+  ["apart","Sold with land that is not next door",(s,c,L,m)=>m==="av"||!c.pk||c.pk.touch!==false],
+  ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
+  ["use","Different property type",(s,c,L)=>L.sameUse===false||s.use===c.use],
+  ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)],
+  ["size","Living area too different",(s,c,L)=>!(s.sf>0)||(c.sf>0&&Math.abs(c.sf-s.sf)/s.sf<=L.sizePct/100+1e-9)],
+  ["age","Year built too different",(s,c,L)=>!has(s.yb)||(has(c.yb)&&Math.abs(c.yb-s.yb)<=L.ageYrs)],
+  ["quality","Quality too different",(s,c,L)=>!has(s.q)||!has(c.q)||Math.abs(c.q-s.q)<=L.qualSteps],
+  ["condition","Condition too different",(s,c,L)=>!has(s.cd)||!has(c.cd)||Math.abs(c.cd-s.cd)<=L.condSteps],
+  ["lot","Lot size too different",(s,c,L)=>!(s.lot>0)||!(c.lot>0)||Math.max(s.lot,c.lot)/Math.min(s.lot,c.lot)<=L.lotX+1e-9]
+];
+function gate(s,c,L,m,v){ if(s.id===c.id||((s.pk||c.pk)&&idsOf(s).some(i=>idsOf(c).includes(i)))) return "self"; for(const [k,,t] of GATES) if(!t(s,c,L,m,v)) return k; return ""; }
+/* ranks the pool. where: auto, nb, reg, all */
+function rank(s,pool,cfg,where){
+  if(s.use===BIG&&!cfg.limits.big) pool=pool.filter(c=>idsOf(c).some(i=>idsOf(s).includes(i)));
+  const out={fail:{},total:pool.length,used:"",tried:[],list:[],low:0,s,wide:[]};
+  const pass=[];
+  const same=c=>idsOf(c).length===idsOf(s).length&&idsOf(c).every(i=>idsOf(s).includes(i)); out.own=null;
+  for(const c of pool){ const g=gate(s,c,cfg.limits,cfg.mode,cfg.valueDate); if(g==="self"&&cfg.ownFirst!==false&&c.sale&&c.sale.ok&&same(c)&&(cfg.limits.after!==false||c.sale.t<Date.parse(cfg.valueDate)+DAY)){ const o={...c,ownSale:1}; out.own=Object.assign({c:o,own:1},score(s,o,cfg)); } if(g) out.fail[g]=(out.fail[g]||0)+1; else pass.push(c); }
+  out.passed=pass.length;
+  const area={nb:c=>s.nb&&c.nb===s.nb,reg:c=>s.reg&&c.reg===s.reg,all:()=>true};
+  const good=k=>pass.filter(area[k]).map(c=>Object.assign({c},score(s,c,cfg)));
+  const steps=where==="auto"?["nb","reg","all"]:[where];
+  for(const k of steps){
+    out.list=good(k); out.used=k;
+    const n=out.list.filter(r=>Math.round(r.score)>=cfg.minScore).length; out.tried.push([k,n]);
+    if(n>=(cfg.count||5)) break;
+  }
+  out.list.sort((a,b)=>b.score-a.score||(b.c.sale?b.c.sale.t:0)-(a.c.sale?a.c.sale.t:0)||(a.c.id<b.c.id?-1:1));
+  if(where==="auto"&&out.used!=="all"){ const n=new Set(out.list.map(r=>r.c)); out.wide=pass.filter(c=>!n.has(c)).map(c=>Object.assign({c,far:1},score(s,c,cfg))).filter(r=>Math.round(r.score)>=cfg.minScore).sort((a,b)=>b.score-a.score||(a.c.id<b.c.id?-1:1)); }
+  out.low=out.list.filter(r=>Math.round(r.score)<cfg.minScore).length;
+  return out;
+}
+/* the home's own sale leads when it sold inside the sales window. Then the highest scores, the same neighborhood first.
+   If every sale is on one side of the market value, the last one gives way to the best match on the other side. The limits and the lowest score still apply */
+function top5(r,cfg,skip){ const s=r.s,gone=x=>skip&&skip.has(x.c.id),ok=l=>l.filter(x=>Math.round(x.score)>=cfg.minScore&&!gone(x)),nbd=x=>r.s&&r.s.nb&&x.c.nb===r.s.nb,A0=ok(r.list),mi=cfg.limits.far||1e9,rk=x=>(unitDiff(s,x.c)?4:0)+(farOff(s,x.c,mi)?2:0)+(cfg.nbFirst&&!nbd(x)?1:0),by=L=>L.map((x,i)=>[rk(x),i,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(q=>q[2]),W0=by(ok(r.wide||[])),A=by(s&&(s.use===DUO||s.hm>1)&&!s.pk?[...A0,...W0]:A0),own=r.own&&!gone(r.own)?[r.own]:[],_=r.ln=null,N=cfg.count||5,m=N-own.length,out=[...own,...A.slice(0,m)]; r.br=null; if(!s||!out.length) return out; if(!cfg.bracket||!(s.av>0)) return sides(r,cfg,out,own,A,W0,null);
+  const v=x=>x.c.sale.price,up=x=>v(x)>=s.av,dn=x=>v(x)<=s.av,miss=!out.some(up)?"up":!out.some(dn)?"dn":""; r.br={miss,alt:null}; const K=[up,dn]; if(!miss) return sides(r,cfg,out,own,A,W0,K);
+  const f=miss==="up"?up:dn,x=A.slice(m).find(f)||W0.find(f); if(!x) return sides(r,cfg,out,own,A,W0,K); r.br={miss:"",side:miss,alt:x.c.id}; return sides(r,cfg,[...out.slice(0,Math.max(own.length,Math.min(out.length,N-1))),x],own,A,W0,K); }
+/* then, when it can, at least one more desirable and one less desirable sale. It never undoes the price balance, never drops the home's own sale, and never gives up more than cfg.giveUp points of similarity on the sale it swaps out */
+function sides(r,cfg,out,own,A,W0,K){ if(cfg.both===false) return out; const s=r.s,N=cfg.count||5,D=new Map(),d=x=>{ if(own.includes(x)) return 0; let v=D.get(x); if(v===undefined){ const l=lean(s,x.c,cfg.lean); D.set(x,v=l?l.d:0); } return v; },L={miss:[],add:{}},want=[x=>d(x)===1,x=>d(x)===-1],keep=(K||[]).filter(f=>out.some(f));
+  for(const [i,f] of want.entries()){ if(out.some(f)){ keep.push(f); continue; } const has_=x=>out.includes(x),pool=[...A,...W0].filter(x=>!has_(x)&&f(x)); let done=false;
+    for(const x of pool){ if(out.length<N){ out=[...out,x]; done=true; } else for(let j=out.length-1;j>=own.length&&!done;j--){ const y=out[j],n=[...out.slice(0,j),...out.slice(j+1),x]; if(y.score-x.score<=(cfg.giveUp??15)&&keep.every(k=>n.some(k))){ if(r.br&&r.br.alt===y.c.id) r.br.alt=null; out=n; done=true; } } if(done){ L.add[x.c.id]=i?-1:1; keep.push(f); break; } }
+    if(!done) L.miss.push(i?-1:1); }
+  r.ln=L; return out; }
+const median=a=>{ if(!a.length) return null; const b=[...a].sort((x,y)=>x-y),m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2; };
+
+/* ===== Sales of several parcels ===== */
+function gapAt(a,b){ if(!a.poly||!b.poly) return null; let m=1/0,at=null; for(const [P,Q] of [[a.poly,b.poly],[b.poly,a.poly]]) for(const p of P) for(let i=0;i<Q.length;i++){ const A=Q[i],B=Q[(i+1)%Q.length],x=B[0]-A[0],y=B[1]-A[1],l=x*x+y*y,t=l?clamp(((p[0]-A[0])*x+(p[1]-A[1])*y)/l):0,qx=A[0]+t*x,qy=A[1]+t*y,d=Math.hypot(p[0]-qx,p[1]-qy); if(d<m){ m=d; at=[(p[0]+qx)/2,(p[1]+qy)/2]; } } return {d:m,at}; }
+const inside=(x,y,P)=>{ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [a,b]=P[i],[d,e]=P[j]; if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a) c=!c; } return c; };
+let LAND=[],LG=null; /* every parcel, to see whether someone else's land sits in between */
+function landAt(x,y,skip){ if(!LG){ LG=new Map(); LAND.forEach(p=>{ if(!p.poly) return; let a=1/0,b=1/0,c=-1/0,d=-1/0; for(const z of p.poly){ if(z[0]<a) a=z[0]; if(z[0]>c) c=z[0]; if(z[1]<b) b=z[1]; if(z[1]>d) d=z[1]; } for(let i=Math.floor(a/1000);i<=Math.floor(c/1000);i++) for(let j=Math.floor(b/1000);j<=Math.floor(d/1000);j++){ const k=i*100000+j,g=LG.get(k); if(g) g.push(p); else LG.set(k,[p]); } }); } const g=LG.get(Math.floor(x/1000)*100000+Math.floor(y/1000)); return !!g&&g.some(p=>!skip.includes(p.id)&&inside(x,y,p.poly)); }
+/* next door: touching, or up to 80 feet apart with no other parcel in between, such as straight across a street */
+function nextDoor(a,b){ const g=gapAt(a,b); if(!g||g.d>NEXT) return false; return g.d<=3||!landAt(g.at[0],g.at[1],[a.id,b.id]); }
+const NEXT=80;
+/* one property made of several parcels. The home comes from the parcel that has it, land and value are added up */
+function combine(ps,sale){
+  const m=[...ps].sort((a,b)=>(b.tsf||0)-(a.tsf||0)||(b.av||0)-(a.av||0)||(b.lot||0)-(a.lot||0)||(a.id<b.id?-1:1))[0],o=[m,...ps.filter(p=>p!==m)],sum=k=>{ const v=o.map(p=>p[k]).filter(has); return v.length?v.reduce((a,b)=>a+b,0):null; },homes=o.reduce((n,p)=>n+own(p),0),u={...m,lot:sum("lot"),av:sum("av")};
+  if(o.filter(p=>p.sf>0).length>1) for(const k of ["sf","tsf","bsf","ubs","bd","ba","gar","porch"]) u[k]=sum(k);
+  let tv; const calc=()=>{ if(o.some(p=>!p.poly)) return null; const seen=[o[0]],left=o.slice(1); let go=true; while(go&&left.length){ go=false; for(let i=left.length-1;i>=0;i--) if(seen.some(s=>nextDoor(s,left[i]))){ seen.push(...left.splice(i,1)); go=true; } } return !left.length; };
+  u.pk={ids:o.map(p=>p.id),n:o.length,homes,parts:o,get touch(){ return tv===undefined?tv=calc():tv; }}; if(sale) u.sale=sale; return u; }
+/* finds sales recorded on more than one parcel. Excise number first; without one, same date, price and deed */
+function linkSales(P){ LAND=P; LG=null; const G=new Map(),st={packs:0,parcels:0,guess:0,odd:0}; for(const p of P){ p.sales=(p.sales||[]).filter(Boolean).sort((a,b)=>b.t-a.t); for(const s of p.sales){ const k=s.exc?"e"+s.exc:"g"+s.t+"|"+s.price+"|"+(s.deed||""); let g=G.get(k); if(!g) G.set(k,g=[]); if(!g.some(x=>x[0]===p)) g.push([p,s]); } }
+  for(const [k,g] of G){ if(g.length<2) continue; const guess=k[0]==="g",ps=g.map(x=>x[0]);
+    if(guess&&(ps.filter(p=>p.sf>0).length>1||g.length>12)){ st.odd+=g.length; g.forEach(([,s])=>{ if(s.ok){ s.ok=false; s.why="Same date and price as another home, so it may be one sale of several"; } }); continue; }
+    const s={...g[0][1],ok:g.every(x=>x[1].ok),why:(g.find(x=>!x[1].ok)||g[0])[1].why,guess}; s.u=combine(ps,s); s.pk=s.u.pk; g.forEach(([p,old])=>{ p.sales[p.sales.indexOf(old)]=s; }); st.packs++; st.parcels+=g.length; if(guess) st.guess++; }
+  for(const p of P) p.sale=p.sales[0]||undefined; return st; }
+/* with no office sales codes, prices that make no sense against the property as it stands now are set aside. Can be run again after a setting changes */
+function screen(P,Q=DEF.screen){ let n=0; const rec=Date.now()-3*365.25*DAY,seen=new Set(); for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); if(s.ok0===undefined){ s.ok0=s.ok; s.why0=s.why; } s.ok=s.ok0; s.why=s.why0; if(!s.ok||s.src!=="deed") continue; const u=s.pk?s.u:p,r=u.av?s.price/u.av*100:null; let w=""; if(Q.built&&u.yb&&u.yb>new Date(s.t).getUTCFullYear()) w="The home was built after this sale"; else if(s.price<Q.minPrice) w="The price is below the lowest price that counts"; else if(r!==null&&(r<Q.low||r>Q.high)) w=`Price is far ${r<Q.low?"below":"above"} the market value, so the office should confirm it`; if(w){ s.ok=false; s.why=w; if(s.t>rec) n++; } } return n; }
+/* which way a sale leans against the subject. Strengths are percent of price, fitted on Skagit sales. This only sorts a sale into more, about as, or less desirable. It never changes a price */
+function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFinite(v)) seen++; if(isFinite(v)&&Math.abs(v)>1e-9) w.push([k,v,v>0?up:dn]); },ln=(a,b)=>Math.log(b/a),g=p=>Math.log(1+p/100),A=s.tsf||s.sf,B=c.tsf||c.sf;
+  if(A>0&&B>0){ const k=g(L.size)/Math.log(1.1),a=s.sf>0?s.sf:A,b=c.sf>0?c.sf:B,p=Math.round(Math.abs(b-a)/a*100),x=A-a>1,y=B-b>1; ad("size",k*ln(a,b),p+"% larger",p+"% smaller"); /* above ground and finished basement are named apart, and add up to total living area */ ad("bsmt",k*(ln(A,B)-ln(a,b)),x?"More finished basement":"Has a finished basement",y?"Less finished basement":"No finished basement"); }
+  if(s.q&&c.q) ad("qual",g(L.qual)*(c.q-s.q),"Higher quality","Lower quality"); if(s.cd&&c.cd) ad("cond",g(L.cond)*(c.cd-s.cd),"Better condition","Worse condition");
+  const y=p=>p.eyb||p.yb; if(y(s)&&y(c)){ const d=y(c)-y(s),r=s.yb&&c.yb?c.yb-s.yb:0,o=Math.abs(r)>=3&&r*d>0; ad("age",g(L.age)*d/10,o?Math.abs(r)+" years newer":"Newer effective year",o?Math.abs(r)+" years older":"Older effective year"); }
+  if(unitDiff(s,c)){ const a=unitsOf(s),b=unitsOf(c); if(a>0&&b>0) s.use===DUO?ad("units",g(L.units)/Math.log(2)*ln(a,b),"More units","Fewer units"):ad("second",g(L.second)*(b-a),"Has another home on it","No second unit"); }
+  if(s.lot>0&&c.lot>0) ad("lot",g(L.lot)/Math.log(2)*ln(s.lot,c.lot),"More land","Less land");
+  if(s.lb&&c.lb&&s.lm===c.lm) ad("site",g(L.site)/Math.log(1.1)*ln(s.lb,c.lb),"Better home site","Lesser home site");
+  if(!(s.nb===c.nb&&s.lb&&c.lb&&s.lm===c.lm)) ad("water",g(L.water)*((c.wf===1)-(s.wf===1)),"On the water","Not on the water");
+  if(s.view&&c.view) ad("view",g(L.view)*((c.view!=="None")-(s.view!=="None")),"Has a view","No view");
+  if(A>0&&B>0){ ad("gar",g(L.gar)*((c.gar>0)-(s.gar>0)),"Has a garage","No garage"); if(s.ba&&c.ba) ad("bath",g(L.bath)*(c.ba-s.ba),"More baths","Fewer baths"); }
+  if(!seen||!(A>0&&B>0||s.lot>0&&c.lot>0)) return null; const t=w.reduce((x,q)=>x+q[1],0),b=g(L.band),d=t>b?1:t<-b?-1:0; return {t,d,why:w.filter(q=>(d===0||q[1]*d>0)&&Math.abs(q[1])>=.01).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).map(q=>q[2])}; }

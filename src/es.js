@@ -1,0 +1,1013 @@
+/* ===== Spanish wording. Left side is the English on the page ===== */
+const ES=Object.fromEntries(`
+Office view|Vista de oficina
+Public view|Vista pública
+View|Vista
+View.|Vista.
+Larger text|Texto más grande
+Skagit County Assessor|Evaluador del Condado de Skagit
+Skagit County Assessor,|Evaluador del Condado de Skagit,
+Skagit County Assessor, (360) 416-1780.|Evaluador del Condado de Skagit, (360) 416-1780.
+Skagit County seal|Sello del Condado de Skagit
+Comparable Sales|Ventas comparables
+Comparable assessments|Valores tasados comparables
+How Do I?|¿Cómo hago...?
+Address or parcel number|Dirección o número de parcela
+Clear the home you picked|Quitar la casa elegida
+Load county data|Cargar datos del condado
+Search controls|Controles de búsqueda
+Search area|Área de búsqueda
+Sale dates|Fechas de venta
+What to compare|Qué comparar
+Preset|Ajuste guardado
+Presets|Los ajustes guardados
+Top 5 comparables.|Las 5 mejores comparables.
+Back to all matches|Volver a todas
+Filters|Filtros
+Settings|Ajustes
+Reset|Restablecer
+Compare sales|Comparar ventas
+Compare assessments|Comparar valores tasados
+Area: closest first|Área: lo más cercano
+Same neighborhood only|Solo el mismo vecindario
+Same region only|Solo la misma región
+Whole county|Todo el condado
+Any sale date|Cualquier fecha de venta
+Custom dates|Fechas a su elección
+Preset: standard match|Ajuste: normal
+Preset: tight match|Ajuste: estricto
+Preset: wide search|Ajuste: amplio
+Preset: current county website|Ajuste: sitio web actual del condado
+Preset: my changes|Ajuste: mis cambios
+Draw an area|Dibujar un área
+Drag around an area|Arrastre alrededor de un área
+Clear the area|Quitar el área
+Only what is on the map|Solo lo que está en el mapa
+Color homes by|Colorear casas por
+Assessed value per sq ft|Valor de mercado por pie²
+Zoom in|Acercar
+Zoom out|Alejar
+Show everything|Mostrar todo
+Switch the map between light and dark|Cambiar el mapa entre claro y oscuro
+Light or dark map|Mapa claro u oscuro
+Show a bigger map or list|Agrandar el mapa o la lista
+Show the map|Mostrar el mapa
+Map|Mapa
+Results|Resultados
+Map of homes and sales. Use arrow keys to move, plus and minus to zoom.|Mapa de casas y ventas. Use las flechas para moverse, y más o menos para acercar o alejar.
+This home|Esta casa
+This home:|Esta casa:
+Very similar|Muy parecida
+Similar|Parecida
+Somewhat similar|Algo parecida
+Weak match|Poco parecida
+Sale|Venta
+Home|Casa
+Prototype. Homes and sales are made up.|Prototipo. Las casas y ventas son inventadas.
+Prototype. Sales are screened by rules and not yet confirmed by the office.|Prototipo. Las ventas se filtran con reglas y la oficina aún no las ha confirmado.
+Looking here never changes your value.|Buscar aquí nunca cambia su valor.
+Sales are not yet confirmed by the office.|La oficina aún no ha confirmado las ventas.
+Sales use the office's codes.|Las ventas usan los códigos de la oficina.
+Loading Skagit homes|Cargando casas de Skagit
+Loading Skagit homes. This takes a few seconds.|Cargando casas de Skagit. Tarda unos segundos.
+This takes a few seconds.|Tarda unos segundos.
+See what similar homes sold for|Vea en cuánto se vendieron casas parecidas
+Look up a home and get its closest comparable sales, explained in plain words.|Busque una casa y vea sus ventas comparables más parecidas, explicadas con palabras sencillas.
+Try an example home|Probar con una casa de ejemplo
+Search for a home|Buscar una casa
+Show me around|Muéstreme cómo funciona
+Find a home.|Busque una casa.
+Type an address or parcel number, or tap a home on the map.|Escriba una dirección o un número de parcela, o toque una casa en el mapa.
+Press Top 5 comparables.|Presione Las 5 mejores comparables.
+You get the five closest sales, never a poor match just to fill the list.|Verá las cinco ventas más parecidas, nunca una mala comparación solo para llenar la lista.
+Compare and save.|Compare y guarde.
+See them side by side, then save a report or Excel file.|Véalas lado a lado y guarde un informe o un archivo de Excel.
+Or try one of these|O pruebe una de estas
+Home on several parcels|Casa en varias parcelas
+Waterfront home|Casa frente al agua
+The home you picked|La casa que eligió
+sq ft|pies²
+sq ft lot|pies² de terreno
+acres lot|acres de terreno
+bed|hab.
+bath|baño
+baths|baños
+Built|Construida en
+Assessed at|Valor de mercado:
+assessed|tasada
+Sold|Vendida
+This home is not on the map file.|Esta casa no está en el mapa.
+Show the top 5 comparables|Mostrar las 5 mejores comparables
+Good news: these are strong matches|Buenas noticias: son buenas comparaciones
+These are strong matches|Son buenas comparaciones
+Good matches, with some differences|Buenas comparaciones, con algunas diferencias
+Good matches on the home, with less land|Buenas comparaciones de la casa, con menos terreno
+Good matches on the home, with more land|Buenas comparaciones de la casa, con más terreno
+One close match so far|Una casa muy parecida hasta ahora
+It is above all of them.|Está por encima de todas.
+It is below all of them.|Está por debajo de todas.
+There can be good reasons, such as condition or features not shown here.|Puede haber buenas razones, como el estado de la casa o características que no se ven aquí.
+If something looks off, call us.|Si algo no parece correcto, llámenos.
+We are glad to look at it with you.|Con gusto lo revisamos con usted.
+Keep land in mind: most of these homes sit on less land than this one, which explains part of any difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen menos terreno que esta, y eso explica parte de cualquier diferencia.
+Keep land in mind: most of these homes sit on more land than this one, which explains part of any difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen más terreno que esta, y eso explica parte de cualquier diferencia.
+These sales did not set your value.|Estas ventas no fijaron su valor.
+The office updates values with a yearly study of the sales in each neighborhood, not a handful of comparables.|La oficina actualiza los valores con un estudio anual de las ventas de cada vecindario, no con unas pocas comparables.
+Use these to see how the result lines up.|Úselas para ver si el resultado tiene sentido.
+More desirable|Más deseable
+About as desirable|Igual de deseable
+Less desirable|Menos deseable
+More or less desirable|Más o menos deseable
+Compared with this home|En comparación con esta casa
+Very little difference|Muy poca diferencia
+Newer effective year|Año efectivo más reciente
+Older effective year|Año efectivo más antiguo
+Better home site|Mejor terreno para la casa
+Lesser home site|Terreno para la casa menos bueno
+On the water|Frente al agua
+Has a garage|Tiene garaje
+No garage|Sin garaje
+More baths|Más baños
+More finished basement|Más sótano terminado
+Less finished basement|Menos sótano terminado
+Has a finished basement|Tiene sótano terminado
+No finished basement|Sin sótano terminado
+Fewer baths|Menos baños
+The market value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor de mercado es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
+Similar tells you how close a sale is. This tells you which way it leans. We look at size, quality, condition, age, land, home site, and view, and weigh each one by how much it has mattered in Skagit sales. The price a home sold for is not part of this, and nothing here changes a price.|La similitud le dice qué tan parecida es una venta. Esto le dice hacia qué lado se inclina. Miramos el tamaño, la calidad, la condición, la edad, el terreno, el lugar de la casa y la vista, y damos a cada cosa el peso que ha tenido en las ventas de Skagit. El precio de venta no cuenta en esto, y nada de esto cambia un precio.
+The slider runs from the lowest price to the highest. Sales near the top are more desirable than this home, and sales near the bottom are less desirable.|La línea va del precio más bajo al más alto. Las ventas de arriba son más deseables que esta casa, y las de abajo son menos deseables.
+Middle sale price|Precio mediano
+Middle assessment|Valor tasado mediano
+Compare side by side|Comparar lado a lado
+Side by side|Lado a lado
+Report|Informe
+Excel|Excel
+CSV|CSV
+Nothing close enough has sold yet.|Todavía no se ha vendido nada lo bastante parecido.
+Only one sale is close enough.|Solo una venta es lo bastante parecida.
+Weaker matches are left out on purpose.|Las comparaciones débiles se dejan fuera a propósito.
+You can widen the search:|Puede ampliar la búsqueda:
+You can also try the wide search preset.|También puede probar la búsqueda amplia.
+Call us and we will help you look further.|Llámenos y le ayudamos a seguir buscando.
+Use the wide search|Usar la búsqueda amplia
+finds a full five|encuentra las cinco
+Include older sales|Incluir ventas más antiguas
+Look beyond this area|Buscar fuera de esta área
+Clear my filters|Quitar mis filtros
+Allow bigger differences in land|Permitir más diferencia de terreno
+Allow one more step of quality|Permitir un nivel más de diferencia en calidad
+Allow one more step of condition|Permitir un nivel más de diferencia en estado
+Something look wrong about this home?|¿Hay algo incorrecto sobre esta casa?
+How were these picked?|¿Cómo se eligieron?
+Sort|Ordenar
+Best match|Más parecidas
+Newest sale|Venta más reciente
+Lowest price|Precio más bajo
+Highest price|Precio más alto
+Closest|Más cercanas
+Price per sq ft|Precio por pie²
+Largest|Más grandes
+Fewer than five good matches in the same neighborhood, so this looks across the same region.|Hay menos de cinco buenas comparaciones en el mismo vecindario, así que se busca en toda la región.
+Fewer than five good matches in the same neighborhood, so this looks across the whole county.|Hay menos de cinco buenas comparaciones en el mismo vecindario, así que se busca en todo el condado.
+No sales fit these choices.|Ninguna venta cumple con lo que eligió.
+No homes fit these choices.|Ninguna casa cumple con lo que eligió.
+Press Reset to start fresh, or choose a longer sale period.|Presione Restablecer para empezar de nuevo, o elija un período de ventas más largo.
+Show more|Mostrar más
+Questions? We are happy to help.|¿Preguntas? Con gusto le ayudamos.
+AI helped write the code for this tool.|La inteligencia artificial ayudó a escribir el código de esta herramienta.
+The scores and figures come from fixed formulas, not from AI.|Los puntajes y las cifras salen de fórmulas fijas, no de la inteligencia artificial.
+The results are not an official determination; the county assessor makes the official determination of assessed value.|Los resultados no son una determinación oficial; el evaluador del condado hace la determinación oficial del valor tasado.
+Data from the Skagit County Assessor and Skagit County GIS.|Datos del Evaluador del Condado de Skagit y del departamento GIS del Condado de Skagit.
+Details|Detalles
+Show on map|Ver en el mapa
+Swap for the next match|Cambiar por la siguiente
+Add to comparison|Agregar a la comparación
+Remove from comparison|Quitar de la comparación
+Find comparables for this home|Buscar comparables para esta casa
+Find comparables|Buscar comparables
+Add to the home I picked|Agregar a la casa que elegí
+Close|Cerrar
+No market value on file|Sin valor de mercado registrado
+No street address|Sin dirección
+It may have been fixed up in between.|Es posible que la hayan remodelado entre una venta y otra.
+Same size|Mismo tamaño
+Within a block or two|A una o dos cuadras
+Different neighborhood|Otro vecindario
+More land|Más terreno
+Less land|Menos terreno
+Similar land|Terreno parecido
+Same age|Misma antigüedad
+Same quality|Misma calidad
+Higher quality|Mejor calidad
+Lower quality|Menor calidad
+Better condition|En mejor estado
+Worse condition|En peor estado
+No view noted|Sin vista registrada
+No view|Sin vista
+Water view|Vista al agua
+Partial water view|Vista parcial al agua
+Mountain view|Vista a las montañas
+Partial mountain view|Vista parcial a las montañas
+Territorial view|Vista al valle o al paisaje
+Partial territorial view|Vista parcial al valle o al paisaje
+Has a view|Tiene vista
+Has a partial view|Tiene vista parcial
+Water|Agua
+Water, limited|Agua, limitada
+Mountain|Montañas
+Mountain, limited|Montañas, limitada
+Territorial|Paisaje
+Territorial, limited|Paisaje, limitada
+Noted|Registrada
+Noted, limited|Registrada, limitada
+Not noted|No registrado
+None|Ninguna
+none|ninguna
+Shared|Compartido
+Single family|Casa unifamiliar
+Multifamily 5 or more|5 o más unidades
+Condo|Condominio
+Manufactured home|Casa prefabricada
+Manufactured home on leased land|Casa prefabricada en terreno alquilado
+Cabin or recreation|Cabaña o recreo
+Residential land|Terreno residencial
+Open space, farm or timber|Espacio abierto, granja o bosque
+Commercial|Comercial
+Other|Otro
+Yes|Sí
+No|No
+Same|Igual
+Different|Diferente
+Better|Mejor
+Lower|Menor
+Low|Baja
+Fair|Regular
+Average|Promedio
+Good|Buena
+Very good|Muy buena
+Excellent|Excelente
+Low plus|Baja, un poco más
+Fair plus|Regular, un poco más
+Average plus|Promedio, un poco más
+Good plus|Buena, un poco más
+Very good plus|Muy buena, un poco más
+One story|Un piso
+One story, finished basement|Un piso, sótano terminado
+One story, unfinished basement|Un piso, sótano sin terminar
+One and a half story|Un piso y medio
+One and a half story, finished basement|Un piso y medio, sótano terminado
+One and a half story, unfinished basement|Un piso y medio, sótano sin terminar
+Two story|Dos pisos
+Two story, finished basement|Dos pisos, sótano terminado
+Two story, unfinished basement|Dos pisos, sótano sin terminar
+Two and a half story|Dos pisos y medio
+Three story|Tres pisos
+Split entry|Entrada entre dos niveles
+Tri level|Tres niveles
+Townhouse|Casa adosada
+Double wide|Prefabricada doble
+Single wide|Prefabricada sencilla
+Triple wide|Prefabricada triple
+Duplex|Dúplex
+Triplex|Tríplex
+Fourplex|Cuádruplex
+Park model|Modelo de parque
+Forced air|Aire forzado
+Forced air, air conditioning|Aire forzado y aire acondicionado
+Heat pump|Bomba de calor
+Baseboard|Zócalo eléctrico
+Electric wall|Calefactor eléctrico de pared
+Electric - Radiant|Eléctrica radiante
+Hot Water - Radiant|Agua caliente radiante
+Hot water baseboard|Zócalo de agua caliente
+Space heater|Calentador portátil
+Space Heater|Calentador portátil
+Wall or floor|De pared o de piso
+Similarity|Parecido
+Similarity score|Puntaje de parecido
+Similarity score.|Puntaje de parecido.
+Sale price|Precio de venta
+Sale date|Fecha de venta
+Parcels in the sale|Parcelas en la venta
+Homes on the property|Casas en la propiedad
+Market value|Valor de mercado
+Market value.|Valor de mercado.
+Assessed per sq ft|Valor de mercado por pie²
+Market value to sale price|Valor de mercado entre precio de venta
+Distance|Distancia
+City|Ciudad
+Neighborhood|Vecindario
+Neighborhood.|Vecindario.
+Property type|Tipo de propiedad
+Building style|Estilo de la casa
+Quality|Calidad
+Quality.|Calidad.
+Condition|Estado
+Condition.|Estado.
+Year built|Año de construcción
+Effective year built|Año efectivo de construcción
+Effective year built.|Año efectivo de construcción.
+Above ground living area|Área habitable sobre el suelo
+Above ground living area.|Área habitable sobre el suelo.
+Finished basement|Sótano terminado
+Unfinished basement|Sótano sin terminar
+Total living area|Área habitable total
+Total living area.|Área habitable total.
+Bedrooms|Habitaciones
+Bathrooms|Baños
+Garage sq ft|Garaje, pies²
+Porch sq ft|Porche, pies²
+Heat|Calefacción
+Fireplace|Chimenea
+Lot size|Tamaño del terreno
+Waterfront|Frente al agua
+Waterfront.|Frente al agua.
+Location|Ubicación
+Age|Antigüedad
+Living area|Área habitable
+Region|Región
+Parcel|Parcela
+Address|Dirección
+Neighborhood code|Código de vecindario
+Primary use code|Código de uso principal
+Excise number|Número de impuesto de venta
+excise number|número de impuesto de venta
+Deed|Escritura
+Sale status|Estado de la venta
+Sale history|Historial de ventas
+Market sale|Venta de mercado
+Market sale.|Venta de mercado.
+Not used as a comparable|No se usa como comparable
+Passed the deed screen|Pasó el filtro de escritura
+Verified market sale|Venta de mercado verificada
+Family transfer|Traspaso familiar
+Partial interest|Parte de la propiedad
+Warranty deed|Escritura de garantía
+Warranty Deed|Escritura de garantía
+Quit claim deed|Escritura de renuncia
+Quit Claim Deed|Escritura de renuncia
+Bargain And Sale Deed|Escritura de compraventa
+unknown|desconocido
+Same date and price as another home, so it may be one sale of several|Misma fecha y precio que otra casa, así que puede ser una sola venta de varias
+The home was built after this sale|La casa se construyó después de esta venta
+Price is less than half the market value, so the office should confirm it|El precio es menos de la mitad del valor de mercado, así que la oficina debe confirmarlo
+Price is more than double the market value, so the office should confirm it|El precio es más del doble del valor de mercado, así que la oficina debe confirmarlo
+Land only|Solo terreno
+n/a|s/d
+Each bar shows how close this home is on that item.|Cada barra muestra qué tan parecida es esta casa en ese aspecto.
+Items with more weight count more.|Lo que tiene más peso cuenta más.
+These parcels are next to each other or straight across a street.|Estas parcelas están juntas o frente a frente al cruzar la calle.
+These parcels are not next to each other, so this sale is not offered as a comparable.|Estas parcelas no están juntas, así que esta venta no se ofrece como comparable.
+No map file, so the tool cannot tell if these parcels are next to each other.|Sin el mapa, la herramienta no puede saber si estas parcelas están juntas.
+Matched by the same date, price, and deed, because no excise number was given.|Se unieron por tener la misma fecha, precio y escritura, porque no hay número de impuesto de venta.
+Open the county property page|Abrir la página de la propiedad en el sitio del condado
+This is what the Assessor's records show for this home.|Esto es lo que muestran los registros del Evaluador sobre esta casa.
+If something is wrong, call us at (360) 416-1780.|Si algo está mal, llámenos al (360) 416-1780.
+Fixing a record is a good thing for everyone.|Corregir un registro es bueno para todos.
+Help|Ayuda
+Remove|Quitar
+Make a report|Hacer un informe
+Show every row|Mostrar todas las filas
+Show only what matters|Mostrar solo lo importante
+Your home is in the shaded column.|Su casa está en la columna sombreada.
+Each comparable is beside it, with the difference written underneath.|Cada comparable está al lado, con la diferencia escrita debajo.
+Differences in bold are large enough to think about.|Las diferencias en negrita son lo bastante grandes para tenerlas en cuenta.
+Rows that say nothing about these homes are left out.|Las filas que no dicen nada de estas casas se omiten.
+If none of them has a view or waterfront, you will not see those rows.|Si ninguna tiene vista ni está frente al agua, no verá esas filas.
+Details they all share are listed once above the table.|Los detalles que todas comparten aparecen una sola vez arriba de la tabla.
+The same for every home here:|Igual en todas estas casas:
+How these were picked|Cómo se eligieron
+How they were picked|Cómo se eligieron
+Taken out by the limits, each counted once:|Eliminadas por los límites, cada una contada una vez:
+The number is the weight.|El número es el peso.
+The score is fixed, not graded on a curve.|El puntaje es fijo; no se ajusta según las demás ventas.
+If nothing close has sold, nothing is called similar.|Si no se vendió nada parecido, a nada se le llama parecido.
+Market value is never part of the score.|El valor de mercado nunca es parte del puntaje.
+Market value is not part of the score.|El valor de mercado no es parte del puntaje.
+It is used only to try to show at least one sale on each side of it.|Solo se usa para tratar de mostrar al menos una venta de cada lado.
+One sale was chosen so there is at least one above and one below this home's market value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor de mercado de esta casa.
+There is at least one sale above and one below this home's market value.|Hay al menos una venta por encima y una por debajo del valor de mercado de esta casa.
+No close match sold for more than this home's market value.|Ninguna casa parecida se vendió por más del valor de mercado de esta casa.
+No close match sold for less than this home's market value.|Ninguna casa parecida se vendió por menos del valor de mercado de esta casa.
+Shown so you can see a sale above this home's market value too.|Se muestra para que también vea una venta por encima del valor de mercado de esta casa.
+Shown so you can see a sale below this home's market value too.|Se muestra para que también vea una venta por debajo del valor de mercado de esta casa.
+Shown so you can see a higher value too.|Se muestra para que también vea un valor más alto.
+Shown so you can see a lower value too.|Se muestra para que también vea un valor más bajo.
+were not market sales|no eran ventas de mercado
+Two things happen.|Ocurren dos cosas.
+First, sales that are too different are taken out.|Primero se quitan las ventas demasiado diferentes.
+If you know a match is wrong, press Swap for the next match on its card.|Si sabe que una comparación no es buena, presione Cambiar por la siguiente en su tarjeta.
+The rest were scored from 0 to 100 on how alike they are, and the closest are shown, the same neighborhood first.|A las demás se les dio un puntaje de 0 a 100 según su parecido, y se muestran las más parecidas, primero las del mismo vecindario.
+Filters narrow the list.|Los filtros reducen la lista.
+Only sales that are truly like your home can be in the top 5, whatever you choose here.|Solo las ventas realmente parecidas a su casa pueden estar entre las 5 mejores, sin importar lo que elija aquí.
+The limits in Settings still apply when you are comparing a home.|Los límites en Ajustes siguen aplicándose al comparar una casa.
+The right column shows the home you picked.|La columna derecha muestra la casa que eligió.
+Property group|Grupo de propiedad
+All types|Todos los tipos
+Residential building|Edificio residencial
+Commercial and other|Comercial y otros
+Present use|Uso actual
+All uses|Todos los usos
+All codes|Todos los códigos
+Subset|Subgrupo
+All subsets|Todos los subgrupos
+All neighborhoods|Todos los vecindarios
+Within miles|Dentro de, millas
+Any distance|Cualquier distancia
+Miles|Millas
+Living area above ground|Área habitable sobre el suelo
+Lot size, sq ft|Terreno, pies²
+Lot size, acres|Terreno, acres
+All styles|Todos los estilos
+Building quality|Calidad de la casa
+Building condition|Estado de la casa
+Any|Cualquiera
+Several parcels|Varias parcelas
+Any sale|Cualquier venta
+Several parcels sold together|Varias parcelas vendidas juntas
+One parcel only|Una sola parcela
+Waterfront only|Solo frente al agua
+Not on the water|No está frente al agua
+Market sales only|Solo ventas de mercado
+Show results|Mostrar resultados
+Clear filters|Quitar filtros
+From|Desde
+To|Hasta
+Choose|Elegir
+You do not have to fill in anything here.|No tiene que llenar nada aquí.
+Use only the boxes you care about, and leave the rest blank.|Use solo las casillas que le interesen y deje las demás en blanco.
+From and To set a range.|Desde y Hasta fijan un rango.
+For example, 1200 to 1800 in living area.|Por ejemplo, de 1200 a 1800 en área habitable.
+Nothing you do here changes a record, and Clear filters puts it all back.|Nada de lo que haga aquí cambia un registro, y Quitar filtros lo deja como estaba.
+Mostly for office staff.|Principalmente para el personal de la oficina.
+The tool works well without changing anything here, and Restore defaults always puts it back.|La herramienta funciona bien sin cambiar nada aquí, y Restaurar valores siempre la deja como estaba.
+What matters most|Lo que más importa
+Higher weight counts more in the similarity score.|Más peso cuenta más en el puntaje de parecido.
+Only the balance between them matters.|Solo importa el equilibrio entre ellos.
+These starting weights are a first guess and need testing on real Skagit sales.|Estos pesos iniciales son un primer cálculo y deben probarse con ventas reales de Skagit.
+Limits|Límites
+Limits.|Límites.
+A sale outside any of these is never offered as a comparable, whatever its score.|Una venta fuera de cualquiera de estos nunca se ofrece como comparable, sin importar su puntaje.
+Living area within, %|Área habitable dentro de, %
+Year built within, years|Año de construcción dentro de, años
+Quality within, steps|Calidad dentro de, niveles
+Condition within, steps|Estado dentro de, niveles
+Lot size within, times|Terreno dentro de, veces
+Lowest score for the top 5|Puntaje mínimo para las 5 mejores
+Score called similar|Puntaje llamado parecida
+Score called very similar|Puntaje llamado muy parecida
+Off, highest scores only|Apagado, solo los puntajes más altos
+Valuation date|Fecha de valoración
+Compare waterfront only with waterfront|Comparar frente al agua solo con frente al agua
+Use sales of several parcels, added together|Usar ventas de varias parcelas, sumadas
+Show house photos from the county website, with real data|Mostrar fotos del sitio web del condado, con datos reales
+Labels on the pins|Etiquetas en el mapa
+Price|Precio
+Dots only|Solo puntos
+Map colors|Colores del mapa
+Match my device|Igual que mi dispositivo
+Light|Claro
+Dark|Oscuro
+Save settings|Guardar ajustes
+Restore defaults|Restaurar valores
+Save as a preset|Guardar como ajuste
+Preset name|Nombre del ajuste
+Save preset|Guardar ajuste
+Delete this preset|Borrar este ajuste
+Keeps the weights, limits, dates, area, and filters in this browser.|Guarda los pesos, límites, fechas, área y filtros en este navegador.
+Weights|Los pesos
+decide what counts most.|deciden qué cuenta más.
+Slide Living area up and size matters more.|Suba Área habitable y el tamaño importa más.
+are the outer edges.|son los extremos.
+A home outside them is never offered.|Una casa fuera de ellos nunca se ofrece.
+remember a set of choices by name, so a condo search and a farm search can each have their own.|recuerdan un grupo de opciones por nombre, para que una búsqueda de condominios y una de granjas tengan cada una el suyo.
+blank|en blanco
+Free downloads from the county turn this into a real Skagit search.|Las descargas gratuitas del condado convierten esto en una búsqueda real de Skagit.
+It takes a few minutes, and your files are not uploaded anywhere.|Tarda unos minutos y sus archivos no se envían a ningún lado.
+Get the property files.|Obtenga los archivos de propiedades.
+Open|Abra
+the county download page|la página de descargas del condado
+and choose|y elija
+Download Assessor Data|Download Assessor Data
+. Get Improvements and Land too.|. Descargue también Improvements y Land.
+They add quality, condition, and style.|Agregan la calidad, el estado y el estilo.
+Get the map file.|Obtenga el mapa.
+On the same page, choose|En la misma página, elija
+Assessor Tax Parcels (SHP file)|Assessor Tax Parcels (SHP file)
+. It is about 30 MB.|. Pesa unos 30 MB.
+Add them all here.|Agréguelos todos aquí.
+You do not need to unzip them.|No necesita descomprimirlos.
+Choose files, or drop them here|Elija archivos o suéltelos aquí
+This page already has the county's December download in it.|Esta página ya incluye la descarga de diciembre del condado.
+Use this to bring in a newer one.|Use esto para cargar una más nueva.
+Use these files|Usar estos archivos
+Use made up sample homes|Usar casas inventadas de muestra
+For office staff: better sales from PACS|Para el personal: mejores ventas desde PACS
+The public file has only the latest transfer for each parcel, and no sales codes.|El archivo público solo tiene el traspaso más reciente de cada parcela, sin códigos de venta.
+So deeds that do not normally carry a market price, and prices under half or over double the market value, are set aside.|Por eso se apartan las escrituras que normalmente no llevan un precio de mercado, y los precios de menos de la mitad o más del doble del valor de mercado.
+Add a PACS sales export too and it is matched by parcel number.|Agregue también una exportación de ventas de PACS y se une por número de parcela.
+Useful columns are parcel number, sale date, sale price,|Las columnas útiles son número de parcela, fecha de venta, precio de venta,
+, and sl_ratio_type_cd.|y sl_ratio_type_cd.
+Code 0 counts as a market sale.|El código 0 cuenta como venta de mercado.
+The excise number is what proves several parcels were one sale.|El número de impuesto de venta prueba que varias parcelas fueron una sola venta.
+Without it, the tool pairs parcels that share a date, price, and deed.|Sin él, la herramienta une parcelas con la misma fecha, precio y escritura.
+This works best on a computer.|Funciona mejor en una computadora.
+The files are read in this page and forgotten when you close it.|Los archivos se leen en esta página y se olvidan al cerrarla.
+Owner names and exemptions are never read.|Nunca se leen los nombres de los dueños ni las exenciones.
+House photos, where this page can show them, come straight from the county website.|Las fotos de las casas, cuando se pueden mostrar, vienen directamente del sitio del condado.
+If a file is not recognized, a note tells you why.|Si un archivo no se reconoce, una nota le dice por qué.
+You cannot break anything by trying.|No puede dañar nada al intentarlo.
+Save report|Guardar informe
+Save report file|Guardar informe
+Print or save as PDF|Imprimir o guardar como PDF
+Save it, open the file, then print it or save it as a PDF.|Guárdelo, abra el archivo y luego imprímalo o guárdelo como PDF.
+This is the page to keep, print, or bring to a conversation with our office.|Esta es la página para guardar, imprimir o traer a una conversación con nuestra oficina.
+It shows only the details that matter for these homes.|Muestra solo los detalles que importan para estas casas.
+Excel has this comparison plus every sale that was considered.|Excel tiene esta comparación y todas las ventas que se consideraron.
+Sample data.|Datos de muestra.
+Every home and sale in this report is made up.|Todas las casas y ventas de este informe son inventadas.
+SAMPLE DATA, made up county.|DATOS DE MUESTRA, condado inventado.
+Several parcels, one sale|Varias parcelas, una venta
+Several parcels, one sale.|Varias parcelas, una venta.
+Land and market value are added together.|El terreno y el valor de mercado se suman.
+What the words mean|Qué significan las palabras
+Map of this home and its comparables|Mapa de esta casa y sus comparables
+Prices are the real sale prices.|Los precios son los precios reales de venta.
+Nothing was added or taken away.|No se les sumó ni se les restó nada.
+A number from 0 to 100 for how alike two homes are.|Un número de 0 a 100 que indica qué tan parecidas son dos casas.
+Size and location count the most.|El tamaño y la ubicación cuentan más.
+85 and up is very similar.|85 o más es muy parecida.
+It is never graded on a curve, so a low score just means nothing closer has sold.|El puntaje es fijo, así que uno bajo solo significa que no se ha vendido nada más parecido.
+Our estimate of what the property would sell for as of January 1. It is the value to compare with sale prices. If you have an exemption, your taxes may be based on a lower number.|Nuestra estimación de por cuánto se vendería la propiedad al 1 de enero. Es el valor que se compara con los precios de venta. Si usted tiene una exención, sus impuestos pueden basarse en un número menor.
+Call (360) 416-1780|Llamar al (360) 416-1780
+5 or more units|5 o más viviendas
+Please call us about this one.|Llámenos sobre esta propiedad.
+Properties with 5 or more units differ too much for this tool to pick fair comparables. Our office is glad to go over the value with you.|Las propiedades con 5 o más viviendas son muy distintas entre sí, y esta herramienta no puede elegir comparaciones justas. Con gusto revisamos el valor con usted.
+Fewer homes sell in this area, so the limits here are wider than in the rest of the county.|En esta zona se venden menos casas, así que los límites aquí son más amplios que en el resto del condado.
+See the county photo|Ver la foto del condado
+County photo|Foto del condado
+More units|Más viviendas
+Fewer units|Menos viviendas
+Has another home on it|Tiene otra casa en el terreno
+No second unit|Sin segunda vivienda
+Other living area on the property|Otra área habitable en la propiedad
+The Assessor's estimate of market value as of January 1.|La estimación del Evaluador del valor de mercado al 1 de enero.
+Finished living space, not counting any basement or garage.|Espacio habitable terminado, sin contar sótano ni garaje.
+Above ground living area plus finished basement.|Área habitable sobre el suelo más el sótano terminado.
+How well the home was built: its design, materials, and workmanship.|Qué tan bien se construyó la casa: su diseño, materiales y mano de obra.
+It is not about how updated or tidy it is.|No se trata de qué tan remodelada o arreglada está.
+How well the home has been kept up compared to others its age.|Qué tan bien se ha mantenido la casa en comparación con otras de su edad.
+The age the home acts like.|La edad que la casa aparenta tener.
+A fully remodeled older home can have a newer effective year.|Una casa antigua totalmente remodelada puede tener un año efectivo más reciente.
+Sometimes one price buys a home and the lot beside it.|A veces un solo precio compra una casa y el terreno de al lado.
+Their land and market values are added together, so the whole price is compared with everything it bought.|Se suman sus terrenos y valores de mercado, para comparar el precio completo con todo lo que se compró.
+A sale on the open market between a willing buyer and seller.|Una venta en el mercado abierto entre un comprador y un vendedor que actúan por voluntad propia.
+Family transfers, foreclosures, and similar sales are left out.|Se dejan fuera los traspasos familiares, las ejecuciones hipotecarias y ventas similares.
+Middle price|Precio mediano
+Middle price.|Precio mediano.
+Half of these homes sold for more and half sold for less.|La mitad de estas casas se vendió por más y la mitad por menos.
+One unusual sale does not move it much.|Una venta fuera de lo común no lo cambia mucho.
+A group of similar homes that the Assessor's Office studies together.|Un grupo de casas parecidas que la Oficina del Evaluador estudia en conjunto.
+Price per square foot|Precio por pie cuadrado
+Price per square foot.|Precio por pie cuadrado.
+The sale price divided by living area.|El precio de venta dividido entre el área habitable.
+Smaller homes often sell for more per square foot, so compare it among homes of similar size.|Las casas pequeñas suelen venderse por más por pie cuadrado, así que compárelo entre casas de tamaño parecido.
+A sale outside these is never offered, no matter how it scores.|Una venta fuera de estos nunca se ofrece, sin importar su puntaje.
+Time from January 1|Tiempo desde el 1 de enero
+Time from January 1.|Tiempo desde el 1 de enero.
+How long before or after January 1, 2026 the home sold.|Cuánto tiempo antes o después del 1 de enero de 2026 se vendió la casa.
+That is the date the market value is for.|Esa es la fecha a la que corresponde el valor de mercado.
+Prices here are the real sale prices, with nothing added or taken away.|Los precios aquí son los precios reales de venta, sin sumar ni restar nada.
+One above and one below|Una arriba y una abajo
+One above and one below.|Una arriba y una abajo.
+We try to show at least one sale above and one below this home's market value, so you see both sides.|Tratamos de mostrar al menos una venta por encima y una por debajo del valor de mercado de esta casa, para que vea ambos lados.
+It still has to be a real match.|Aun así, tiene que ser una casa realmente parecida.
+Whether the land record says the property is on the water.|Si el registro del terreno dice que la propiedad está frente al agua.
+Shared means the owner has a share in the waterfront, or the waterfront is across the road.|Compartido significa que el dueño tiene una parte del terreno frente al agua, o que está al otro lado del camino.
+What the appraiser noted about the view on the land record.|Lo que el tasador anotó sobre la vista en el registro del terreno.
+Not noted means nothing is written down, not that there is no view.|No registrado significa que no hay nada escrito, no que no haya vista.
+Sales ratio study|Estudio de proporción de ventas
+Sales ratio study.|Estudio de proporción de ventas.
+Each year the office compares many recent sales with their values, neighborhood by neighborhood, then updates each neighborhood together.|Cada año la oficina compara muchas ventas recientes con sus valores de mercado, vecindario por vecindario, y luego actualiza cada vecindario en conjunto.
+Your value comes from that study, not from the few sales shown here.|Su valor sale de ese estudio, no de las pocas ventas que se muestran aquí.
+What would you like to do?|¿Qué le gustaría hacer?
+Search help|Buscar en la ayuda
+Look up a word|Buscar una palabra
+No help topic matches that.|Ningún tema de ayuda coincide.
+Call us at (360) 416-1780 and we will walk you through it.|Llámenos al (360) 416-1780 y le guiamos paso a paso.
+Find a home|Buscar una casa
+Type an address or parcel number in the search box, then pick it from the list.|Escriba una dirección o un número de parcela en el cuadro de búsqueda y elíjala de la lista.
+Just the street number is often enough.|Muchas veces basta con el número de la calle.
+You can also move the map and tap any home, then press|También puede mover el mapa, tocar cualquier casa y presionar
+Get the five best comparables|Ver las cinco mejores comparables
+Pick a home, then press|Elija una casa y presione
+. The numbers on the map match the numbers on the cards.|. Los números del mapa son los mismos de las tarjetas.
+If one does not feel right, press|Si una no le parece adecuada, presione
+. You can undo it.|. Puede deshacerlo.
+Understand the similarity score|Entender el puntaje de parecido
+85 to 100|De 85 a 100
+72 to 84|De 72 a 84
+60 to 71|De 60 a 71
+is very similar.|es muy parecida.
+is similar.|es parecida.
+is somewhat similar. Anything lower is never in the top 5.|es algo parecida. Una más baja nunca está entre las 5 mejores.
+Get more matches|Encontrar más comparaciones
+Some homes are one of a kind, and that is fine.|Algunas casas son únicas, y está bien.
+When fewer than five sales are close enough, buttons appear that show exactly which change would find more.|Cuando menos de cinco ventas son lo bastante parecidas, aparecen botones que muestran exactamente qué cambio encontraría más.
+Understand a sale with several parcels|Entender una venta con varias parcelas
+If the parcels are not next to each other, or the sale included a different number of homes, it is left out because the price would not be a fair comparison.|Si las parcelas no están juntas, o la venta incluyó otra cantidad de casas, se deja fuera porque el precio no sería una comparación justa.
+If your own home sits on several parcels, tap the parcel next door on the map and press|Si su casa ocupa varias parcelas, toque la parcela de al lado en el mapa y presione
+Learn how my market value was set|Saber cómo se fijó mi valor de mercado
+Not from the sales on this page.|No con las ventas de esta página.
+Comparable sales are a good way to check whether the result makes sense for one home.|Las ventas comparables son una buena forma de revisar si el resultado tiene sentido para una casa.
+Looking up a home here never changes its value.|Buscar una casa aquí nunca cambia su valor.
+See why a lower or higher sale was added|Ver por qué se agregó una venta más alta o más baja
+When no real match exists on one side, we say so instead of adding a poor one.|Cuando no hay una casa realmente parecida de un lado, lo decimos en vez de agregar una mala.
+Compare a sale from another time of year|Comparar una venta de otra época del año
+A sale close to January 1 says the most about that value.|Una venta cercana al 1 de enero es la que más dice sobre ese valor.
+Each card and the report show how far away the sale was.|Cada tarjeta y el informe muestran cuánto tiempo hay de diferencia.
+Know which sales count|Saber qué ventas cuentan
+Fix something wrong about my home|Corregir algo sobre mi casa
+Thank you for checking. Open|Gracias por revisar. Abra
+to see what our records say about size, bedrooms, or year built.|para ver lo que dicen nuestros registros sobre el tamaño, las habitaciones o el año de construcción.
+If something is wrong, call the Assessor's Office at|Si algo está mal, llame a la Oficina del Evaluador al
+. Have your parcel number and what should change.|. Tenga a la mano su número de parcela y lo que debe cambiar.
+Correct records help everyone.|Los registros correctos ayudan a todos.
+My assessment looks higher than these sales|Mi valor tasado parece más alto que estas ventas
+There can be good reasons, such as condition, a view, or an extra building.|Puede haber buenas razones, como el estado, una vista o un edificio adicional.
+The best first step is to talk with us at|El mejor primer paso es hablar con nosotros al
+. A saved report from this page is a great thing to have in hand.|. Es muy útil tener a la mano un informe guardado de esta página.
+You also have the right to appeal.|También tiene derecho a apelar.
+Your value notice explains how, and the deadline.|Su aviso de cambio de valor explica cómo hacerlo y la fecha límite.
+Save or print a report|Guardar o imprimir un informe
+After the top 5 appear, press|Cuando aparezcan las 5 mejores, presione
+. It shows only the details that matter for those homes. Save it, then print it or save it as a PDF.|. Muestra solo los detalles que importan para esas casas. Guárdelo y luego imprímalo o guárdelo como PDF.
+gives you the numbers.|le da los números.
+Use the map|Usar el mapa
+Drag to move, and pinch or scroll to zoom.|Arrastre para moverse, y pellizque o use la rueda para acercar.
+lets you circle the streets you want. The half moon button switches between a light and dark map.|le permite rodear las calles que quiera. El botón de media luna cambia entre mapa claro y oscuro.
+Change the weights, limits, and which side rule is used|Cambiar los pesos, los límites y la regla de los dos lados
+Press|Presione
+. The public view always uses the standard rules, no matter what you change here.|. La vista pública siempre usa las reglas normales, sin importar lo que cambie aquí.
+Start here|Empiece aquí
+Type an address or parcel number.|Escriba una dirección o un número de parcela.
+You can also tap any home on the map.|También puede tocar cualquier casa en el mapa.
+One button does the work|Un botón hace el trabajo
+It finds the five closest sales.|Encuentra las cinco ventas más parecidas.
+If only three are close enough, you get three.|Si solo tres son lo bastante parecidas, verá tres.
+See where they are|Vea dónde están
+Your home is the amber pin.|Su casa es el marcador ámbar.
+The numbers match the list.|Los números son los mismos de la lista.
+What it means, in plain words|Qué significa, en palabras sencillas
+Each card says how a sale is like this home and how it differs.|Cada tarjeta dice en qué se parece una venta a esta casa y en qué se diferencia.
+Press any ? for an explanation.|Presione cualquier ? para ver una explicación.
+Help is always here|La ayuda siempre está aquí
+Search for what you want to do, or look up a word.|Busque lo que quiere hacer o busque una palabra.
+Next|Siguiente
+Done|Listo
+No exact match. These are close by:|No hay una coincidencia exacta. Estas están cerca:
+No match yet.|Aún no hay coincidencias.
+Try the house number and the first few letters of the street.|Pruebe con el número de la casa y las primeras letras de la calle.
+Undo|Deshacer
+Added.|Agregada.
+These parcels are now compared as one property.|Ahora estas parcelas se comparan como una sola propiedad.
+Defaults restored.|Valores restaurados.
+Downloads are not available in this view.|Las descargas no están disponibles en esta vista.
+First, pick a home.|Primero, elija una casa.
+Search for it above, or tap it on the map.|Búsquela arriba o tóquela en el mapa.
+Give at least one item some weight.|Dé peso al menos a un elemento.
+Now comparing all the parcels as one property.|Ahora se comparan todas las parcelas como una sola propiedad.
+Preset saved.|Ajuste guardado.
+Swapped for the next best match.|Se cambió por la siguiente más parecida.
+Removed.|Se quitó.
+No other match is close enough.|Ninguna otra es lo bastante parecida.
+Ten is the most you can compare at once.|Diez es lo máximo que puede comparar a la vez.
+The county homes could not be opened in this browser, so this shows the sample.|Este navegador no pudo abrir las casas del condado, así que se muestra la muestra.
+The file was not saved.|El archivo no se guardó.
+This property is not on the map file.|Esta propiedad no está en el mapa.
+Type an address or parcel number to begin.|Escriba una dirección o un número de parcela para empezar.
+Loaded without a map file.|Cargado sin mapa.
+Add the parcel map file to see homes here.|Agregue el mapa de parcelas para ver casas aquí.
+The same day|El mismo día
+Less than a month before|Menos de un mes antes
+Less than a month after|Menos de un mes después
+January 1, 2026|del 1 de enero de 2026
+Rating|Clasificación
+Rank|Lugar
+All matches|Todas
+Parcels in sale|Parcelas en la venta
+All parcel numbers|Todos los números de parcela
+Distance, miles|Distancia, millas
+Style|Estilo
+Lot sq ft|Terreno, pies²
+Similarity, 0 to 100|Parecido, de 0 a 100
+mile|milla
+What did homes like yours sell for?|¿En cuánto se vendieron casas como la suya?
+Find it on the map|Buscarla en el mapa
+Questions? Call us at|¿Preguntas? Llámenos al
+About this page|Acerca de esta página
+Menu|Menú
+List|Lista
+Back|Volver
+Compare|Comparar
+Which sales to show|Qué ventas mostrar
+What to do next|Qué hacer ahora
+How we picked|¿Cómo?
+See all matches|Ver todas
+None on file|No registrado
+What did?|¿Qué lo fijó?
+These sales did not set the value.|Estas ventas no fijaron el valor.
+The market value is about the same as the middle sale price.|El valor de mercado es casi igual al precio de venta mediano.
+It is above every sale here.|Está por encima de todas estas ventas.
+There can be good reasons, and we are glad to look at it with you.|Puede haber buenas razones, y con gusto lo revisamos con usted.
+Most of these homes have less land, which explains part of the difference.|La mayoría de estas casas tienen menos terreno, y eso explica parte de la diferencia.
+Most of these homes have more land, which explains part of the difference.|La mayoría de estas casas tienen más terreno, y eso explica parte de la diferencia.
+The rest are the closest matches outside it.|Las demás son las más parecidas fuera de él.
+Try a longer sale period.|Pruebe con un período de ventas más largo.
+To see more:|Para ver más:
+Added to show a more desirable sale|Agregada para mostrar una venta más deseable
+Added to show a less desirable sale|Agregada para mostrar una venta menos deseable
+No close match is clearly more or less desirable than this home.|Ninguna casa parecida es claramente más o menos deseable que esta casa.
+No close match is clearly more desirable than this home.|Ninguna casa parecida es claramente más deseable que esta casa.
+No close match is clearly less desirable than this home.|Ninguna casa parecida es claramente menos deseable que esta casa.
+There is at least one more desirable sale and one less desirable sale.|Hay al menos una venta más deseable y una menos deseable.
+Added to show a sale above the market value|Agregada para mostrar una venta por encima del valor de mercado
+Added to show a sale below the market value|Agregada para mostrar una venta por debajo del valor de mercado
+Not a market sale|No es venta de mercado
+January 1|del 1 de enero
+This sale|Esta venta
+Living area, sq ft|Área habitable, pies²
+Smaller details|Detalles menores
+Full record|Registro completo
+Something look wrong?|¿Hay algo incorrecto?
+Filters and sale dates|Filtros y fechas de venta
+Look up another home|Buscar otra casa
+Smaller text|Texto más pequeño
+Sale dates|Fechas de venta
+One page with this home, its sales, a map, and plain explanations.|Una página con esta casa, sus ventas, un mapa y explicaciones sencillas.
+built|construida en
+This home's own sale|La venta de esta misma casa
+This is the sale of the home you picked.|Esta es la venta de la casa que eligió.
+Same home|La misma casa
+This home sold recently|Esta casa se vendió hace poco
+One sale so far|Una venta hasta ahora
+View home site|Terreno con vista
+View home site means the land is valued with other view properties.|Terreno con vista significa que el terreno se valora junto con otras propiedades con vista.
+What the land record says about the view.|Lo que dice el registro del terreno sobre la vista.
+Home site and view|Terreno y vista
+Their land is added together, so the whole price is compared with everything it bought.|Se suman sus terrenos, para comparar el precio completo con todo lo que se compró.
+Their land is added together.|Se suman sus terrenos.
+All of the comparables are in the same neighborhood.|Todas las comparables están en el mismo vecindario.
+This home sold inside the sales window, so its own sale comes first.|Esta casa se vendió dentro del período de ventas, así que su propia venta va primero.
+See my own home's sale|Ver la venta de mi propia casa
+If your home sold inside the sales window on the open market, that sale comes first.|Si su casa se vendió en el mercado abierto dentro del período de ventas, esa venta va primero.
+Nothing is more like your home than your home.|Nada se parece más a su casa que su propia casa.
+Market values of other homes are not shown.|No se muestran los valores de mercado de otras casas.
+A market value is compared with sale prices, not with other market values.|Un valor de mercado se compara con precios de venta, no con otros valores de mercado.
+Values are updated by neighborhood, so sales from the same one come first.|Los valores se actualizan por vecindario, así que las ventas del mismo vecindario van primero.
+Sales in the same neighborhood come first.|Las ventas del mismo vecindario van primero.
+All of these are in the same neighborhood.|Todas están en el mismo vecindario.
+The rest are the closest matches outside it.|Las demás son las más parecidas fuera de él.
+No close match has sold in this neighborhood, so these come from outside it.|No se ha vendido ninguna casa muy parecida en este vecindario, así que estas son de otros.
+Living area here is the main home's measured floors added up.|El área habitable aquí es la suma de los pisos medidos de la casa principal.
+The county property page may show a different number.|La página de la propiedad en el sitio del condado puede mostrar otro número.
+Have your parcel number and what should change.|Tenga a la mano su número de parcela y lo que debe cambiar.
+Get Improvements and Land too.|Descargue también Improvements y Land.
+Comparable sales|Ventas comparables
+Bill of sale|Contrato de venta
+Special Warranty Deed|Escritura de garantía especial
+Bargain And Sale Deed|Escritura de compraventa
+Assignment of lease|Cesión de arrendamiento
+Assignment of sublease|Cesión de subarrendamiento
+Single family residence|Casa unifamiliar
+Multifamily residence|Residencia multifamiliar
+Residence in GPB|Vivienda dentro de un edificio de uso general
+Misc residential|Residencial, varios
+Misc outbuildings|Edificios adicionales
+Apartment|Apartamento
+Commercial real property|Propiedad comercial
+Industrial real property|Propiedad industrial
+Buildings on leased land|Edificios en terreno alquilado
+Boat sheds on leased land|Cobertizos para botes en terreno alquilado
+miles|millas
+feet|pies
+year|año
+date|fecha
+`.trim().split("\n").map(l=>{ const i=l.indexOf("|"); return [l.slice(0,i),l.slice(i+1)]; }));
+`
+Prototype with real Skagit homes as of {#}.|Prototipo con casas reales de Skagit al $1.
+Prototype with real Skagit homes.|Prototipo con casas reales de Skagit.
+{#} properties are opening.|Se están abriendo $1 propiedades.
+Sold in last {#} months|Ventas: últimos $1 meses
+Sold in last {#} years|Ventas: últimos $1 años
+For {#} values (May {#} to Apr {#})|Valores $1 (may $2 a abr $3)
+{#} sq ft|$1 pies²
+{#} sq ft lot|$1 pies² de terreno
+{#} acres|$1 acres
+{#} acres lot|$1 acres de terreno
+{#} sq ft on {#} parcels|$1 pies² en $2 parcelas
+{#} acres on {#} parcels|$1 acres en $2 parcelas
+{#} per sq ft|$1 por pie²
+Sold {#} · {#} per sq ft|Vendida el $1 · $2 por pie²
+Sold {#}|Vendida el $1
+Sold {#} for|Vendida el $1 por
+Transferred {#} for|Traspasada el $1 por
+Sold {#} for {#}|Vendida el $1 por $2
+Transferred {#} for {#}|Traspasada el $1 por $2
+Sold {#} for {#}.|Vendida el $1 por $2.
+Transferred {#} for {#}.|Traspasada el $1 por $2.
+Sold {#} for {#}, {#} parcels together|Vendida el $1 por $2, $3 parcelas juntas
+Transferred {#} for {#}, {#} parcels together|Traspasada el $1 por $2, $3 parcelas juntas
+Sold {#} for {#} with {#} parcels together.|Vendida el $1 por $2 con $3 parcelas juntas.
+Transferred {#} for {#} with {#} parcels together.|Traspasada el $1 por $2 con $3 parcelas juntas.
+{#} parcels together|$1 parcelas juntas
+for all {#} parcels|por las $1 parcelas
+Assessed at {#}|Valor de mercado: $1
+{#} assessed|$1 tasado
+Assessed {#}|Tasada $1
+{#} month before|$1 mes antes
+{#} month after|$1 mes después
+{#} months before|$1 meses antes
+{#} months after|$1 meses después
+{#} years before|$1 años antes
+{#} years after|$1 años después
+Time from January 1, {#}|Tiempo desde el 1 de enero de $1
+January 1, {#}|del 1 de enero de $1
+{#} larger|$1 más grande
+{#} smaller|$1 más pequeña
+{#} miles away|A $1 millas
+{#} years newer|$1 años más nueva
+{#} years older|$1 años más antigua
+{#} bed|$1 hab.
+{#} to {#} units|De $1 a $2 unidades
++{#} years|+$1 años
+−{#} years|−$1 años
++{#} sq ft|+$1 pies²
+−{#} sq ft|−$1 pies²
++{#} acres|+$1 acres
+−{#} acres|−$1 acres
+{#} mi|$1 mi
+{#} close matches so far|$1 casas muy parecidas hasta ahora
+Similar homes sold from {#} to {#}.|Casas parecidas se vendieron entre $1 y $2.
+Similar homes are assessed from {#} to {#}.|Casas parecidas tienen valores de mercado de $1 a $2.
+A similar home sold for {#}.|Una casa parecida se vendió por $1.
+A similar home is assessed at {#}.|Una casa parecida tiene un valor de mercado de $1.
+Then the rest are scored on how alike they are, and the {#} highest are shown.|Luego se da un puntaje a las demás según su parecido, y se muestran las $1 más altas.
+{#} units|$1 viviendas
+{#} homes|$1 casas
+{#} sq ft main home|$1 pies² casa principal
+{#} sq ft other|$1 pies² en otras viviendas
+Call {#}|Llamar al $1
+under {#} mi|menos de $1 mi
+{#} mi|$1 mi
+The middle price is {#}.|El precio mediano es $1.
+The middle value is {#}.|El valor mediano es $1.
+This home's market value is {#}.|El valor de mercado de esta casa es $1.
+This home is assessed at {#}, about the same as the middle price.|Esta casa tiene un valor de mercado de $1, casi igual al precio mediano.
+This home is assessed at {#}, about the same as the middle value.|Esta casa tiene un valor de mercado de $1, casi igual al valor mediano.
+This home is assessed at {#}, which is {#} above the middle price.|Esta casa tiene un valor de mercado de $1, que está $2 por encima del precio mediano.
+This home is assessed at {#}, which is {#} below the middle price.|Esta casa tiene un valor de mercado de $1, que está $2 por debajo del precio mediano.
+This home is assessed at {#}, which is {#} above the middle value.|Esta casa tiene un valor de mercado de $1, que está $2 por encima del valor mediano.
+This home is assessed at {#}, which is {#} below the middle value.|Esta casa tiene un valor de mercado de $1, que está $2 por debajo del valor mediano.
+This home is assessed at {#} per sq ft|Esta casa tiene un valor de mercado de $1 por pie²
+, {#} per sq ft|, $1 por pie²
+The comparables run from {#} to {#}.|Las comparables van de $1 a $2.
+This home sold together with {#} other parcel.|Esta casa se vendió junto con $1 parcela más.
+This home sold together with {#} other parcels.|Esta casa se vendió junto con $1 parcelas más.
+Compare all {#} together|Comparar las $1 juntas
+You are comparing {#} parcels as one property.|Está comparando $1 parcelas como una sola propiedad.
+Use only {*}|Usar solo $1
+Only {#} sales are close enough.|Solo $1 ventas son lo bastante parecidas.
+finds {#}|encuentra $1
+Allow homes up to {#} larger or smaller|Permitir casas hasta $1 más grandes o más pequeñas
+Allow up to {#} years apart in age|Permitir hasta $1 años de diferencia
+Top {#} comparables|Las $1 mejores comparables
+{#} possible matches|$1 posibles comparaciones
+{#} recent sales|$1 ventas recientes
+{#} recent homes|$1 casas
+See all {#}|Ver las $1
+Version {#}, prototype.|Versión $1, prototipo.
+Tool version {#}, prototype|Versión $1, prototipo
+{#} Very similar|$1 Muy parecida
+{#} Similar|$1 Parecida
+{#} Somewhat similar|$1 Algo parecida
+{#} Weak match|$1 Poco parecida
+{#} parcels sold together|$1 parcelas vendidas juntas
+{#} parcels sold together, {#} homes|$1 parcelas vendidas juntas, $2 casas
+Sold twice within a year: {#} for {#}.|Vendida dos veces en un año: el $1 por $2.
+Not a market sale: {*}|No es venta de mercado: $1
+Deed type: {*}|Tipo de escritura: $1
+{#} parcels, one sale|$1 parcelas, una venta
+{#} parcels, one property|$1 parcelas, una propiedad
+Home, {#} sq ft|Casa, $1 pies²
+Similarity: {#} out of 100|Parecido: $1 de 100
+No data for {*}, so the other items carry the score.|No hay datos de $1, así que los demás elementos forman el puntaje.
+{#} sales fit the dates and filters.|$1 ventas cumplen con las fechas y los filtros.
+{#} homes fit the dates and filters.|$1 casas cumplen con los filtros.
+{#} were left out as too different or not market sales.|$1 se dejaron fuera por ser demasiado diferentes o no ser ventas de mercado.
+{#} passed every limit.|$1 pasaron todos los límites.
+{#} of those are in the same neighborhood.|$1 de ellas están en el mismo vecindario.
+{#} of those are in the same region.|$1 de ellas están en la misma región.
+{#} of those are in the whole county.|$1 de ellas están en todo el condado.
+{#} scored under {#} and can never be in the top {#}.|$1 tuvieron un puntaje menor de $2 y nunca pueden estar entre las $3 mejores.
+The rest are scored 0 to 100 on {*}.|A las demás se les da un puntaje de 0 a 100 según $1.
+living area ({#})|área habitable ($1)
+location ({#})|ubicación ($1)
+quality ({#})|calidad ($1)
+age ({#})|antigüedad ($1)
+condition ({#})|estado ($1)
+building style ({#})|estilo ($1)
+lot size ({#})|terreno ($1)
+sale date ({#})|fecha de venta ($1)
+view ({#})|vista ($1)
+Taken out: {*}|Eliminadas: $1
+{#} were not market sales|$1 no eran ventas de mercado
+{#} were sold with other parcels|$1 se vendieron con otras parcelas
+{#} sold after the valuation date|$1 se vendieron después de la fecha de valoración
+{#} came with land that is not next door|$1 incluían terreno que no está al lado
+{#} had a different number of homes in the sale|$1 tenían otra cantidad de casas en la venta
+{#} were a different property type|$1 eran otro tipo de propiedad
+{#} did not match on waterfront|$1 no coincidían en estar o no frente al agua
+{#} were more than {#} larger or smaller|$1 eran más de $2 más grandes o más pequeñas
+{#} were built more than {#} years apart|$1 se construyeron con más de $2 años de diferencia
+{#} were more than {#} step apart in quality|$1 tenían más de $2 nivel de diferencia en calidad
+{#} were more than {#} steps apart in quality|$1 tenían más de $2 niveles de diferencia en calidad
+{#} were more than {#} step apart in condition|$1 tenían más de $2 nivel de diferencia en estado
+{#} were more than {#} steps apart in condition|$1 tenían más de $2 niveles de diferencia en estado
+{#} had a lot more than {#} times larger or smaller|$1 tenían un terreno más de $2 veces mayor o menor
+The public file has no sales codes, so {#} sales from the last three years were set aside for the office to confirm, because the price was far from the market value or the home was built later.|El archivo público no tiene códigos de venta, así que se apartaron $1 ventas de los últimos tres años para que la oficina las confirme, porque el precio estaba lejos del valor de mercado o la casa se construyó después.
+The current county website preset is the exception: it limits sale prices to within {#} of the market value.|La excepción es el ajuste del sitio web actual del condado: limita los precios a dentro del $1 del valor de mercado.
+Prices were limited to {*} to {*}.|Los precios se limitaron de $1 a $2.
+Preset: {*}|Ajuste: $1
+Filters ({#})|Filtros ($1)
+What does {*} mean?|¿Qué significa $1?
+Comparables for {*}|Comparables para $1
+Comparable {#}|Comparable $1
+Comparable sales for {*}|Ventas comparables para $1
+Comparable assessments for {*}|Valores tasados comparables para $1
+Parcel {*}.|Parcela $1.
+Prepared {#}.|Preparado el $1.
+is {#} parcels sold together: {*}.|son $1 parcelas vendidas juntas: $2.
+is {#} parcels compared as one property: {*}.|son $1 parcelas comparadas como una propiedad: $2.
+{*} (home, {*})|$1 (casa, $2)
+{*} (land, {*})|$1 (terreno, $2)
+{*} (land, )|$1 (terreno)
+city {*}|ciudad $1
+neighborhood {*}|vecindario $1
+property type {*}|tipo de propiedad $1
+building style {*}|estilo de la casa $1
+quality {*}|calidad $1
+condition {*}|estado $1
+heat {*}|calefacción $1
+fireplace {*}|chimenea $1
+view {*}|vista $1
+waterfront {*}|frente al agua: $1
+homes on the property {#}|casas en la propiedad $1
+effective year built {#}|año efectivo de construcción $1
+finished basement {#}|sótano terminado $1
+Living area: {#}|Área habitable: $1
+Location: {#}|Ubicación: $1
+Quality: {#}|Calidad: $1
+Age: {#}|Antigüedad: $1
+Condition: {#}|Estado: $1
+Building style: {#}|Estilo de la casa: $1
+Lot size: {#}|Tamaño del terreno: $1
+Sale date: {#}|Fecha de venta: $1
+View: {#}|Vista: $1
+Valuation date: {#}|Fecha de valoración: $1
+{#} of these {#} are in the same neighborhood.|$1 de estas $2 están en el mismo vecindario.
+{#} of the {#} comparables are in the same neighborhood.|$1 de las $2 comparables están en el mismo vecindario.
+This home sold for {#} on {#}.|Esta casa se vendió por $1 el $2.
+These {#} sales run from {#} to {#}.|Estas $1 ventas van de $2 a $3.
+{#} sales so far|$1 ventas hasta ahora
+home site and view ({#})|terreno y vista ($1)
+Home site and view: {#}|Terreno y vista: $1
+Top {#}|$1 mejores
+All {#}|Todas $1
+garage sq ft {#}|garaje, pies² $1
+porch sq ft {#}|porche, pies² $1
+unfinished basement {#}|sótano sin terminar $1
+total living area {#}|área habitable total $1
+built {#}|construida en $1
+{#} baths|$1 baños
+{#} bath|$1 baño
+The market value is {#} above the middle sale price.|El valor de mercado está $1 por encima del precio de venta mediano.
+The market value is {#} below the middle sale price.|El valor de mercado está $1 por debajo del precio de venta mediano.
+{#} of {#} are from the same neighborhood.|$1 de $2 son del mismo vecindario.
+Only {#} close enough.|Solo $1 lo bastante parecidas.
+It sold together with {#} other parcel.|Se vendió junto con $1 parcela más.
+It sold together with {#} other parcels.|Se vendió junto con $1 parcelas más.
+Comparing {#} parcels as one.|Comparando $1 parcelas como una.
+{#} out of 100|$1 de 100
+Sale {#}|Venta $1
+Filters and sale dates ({#})|Filtros y fechas de venta ($1)
+{#} of {#}|$1 de $2
+Reading {*}, {#} MB|Leyendo $1, $2 MB
+Map file: {#} parcels, matched on the {*} column.|Mapa: $1 parcelas, unidas por la columna $2.
+Improvements: {#} building parts on {#} properties.|Improvements: $1 partes de edificios en $2 propiedades.
+Quality, condition, and style found.|Se encontraron calidad, estado y estilo.
+Land: sizes for {#} properties.|Land: tamaños de $1 propiedades.
+You are all set.|Todo listo.
+All set.|Todo listo.
+{#} of {#} properties are on the map.|$1 de $2 propiedades están en el mapa.
+`.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });
