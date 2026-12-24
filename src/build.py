@@ -13,7 +13,7 @@ rd = lambda f: open(os.path.join(here, f), encoding="utf-8").read()
 b64 = lambda f: base64.b64encode(open(os.path.join(here, f), "rb").read()).decode()
 view = "public" if "public" in sys.argv[1:] else "office"
 t = rd("tpl.html").replace("/*FONTS*/", rd("fonts.css"))
-for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js"), ("BASE", "base.js"), ("SAMPLE", "sample.js"), ("IO", "io.js"), ("PACK", "pack.js"), ("APP", "app.js")]:
+for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js"), ("BASE", "base.js"), ("SAMPLE", "sample.js"), ("IO", "io.js"), ("PACK", "pack.js"), ("FIND", "find.js"), ("APP", "app.js")]:
     t = t.replace(f"/*{key}*/", rd(f))
 t = t.replace("/*SEAL*/", b64("seal.png")).replace("/*HERO*/", b64("hero.jpg"))
 house = "{}"

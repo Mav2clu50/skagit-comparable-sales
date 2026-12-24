@@ -29,7 +29,10 @@ header{background:var(--navy);color:#fff;display:flex;gap:10px 16px;align-items:
 header h1{font-size:23px;line-height:1.15;font-weight:700}
 #find{position:relative;flex:1 1 280px;max-width:620px;margin-left:auto}#q{width:100%;min-height:44px;border:0;background:#fff;color:#14202b;padding-right:44px}#q::placeholder{color:#54636f}
 #qx{position:absolute;right:2px;top:2px;border:0;background:none;color:#14202b}
-#ac{position:absolute;z-index:30;left:0;right:0;top:48px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0005;overflow:auto;max-height:330px}
+#ac{position:absolute;z-index:30;left:0;right:0;top:48px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0005;overflow:auto;max-height:min(440px,60vh)}#ac p{margin:0;padding:10px 12px 4px}#ac .more{padding-right:34px;position:relative}#ac .more:after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.6}
+#by{display:none;gap:4px;background:var(--panel);z-index:31}#by button{flex:1;min-height:40px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px}#by button[aria-pressed=true]{background:#1f5fa8;color:#fff;border-color:#1f5fa8}#ac button .sm{display:block}
+#find:focus-within #by,.typing #by{display:flex;position:absolute;left:0;right:0;top:48px;padding:6px;border:1px solid var(--line);border-radius:10px 10px 0 0}#find:focus-within #ac,.typing #ac{top:101px;border-radius:0 0 10px 10px}
+@media(min-width:1180px){#by,#find:focus-within #by,.typing #by{display:flex;position:absolute;left:4px;right:auto;top:4px;padding:0;border:0;background:none}#by button{min-height:36px;padding:0 11px;font-size:14px;border-color:transparent;background:#e9eef3;color:#14202b}#by button[aria-pressed=true]{background:#1f5fa8;color:#fff}#q{padding-left:168px}#find:focus-within #ac,.typing #ac{top:48px;border-radius:10px}}
 #ac button{display:block;width:100%;text-align:left;border:0;border-radius:0;font-weight:400;white-space:normal}#ac button:hover,#ac button.k{background:var(--soft)}
 header .t{background:none;border-color:#ffffff55;color:#fff}
 .note{background:light-dark(#fff3dc,#3a2c0c);color:light-dark(#4b3200,#ffe2ab);padding:0 16px;font-size:14px;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}.note button{min-height:32px;color:inherit;text-decoration:underline;font-size:14px;padding:2px 0}
@@ -37,7 +40,7 @@ header .t{background:none;border-color:#ffffff55;color:#fff}
 </style>
 <header><img id="seal" alt="Skagit County seal" src="data:image/png;base64,/*SEAL*/"><div class="ttl"><span>Skagit County Assessor</span><h1>Comparable Sales</h1></div>
 <p id="pitch">What did homes like yours sell for?</p>
-<div id="find"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="ac" autocomplete="off" placeholder="Address or parcel number" aria-label="Address or parcel number"><button id="qx" aria-label="Clear the home you picked">✕</button><div id="ac" role="listbox" hidden></div></div>
+<div id="find"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="ac" autocomplete="off" placeholder="House number and street" aria-label="House number and street"><button id="qx" aria-label="Clear the home you picked">✕</button><div id="by" role="group" aria-label="Search by"><button type="button" data-by="addr" aria-pressed="true">Address</button><button type="button" data-by="parcel" aria-pressed="false">Parcel</button></div><div id="ac" role="listbox" hidden></div></div>
 <div class="seg" id="vw" role="group" aria-label="View"><button data-v="office">Office view</button><button data-v="public">Public view</button></div><div class="seg" id="lng" role="group" aria-label="Language / Idioma" translate="no"><button data-l="en" lang="en">English</button><button data-l="es" lang="es">Español</button></div><button id="bBig" aria-pressed="false">Larger text</button><button id="bHelp">Help</button><button id="bMenu" aria-label="Menu"><svg width="22" height="16" viewBox="0 0 22 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5h19M1.5 8h19M1.5 14.5h19"/></svg></button></header>
 <span id="nt" hidden></span>
 <div id="bar" role="toolbar" aria-label="Search controls">
@@ -125,6 +128,7 @@ button.card{display:grid;grid-template-columns:30px minmax(0,1fr) 10px;gap:0 12p
 .tabs5{display:flex;gap:8px}.tabs5 button{flex:1;min-height:44px;font-size:17px;padding:0}.tabs5 [aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 body.home #bTop,body.home #bReset{display:none}
 @media(min-width:900px) and (max-width:1240px){#bBig,header .ttl span{display:none}}
+@media(min-width:900px) and (max-width:1000px){.pub header .ttl{display:none}}
 @media(max-width:899px){
  body{grid-template-rows:auto minmax(0,1fr) auto}#bar,#vw,#bBig,#bHelp,#mc #zi,#mc #zo,#mc #md,#ml,#key{display:none!important}
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#mapbox,#list{grid-area:1/1}#list{border:0}#mapbox{visibility:hidden}.mapv #mapbox{visibility:visible}.mapv #list{visibility:hidden}
@@ -134,7 +138,7 @@ body.home #bTop,body.home #bReset{display:none}
  .home:not(.mapv) header>*{order:3}.home:not(.mapv) #seal,.home:not(.mapv) .ttl{order:0}.home:not(.mapv) #lng,.home:not(.mapv) #bMenu{order:1}.home:not(.mapv) #pitch{order:2}
  .home:not(.mapv) #seal{width:46px;height:46px}.home:not(.mapv) .ttl{display:block;flex:1;line-height:1.15}.home:not(.mapv) header .ttl span{white-space:normal;line-height:1.15}.home:not(.mapv) header h1{font-size:18px}.home:not(.mapv) #lng:not([hidden]){display:flex}.home:not(.mapv) #lng button{min-height:36px;padding:2px 9px;font-size:14px}.home:not(.mapv) #lng button[aria-pressed=true]{display:none}.home:not(.mapv) #lng button{border-radius:9px;margin:0}
  .home:not(.mapv) #pitch{display:block;flex-basis:100%;font-size:35px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:auto 0 14px;text-wrap:balance}.home:not(.mapv) #find{flex:1 0 100%;margin:0 0 auto}.home:not(.mapv) #q{min-height:56px;font-size:18px;border-radius:12px;padding-left:16px}.home #qx{display:none}
- .home:not(.mapv) #ac{top:62px}.home.typing:not(.mapv) header{min-height:0;padding-bottom:12px}.home.typing #pitch,.home.typing .ttl span{display:none!important}
+ .home:not(.mapv) #by,.home:not(.mapv) #find:focus-within #by{display:flex;position:static;padding:0;margin-top:8px;border:0;background:none}.home:not(.mapv) #by button{min-height:44px;background:#ffffff24;border-color:#ffffff70;color:#fff;font-size:16px}.home:not(.mapv) #by button[aria-pressed=true]{background:#fff;color:#002b50;border-color:#fff}.home:not(.mapv) #ac,.home:not(.mapv) #find:focus-within #ac{top:118px;border-radius:10px}.home.typing:not(.mapv) header{min-height:0;padding-bottom:12px}.home.typing #pitch,.home.typing .ttl span{display:none!important}
  .home .rows,.home .hd,.home #list .pad{display:none}.wel .ph{display:inline-block}.home .foot{border:0}
  #nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel);border-top:1px solid var(--line);padding:4px 6px max(4px,env(safe-area-inset-bottom))}#nav button{border:0;background:none;display:grid;justify-items:center;gap:1px;font-size:13px;min-height:52px;padding:4px;color:var(--link)}.home:not(.mapv) #nav{display:none}.home #nFil{display:none}
  dialog,dialog.nar{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92dvh}
@@ -153,5 +157,6 @@ body.home #bTop,body.home #bReset{display:none}
 /*SAMPLE*/
 /*IO*/
 /*PACK*/
+/*FIND*/
 /*APP*/
 </script></body></html>

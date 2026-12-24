@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.12 (December 24, 2026), a smarter search
+
+- A switch on the search box picks **Address** or **Parcel**. It stays where it was left in that browser.
+- An address search reads the house number, street, unit and town separately. Typing 3300 lists homes at 3300, not parcel numbers near P33000.
+- Small spelling mistakes, missing directions, wrong endings such as Ave for St, words run together, and other names for state highways all still find the address.
+- A street name alone lists the street in each town, then its homes in order.
+- An address shared by many properties, such as a park, is one line that opens to all of them with size and year.
+- Results show the town, size and parcel number instead of the assessment neighborhood.
+- No scores, limits, or picks changed.
+
+**Learned in review**
+
+- Search had been tested by typing whole addresses that were known to exist. Nobody types that way. The test now covers partial numbers, typos and shared addresses.
+
 ## 0.11 (December 24, 2026), fixes from the check of the live site
 
 - The sentence about land now says it may explain part of the difference only when it runs the same way as the prices. Otherwise it only states whether most of these homes have more or less land. The report follows the same rule.

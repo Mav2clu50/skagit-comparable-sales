@@ -42,6 +42,11 @@ Preset: my changes|Ajuste: mis cambios
 Draw an area|Dibujar un área
 Drag around an area|Arrastre alrededor de un área
 Clear the area|Quitar el área
+House number and street|Número y calle
+Parcel number, P is optional|Número de parcela, la P es opcional
+Search by|Buscar por
+Closest spelling:|Escritura más parecida:
+No parcel has that number. Check it, or switch to Address.|Ninguna parcela tiene ese número. Revíselo o cambie a Dirección.
 Look past the edge of the map|Buscar más allá del borde del mapa
 Nothing close enough has sold in the area you drew.|No se ha vendido nada lo bastante parecido en el área que dibujó.
 Nothing close enough has sold on the map right now.|No se ha vendido nada lo bastante parecido en el mapa que ve ahora.
@@ -601,7 +606,8 @@ Look up a word|Buscar una palabra
 No help topic matches that.|Ningún tema de ayuda coincide.
 Call us at (360) 416-1780 and we will walk you through it.|Llámenos al (360) 416-1780 y le guiamos paso a paso.
 Find a home|Buscar una casa
-Type an address or parcel number in the search box, then pick it from the list.|Escriba una dirección o un número de parcela en el cuadro de búsqueda y elíjala de la lista.
+on the search box, start typing, then pick from the list.|en el cuadro de búsqueda, empiece a escribir y elija de la lista.
+Just the house number is often enough, and small spelling mistakes are fine.|Muchas veces basta con el número de la casa, y no importan los errores pequeños de escritura.
 Just the street number is often enough.|Muchas veces basta con el número de la calle.
 You can also move the map and tap any home, then press|También puede mover el mapa, tocar cualquier casa y presionar
 Get the five best comparables|Ver las cinco mejores comparables
@@ -969,6 +975,8 @@ That price also bought {#} other parcels that are not next door, so it is not th
 {#} market value|valor de mercado de $1
 parcels in the sale {#}|parcelas en la venta $1
 other living area on the property {#}|otra superficie habitable en la propiedad $1
+{#} properties|$1 propiedades
+{#} properties share this address. Pick one by parcel number, size, or year.|$1 propiedades comparten esta dirección. Elija una por número de parcela, tamaño o año.
 neighborhood {*}|vecindario $1
 property type {*}|tipo de propiedad $1
 building style {*}|estilo de la casa $1
