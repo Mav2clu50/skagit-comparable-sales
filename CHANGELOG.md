@@ -1,12 +1,14 @@
 # Changelog
 
-## 0.16 (December 24, 2026), appeal packets and stipulations
+## 0.16 (December 24, 2026), appeal packets, stipulations, and letters
 
-- **Appeal packets**, in the office view. Same order as the office's packets: letter, summary, description, comments, ranked sales, conclusion, grid, map.
-- **Starts from the taxpayer's petition.** The page reads a PDF or photo in the browser, finds the home, fills in the fields, and drafts a response to each sale and each piece of evidence.
+- **Appeal packets**, in the office view. Same order as the office's packets: letter, property summary with a photo, comments, ranked sales, conclusion, grid, map. The grid prints sideways and holds up to 8 sales. When the recommended value differs from the roll, both show in the ranked sales.
+- **Starts from the taxpayer's petition.** The page reads the state's form or the county's online petition, as a PDF or photo, in the browser, finds the home, fills in the fields, and drafts a response to each sale and each piece of evidence.
 - **Every field fills itself in and can be changed.** The agreed value on a stipulation is the exception. It stays blank until staff enter it.
 - **Choosing sales.** Lock, swap, add, remove, reorder, compare first, undo, and go back to the tool's picks. Any sale can be used, and the page says why it was skipped.
 - **Stipulations**, based on the office's form and the state's form 64 0078, with the date lines the state form has.
+- **Withdrawal of appeal** and the **first letter** to a taxpayer who files, from the office's own wording. The first letter fills in the year, the sales dates, and the area revalued that year.
+- **Links to the sales study.** The letters give the web page where every sale used in the study is listed.
 - **Extra sections** with text, photos, or a table, anywhere in the packet.
 - **Save and reopen** a packet as a file. Print or save as PDF. Pages say Draft until the checks are done.
 - **How we picked** is now a few plain sentences. The office can open the numbers behind it.
@@ -16,6 +18,7 @@
 
 - Typing one fact in two places is how a packet gets out of step. Each fact is now written once, and the sums are checked before it prints as final.
 - A long grid ran off the page for some homes. Checking hundreds of real parcels found it. Looking at one sample did not.
+- A made up form did not prove much. The county's online petition is laid out differently from the state's form, and it took a test of its own.
 
 ## 0.15 (December 24, 2026), total living area
 

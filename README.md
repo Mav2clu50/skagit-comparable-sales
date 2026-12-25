@@ -14,15 +14,17 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 - **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
 - **Public view** at the top of the page on a computer, or in the menu on a phone, shows what the public would see, including Spanish. A fluent speaker has not checked the Spanish yet.
 
-## Appeal packets and stipulations
+## Appeal packets, stipulations, and letters
 
 Office view only, in English. Press **Appeal packets** at the top, then **Start from a petition**. Or pick a home first and press **Appeal packet or stipulation**.
 
-1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
+1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075 and the county's online petition. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
 2. **Sales.** Start from the tool's picks. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
 3. **Details.** Every field fills itself in and can be changed, including facts about the subject and each sale.
 4. **Extra sections.** Text, photos, or a table, anywhere in the packet.
-5. **Check and print.** Pages print with the word Draft until every sale is confirmed and every response is finished.
+5. **Check and print.** The sales grid prints sideways and holds up to 8 sales. Pages print with the word Draft until every sale is confirmed and every response is finished.
+
+The menu at the top switches between the **appeal packet**, the **stipulation**, the **withdrawal of appeal**, and the **first letter** to a taxpayer who files. All four use the same facts, so nothing is typed twice. Office names, phone numbers, the sales study web page, and the standard wording are under Details.
 
 What to know:
 
@@ -49,6 +51,7 @@ La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own di
 
 - Separate code in `tests/check_picks.py` works out the same picks from the written rules. It matched on 600 sampled properties and on 797 more (December 24, 2026).
 - Separate code in `tests/check_packet.py` checked every number and claim on 420 packets for real parcels, with made up names (December 24, 2026).
+- `tests/check_petition.py` makes up a petition like the county's online form, saves it as pictures, and checks what the page reads from it.
 - In a sample of 600 residential properties, 100 from each inspection cycle, 73% got a full five. Typical single family homes did best (93%). Duplexes to fourplexes (50%), waterfront (43%), and vacant land (17%) did worst. Harder types were sampled heavily on purpose.
 - With a home's own sale hidden, the middle price of its comparables landed a median of about 8% from the real price for single family homes. Manufactured homes on leased land missed by about 22%.
 - Not tested: whether each sale was truly a market sale, and whether an appraiser would agree with each pick.
