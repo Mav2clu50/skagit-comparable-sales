@@ -1163,8 +1163,9 @@ From county records.|Según los registros del condado.
 Not an appraisal, and not an official determination of value.|No es un avalúo ni una determinación oficial del valor.
 The county's sale list could not be reached, so these sales were checked by deed and price instead.|No se pudo consultar la lista de ventas del condado, así que estas ventas se revisaron por escritura y precio.
 The county's list of reviewed sales could not be reached, so these were checked by deed and price.|No se pudo consultar la lista de ventas revisadas del condado, así que estas se revisaron por escritura y precio.
-These are close matches.|Estas ventas son muy parecidas a esta casa.
-We also try to include a higher and a lower sale, so you see both sides.|También tratamos de incluir una venta más alta y una más baja, para que vea ambos lados.
+These are the most similar sales.|Estas son las ventas más parecidas.
+We try to include one above and one below the assessed value, so you see both sides.|Tratamos de incluir una por encima y una por debajo del valor tasado, para que vea ambos lados.
+We try to include one above and one below the full value, so you see both sides.|Tratamos de incluir una por encima y una por debajo del valor completo, para que vea ambos lados.
 Nothing close to this has sold lately, so we looked further.|No se ha vendido nada muy parecido últimamente, así que buscamos más allá.
 These sales are older or less alike.|Estas ventas son más antiguas o menos parecidas.
 They are a starting point, not a close match.|Son un punto de partida, no una comparación cercana.

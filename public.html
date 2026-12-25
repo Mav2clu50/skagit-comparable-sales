@@ -1718,8 +1718,9 @@ From county records.|Según los registros del condado.
 Not an appraisal, and not an official determination of value.|No es un avalúo ni una determinación oficial del valor.
 The county's sale list could not be reached, so these sales were checked by deed and price instead.|No se pudo consultar la lista de ventas del condado, así que estas ventas se revisaron por escritura y precio.
 The county's list of reviewed sales could not be reached, so these were checked by deed and price.|No se pudo consultar la lista de ventas revisadas del condado, así que estas se revisaron por escritura y precio.
-These are close matches.|Estas ventas son muy parecidas a esta casa.
-We also try to include a higher and a lower sale, so you see both sides.|También tratamos de incluir una venta más alta y una más baja, para que vea ambos lados.
+These are the most similar sales.|Estas son las ventas más parecidas.
+We try to include one above and one below the assessed value, so you see both sides.|Tratamos de incluir una por encima y una por debajo del valor tasado, para que vea ambos lados.
+We try to include one above and one below the full value, so you see both sides.|Tratamos de incluir una por encima y una por debajo del valor completo, para que vea ambos lados.
 Nothing close to this has sold lately, so we looked further.|No se ha vendido nada muy parecido últimamente, así que buscamos más allá.
 These sales are older or less alike.|Estas ventas son más antiguas o menos parecidas.
 They are a starting point, not a close match.|Son un punto de partida, no una comparación cercana.
@@ -2289,7 +2290,7 @@ function makeFind(parcels,town){
 
 /* ===== Page ===== */
 {
-const VER="0.22",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VER="0.23",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=n=>n==null?"":"$"+Math.round(n).toLocaleString("en-US"),kfmt=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?1:2)+"M":"$"+Math.round(n/1000)+"K",int=n=>n==null?"":Math.round(n).toLocaleString("en-US");
 const fdate=t=>new Date(t).toLocaleDateString(LANG==="es"?"es-US":"en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}),iso=t=>new Date(t).toISOString().slice(0,10),lotf=n=>n==null?"":n>=21780?(n/43560).toFixed(2)+" acres":int(n)+" sq ft";
 const today=()=>{ const d=new Date(); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); },gradeN=v=>v==null?"":QN[Math.floor(v)]+(v%1?" plus":"");
@@ -2346,7 +2347,7 @@ let HOUSE=fixCfg(ONPUB?{}:store.get("cfg"),fixCfg(BAKED)),MINE=ONPUB?{}:store.ge
 S.cfg=clone(HOUSE); S.per=ONPUB?pubPer(HOUSE.per):HOUSE.per; S.where=HOUSE.where;
 /* the rules in force for the home being compared */
 /* asking for other kinds of sale steps past the market sale rule, because the filter has already picked them */
-const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ e={...e,limits:{...e.limits,split:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
+const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ /* the most similar sales. None is swapped in just because it is more or less desirable */ e={...e,both:false,limits:{...e.limits,split:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
 function rescreen(){ if(S.D&&S.D.unver) LK.set=screen(S.D.parcels,S.cfg.screen); }
 
 let IX=new Map(),R=null,rows=[],SL=[],LK={};
@@ -2689,24 +2690,23 @@ function further(s){ const L=eff(S.cfg,s).limits,A={sizePct:Math.max(L.sizePct,4
 /* fills the list up to five. Notes on each added sale say what makes it a wider match */
 function reach(t){ const s=S.subj,N=S.cfg.count||5; S.sx=null; if(!S.pub||S.mode!=="sale"||!s||noCmp(s)||t.length>=N) return t;
   const base=CF(),w0=window_(),out=[...t],got=new Set(out.map(r=>r.c.id)),acc={per:null,lim:{},ms:base.minScore,kin:null},why={}; let used=null;
-  const lk=new Map(),dir=r=>{ if(r.own) return 0; let v=lk.get(r.c.id); if(v===undefined){ const l=lean(s,r.c,base.lean); lk.set(r.c.id,v=l?l.d:0); } return v; };
-  const sidesOf=[...(s.av>0?[r=>r.c.sale.price>=s.av,r=>r.c.sale.price<=s.av]:[]),r=>dir(r)===1,r=>dir(r)===-1];
+  const sidesOf=s.av>0?[r=>r.c.sale.price>=s.av,r=>r.c.sale.price<=s.av]:[];
   const note_=c=>{ const g=gate(s,c,{...base.limits,sameUse:false,water:false},"sale",S.cfg.valueDate),o=[]; if(c.sale.t<w0[0]||c.sale.t>w0[1]) o.push("older sale"); if(s.use!==c.use&&!(bare(s)&&bare(c))) o.push("another kind of property"); if(s.wf===1&&c.wf!==1) o.push("not on the water"); if(!c.ownSale&&(g&&g!=="self"&&g!=="use"&&g!=="water"||Math.round(score(s,c,base).score)<base.minScore)) o.push("less alike"); return o; };
   for(const q of further(s)){ if(out.length>=N) break;
     if(q.per){ if(S.perSet||S.per==="custom"||S.per!=="v9"&&+q.per<=+S.per) continue; acc.per=q.per; } if(q.lim) Object.assign(acc.lim,q.lim); if(q.kin) acc.kin=q.kin; if(q.ms) acc.ms=Math.min(acc.ms,q.ms);
     S.sx={per:acc.per,lim:{...acc.lim},ms:acc.ms,kin:acc.kin}; const E=CF(),mi=E.limits.far||1e9,r=rank(s,pool_(),E,S.where==="auto"?"all":S.where),nb=x=>s.nb&&x.c.nb===s.nb?0:1,rk=x=>(unitDiff(s,x.c)?4:0)+(farOff(s,x.c,mi)?2:0)+(q.per?nb(x):0),n0=out.length;
     if(r.own&&!got.has(r.own.c.id)&&!whyOut(r.own.c)){ out.unshift(r.own); got.add(r.own.c.id); why[r.own.c.id]=note_(r.own.c); }
     const C=r.list.filter(x=>Math.round(x.score)>=acc.ms&&!got.has(x.c.id)&&!S.gone.has(x.c.id)&&!whyOut(x.c)).map((x,i)=>[rk(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
-    while(out.length<N&&C.length){ const W=sidesOf.filter(f=>!out.some(f)); let i=0; if(W.length&&W.length>=N-out.length) for(const f of W){ const k=C.findIndex(f); if(k>=0&&(sidesOf.indexOf(f)<sidesOf.length-2||C[0].score-C[k].score<=(S.cfg.giveUp??15))){ i=k; break; } } const x=C.splice(i,1)[0]; out.push(x); got.add(x.c.id); why[x.c.id]=note_(x.c); }
+    while(out.length<N&&C.length){ const W=sidesOf.filter(f=>!out.some(f)); let i=0; if(W.length&&W.length>=N-out.length) for(const f of W){ const k=C.findIndex(f); if(k>=0){ i=k; break; } } const x=C.splice(i,1)[0]; out.push(x); got.add(x.c.id); why[x.c.id]=note_(x.c); }
     if(out.length>n0) used=S.sx; }
   if(!used){ S.sx=null; return t; }
-  const has_=f=>out.some(f),P=s.av>0?!has_(sidesOf[0])?"up":!has_(sidesOf[1])?"dn":"":"",D=sidesOf.slice(-2);
-  S.sx={...used,why,near:t.length,n:out.length,br:s.av>0?{miss:P,alt:null}:null,ln:{miss:[...(has_(D[0])?[]:[1]),...(has_(D[1])?[]:[-1])],add:{}}}; return out; }
+  const has_=f=>out.some(f),P=s.av>0?!has_(sidesOf[0])?"up":!has_(sidesOf[1])?"dn":"":"";
+  S.sx={...used,why,near:t.length,n:out.length,br:s.av>0?{miss:P,alt:null}:null,ln:null}; return out; }
 /* the note a sale carries when it came from the wider search */
 const sxNote=c=>{ const w=S.pub&&S.sx&&S.sx.why[c.id]; return w?w.length?"Wider search: "+w.join(", "):"Wider search":""; };
 /* what the page says over the list */
 function pickText(n){ const x=S.sx; if(!n) return "Choose sales from the list below, from the map, or by address."; if(S.mine) return "These are the sales you chose. Add or remove any of them.";
-  if(!x) return "These are close matches. We also try to include a higher and a lower sale, so you see both sides."; if(!x.near) return "Nothing close to this has sold lately, so we looked further. These sales are older or less alike. They are a starting point, not a close match."; return `${x.near} of these ${x.near===1?"is a close match":"are close matches"}. We looked further to fill the list, so the rest are older or less alike.`; }
+  if(!x) return fv("These are the most similar sales. We try to include one above and one below the assessed value, so you see both sides."); if(!x.near) return "Nothing close to this has sold lately, so we looked further. These sales are older or less alike. They are a starting point, not a close match."; return `${x.near} of these ${x.near===1?"is a close match":"are close matches"}. We looked further to fill the list, so the rest are older or less alike.`; }
 function sumText(ch){ const v=ch.map(r=>r.c.sale.price); if(!v.length) return ""; return v.length===1?`This sale was ${usd(v[0])}.`:`These ${v.length} sales run from ${usd(Math.min(...v))} to ${usd(Math.max(...v))}. The middle price is ${usd(median(v))}.`; }
 const NOTAP="From county records. Not an appraisal, and not an official determination of value.";
 /* a sale whose price runs against its direction. Said once, on the sale that stands out */

@@ -1,6 +1,6 @@
 /* ===== Page ===== */
 {
-const VER="0.22",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VER="0.23",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=n=>n==null?"":"$"+Math.round(n).toLocaleString("en-US"),kfmt=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?1:2)+"M":"$"+Math.round(n/1000)+"K",int=n=>n==null?"":Math.round(n).toLocaleString("en-US");
 const fdate=t=>new Date(t).toLocaleDateString(LANG==="es"?"es-US":"en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}),iso=t=>new Date(t).toISOString().slice(0,10),lotf=n=>n==null?"":n>=21780?(n/43560).toFixed(2)+" acres":int(n)+" sq ft";
 const today=()=>{ const d=new Date(); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); },gradeN=v=>v==null?"":QN[Math.floor(v)]+(v%1?" plus":"");
@@ -61,7 +61,7 @@ let HOUSE=fixCfg(ONPUB?{}:store.get("cfg"),fixCfg(BAKED)),MINE=ONPUB?{}:store.ge
 S.cfg=clone(HOUSE); S.per=ONPUB?pubPer(HOUSE.per):HOUSE.per; S.where=HOUSE.where;
 /* the rules in force for the home being compared */
 /* asking for other kinds of sale steps past the market sale rule, because the filter has already picked them */
-const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ e={...e,limits:{...e.limits,split:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
+const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ /* the most similar sales. None is swapped in just because it is more or less desirable */ e={...e,both:false,limits:{...e.limits,split:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
 function rescreen(){ if(S.D&&S.D.unver) LK.set=screen(S.D.parcels,S.cfg.screen); }
 /*OFFICE*/
 /* the office settings travel with the page when it is open in Claude. Anywhere else they stay in this browser */
