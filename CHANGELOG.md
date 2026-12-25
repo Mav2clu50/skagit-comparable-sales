@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.22 (December 25, 2026), fixes from the staff audit
+## 0.23 (December 25, 2026), fixes from the staff audit
 
 **Appeal packets**
 
@@ -17,15 +17,53 @@
 
 - **New settings for three cycles.** Living area gets half its usual weight in Anacortes, Sedro Woolley, and Concrete, and quality gets more in Concrete. All three have their own direction strengths. They were tuned on 4,009 single family cases and judged on homes left out of the tuning. Concrete is a clear gain (average miss 15.1% to 14.2%). The other two are small. Burlington, La Conner/Conway, and Mount Vernon did not change. A browser with saved settings gets the new numbers once, except in a cycle where the office had set its own.
 - **Property with no living area on record is compared only with other property that has none.** Before, it could be compared with full priced houses.
+- **Land is compared with land,** whichever residential code it carries, the same as the public page since 0.22. One difference: the public page leaves out a lot whose price is over twice its own recorded value. The office page keeps it, because a value should not screen the sales in an appeal and staff can see when a lot sold with a home.
 - **Commercial and other property that is neither a home nor residential land gets no comparables.** The page gives the office's phone number. A setting turns them back on.
 - **Farm homes are compared with homes on their own land.** If that comes up short, sales PACS codes Open Space are used too, each labeled a current use sale. The sale has to have a lot size on record. In a sample of 120 farm homes, lists with a full five went from none to 52%.
 - **Short lists look further back on their own** for waterfront, land, farm homes, and triplexes and larger: three years before January 1. The page says so. It happens only from the 9 month setting, and never when someone has set filters or drawn an area.
+- **The public page keeps its own wider search** from 0.22. The new settings, the farm home rule, and the January 1 rule apply to both pages, so both still start from the same close matches.
 - **Between sales within 2 points of each other, the one closest to January 1 goes first.** On 1,403 sold houses, comparables more than six months away dropped from 33% to 28%, with no loss of accuracy. At 3 points accuracy began to slip, so 2 is the standard.
 
 **Learned**
 
 - A list of facts to copy has to grow when the scores start using a new fact. A test that checks the copy only against itself will not notice.
 - A rule that makes a list look balanced can also make a conclusion true by design. Keep the two apart.
+
+## 0.22 (December 25, 2026), the public page finds sales for nearly every home
+
+Requested by Danny Hagen after a ten user audit of the public page. All of this is on the public page. The office page picks the same sales as before.
+
+**Who gets comparables**
+
+- **Nearly every home and home site gets five sales.** The page still starts with close matches. When fewer than five sold in the usual dates, it keeps those and fills the rest one step at a time: the last two years, then five years, then more difference in size, age, land, quality, and condition, then a similar kind of property. A waterfront home sees sales off the water only near the end.
+- **Time goes first because it tested best.** For ordinary homes, the closest older sales missed the real price by about 17%. Recent sales of less similar homes missed by 23% to 29%.
+- **Every sale from the wider search says so and why:** older sale, less alike, another kind of property, or not on the water. The page says how many are close matches.
+- **Homes and home sites only.** Commercial, forest, road, and similar parcels used to get sales that made no sense. Now the page shows the record and asks people to call. The same goes for farm, open space, and timber land with no home.
+- **Land is compared with land.** 1,736 parcels coded single family have no home on the roll, and the page was comparing them with house sales. Lots now match lots, whichever residential code they carry. A lot whose price is over twice its own recorded value is left out, because it most likely sold with a home not on the roll yet.
+
+**Plainer**
+
+- One sentence gives the range and the middle price. The list runs from the highest price to the lowest, and its numbers do too.
+- The page no longer says it picked the five closest sales. It says it also tries to include a higher and a lower one, and the note on such a sale shows without opening the row.
+- A sale that sold low or high for what it offers says so, with a likely reason.
+- Homes that share an address, as in a park, show the parcel number, size, and year.
+- "Not an appraisal, and not an official determination of value" is on the page and the reports, with links about appeals and the senior exemption.
+- The page says when the county's sale list could not be reached.
+
+**Links and reports**
+
+- **Each home has its own link,** with the chosen sales and dates. Refresh keeps your place and the back button works. The link holds parcel numbers and dates only, after the # sign, which browsers do not send to the server.
+- **The report is one page.** The full report is a second choice.
+
+**Fixed**
+
+- Custom dates could be chosen on the public page but not typed. They work now, on a phone too.
+- Help and the tour described buttons the public page does not have. After Remove, the keyboard stays in the list.
+- Spanish: "closest" said nearest, condition had the wrong gender, and one word was left in English. New wording was added and still needs a fluent reader.
+
+**What was checked.** `tests/check_wider.py` is new. Across about 1,000 sampled properties, five sales came back for all but one of the homes and home sites. With a made up county list that drops about one in five recent sales, 99% to 100% of each kind still got five. The picks check matched on 797 properties. The one page report fit on one page in both languages, with up to ten sales.
+
+**Learned.** A full list is not the same as a good one. For vacant land, about half of the lists lean on weak matches, so the page has to say that out loud.
 
 ## 0.21 (December 25, 2026), two separate pages
 

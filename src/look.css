@@ -148,3 +148,8 @@
 @media(min-width:900px) and (max-width:1330px){.sk #ml{flex-wrap:wrap}.sk #ml button,.sk #ml select{padding:0 10px;flex:0 0 auto}.sk #ml .sp{flex:1 0 0}}
 @media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr)}.prow>button{justify-self:start;margin:0 0 14px 54px}}
 .landb table{width:100%}.landb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.landb tr.tot td{border-top:2px solid currentColor}
+
+/* the public page: two links side by side, the note on a wider match, and the lines under the assessed value */
+.tx2{display:inline-flex;gap:18px}.sk .rnote,.sk .which{color:#3A4046}.sk .rnote{padding-top:3px}.sk .which{display:block}
+.psum{padding-top:8px;padding-bottom:8px}.psum p{margin:0}.plinks p{margin:0 0 4px}.plinks ul{margin:0;padding-left:20px;display:grid;gap:4px}.plinks a{display:inline-block;padding:4px 0}
+.fr[hidden]{display:none}

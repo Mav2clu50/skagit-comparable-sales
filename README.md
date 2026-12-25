@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.22, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.23, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -27,6 +27,7 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
 - **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
 - **Public page** at the top of the page on a computer, or in the menu on a phone, opens the separate page the public would use, including Spanish. That page has no link back to this one. A fluent speaker has not checked the Spanish yet.
+- **The public page looks further than this one.** When fewer than five close matches have sold, it fills the list with older or less alike sales and marks each one. So a taxpayer may bring in a sale the office page did not pick.
 
 ## Appeal packets, stipulations, and letters
 
@@ -54,7 +55,7 @@ What to know:
 
 ## How the top five are picked
 
-1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront. Property with no living area on record is compared only with other property that has none.
+1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront. Property with no living area on record is compared only with other property that has none, and a home site can match any other home site.
 2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
 3. **Balance.** The five try to include one sale above and one below the property's assessed value, and one more desirable and one less desirable home. An appeal packet leaves out the first half of that, because its conclusion says where the value falls among the sales. **Settings, Appeal packets** turns it back on.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price. The page lists what is better and what is not as good, both, for every sale.
@@ -71,12 +72,12 @@ The look is the Skagit Tool Style, which grows out of the county's levy rate she
 
 ## What is known about accuracy
 
-- Separate code in `tests/check_picks.py` works out the same picks from the written rules. For version 0.22 it matched on 1,647 properties, with and without a list of PACS sale types. `tests/check_sale_types.py` does the same for which sales count, on all 38,804.
+- Separate code in `tests/check_picks.py` works out the same picks from the written rules. For version 0.23 it matched on 1,817 properties, with and without a list of PACS sale types. `tests/check_sale_types.py` does the same for which sales count, on all 38,804.
 - Separate code in `tests/check_packet.py` checks every number and claim on packets for real parcels, with made up names. It also checks that every rating in a packet matches the search page.
 - `tests/check_petition.py` makes up a petition like the county's online form, saves it as pictures, and checks what the page reads from it.
 - In 466 single family homes with the real PACS list, 90% got a full five from the 9 months on each side of January 1.
 - Version 0.16, which used three years of sales, was tested on 600 residential properties, 100 from each inspection cycle, and 73% got a full five. Typical single family homes did best (93%). Duplexes to fourplexes (50%), waterfront (43%), and vacant land (17%) did worst. Harder types were sampled heavily on purpose.
-- Version 0.22 on the live PACS list: with a home's own sale hidden, the middle price of its comparables landed a median of about 7% from the real price, on 1,403 sold houses. Manufactured homes on leased land missed by about 22%.
+- Version 0.23 on the live PACS list: with a home's own sale hidden, the middle price of its comparables landed a median of about 7% from the real price, on 1,403 sold houses. Manufactured homes on leased land missed by about 22%.
 - Not tested: whether an appraiser would agree with each pick, and whether each home is on the land table the page shows.
 
 ## Data
@@ -107,7 +108,7 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html. Build the office view first
 
-Build both every time. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
+Build both every time. What only the public page does, the wider search, the link for each home, and the one page report, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
 To change the starting settings for everyone, save a settings file from the page as `src/house.json` and build again.
 
@@ -137,6 +138,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
     python3 tests/check_views.py       checks that the public page has nothing from the office in it
+    python3 tests/check_wider.py       checks the public page's wider search, home links, and one page report
     python3 tests/check_petition.py    checks that a made up petition is read correctly
     node tests/check_units.js          checks how unit counts are read from made up notes
 

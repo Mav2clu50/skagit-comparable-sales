@@ -3,7 +3,7 @@ const QN=["","Low","Fair","Average","Good","Very good","Excellent"];
 const DAY=864e5, MI=5280;
 const DEF={
   weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
-  limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,farm:true,big:false,other:false,far:10},
+  limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,farm:true,split:true,big:false,other:false,far:10},
   curve:{sizeZero:35,sizeMain:0,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:3,viewMiss:30,viewDiff:60,viewStep:15,bankStep:25,unitMiss:10},
   lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:3.6,siteFar:2,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
   screen:{pacs:true,minPrice:1000,dup:true,built:true,ratio:true,low:50,high:200,deeds:{}},
@@ -88,6 +88,7 @@ function score(s,c,cfg){
 }
 const own=p=>p.hm||(p.sf>0?1:0),homesOf=p=>p.pk?p.pk.homes:own(p),idsOf=p=>p.pk?p.pk.ids:[p.id];
 /* hard limits, in the order they are reported. Returns the first one failed, or "" */
+const LOTS=["Residential land","Single family","Cabin or recreation","Manufactured home"]; /* with no home on it, any of these is a home site */
 const GATES=[
   ["self","The home being compared",()=>true],
   ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok||!!L.cu&&cuSale(c)],
@@ -95,9 +96,11 @@ const GATES=[
   ["after","Sold after the valuation date",(s,c,L,m,v)=>L.after!==false||!(v&&c.sale.t>=Date.parse(v)+DAY)],
   ["apart","Sold with land that is not next door",(s,c,L,m)=>m==="av"||!c.pk||c.pk.touch!==false],
   ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
-  ["use","Different property type",(s,c,L)=>L.sameUse===false||sameKind(s,c,L)],
-  ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)],
-  ["size","Total living area too different",(s,c,L)=>liv(s)?liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9:!liv(c)],
+  ["use","Different property type",(s,c,L)=>L.sameUse===false||sameKind(s,c,L)||!!L.kin&&L.kin.includes(c.use)||!!L.split&&!(liv(s)>0)&&!(liv(c)>0)&&LOTS.includes(s.use)&&LOTS.includes(c.use)],
+  /* land is never compared with a home, or a home with land. On the public page (lotCap), a lot whose price is far over its own recorded value is left out, because it most likely sold with a home that is not on the roll yet. The office page keeps it, since staff can look and a value should not screen their sales */
+  ["bare","One has a home and the other does not",(s,c,L)=>!L.split||(liv(s)>0)===(liv(c)>0)&&(liv(s)>0||!L.lotCap||!(c.av>0)||c.sale.price<=2*c.av)],
+  ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)||!!L.dry&&onWater(s)],
+  ["size","Total living area too different",(s,c,L)=>!liv(s)||(liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9)],
   ["age","Year built too different",(s,c,L)=>!has(s.yb)||(has(c.yb)&&Math.abs(c.yb-s.yb)<=L.ageYrs)],
   ["quality","Quality too different",(s,c,L)=>!has(s.q)||!has(c.q)||Math.abs(c.q-s.q)<=L.qualSteps],
   ["condition","Condition too different",(s,c,L)=>!has(s.cd)||!has(c.cd)||Math.abs(c.cd-s.cd)<=L.condSteps],

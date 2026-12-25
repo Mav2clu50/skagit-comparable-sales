@@ -96,10 +96,12 @@ def sc0(s,c):
     w={**W,**CW.get(cy(s),{})}; return 100*sum(w[k]*v for k,v in f.items())/sum(w[k] for k in f)
 def homes(p): return p['homes'] if 'homes' in p else (G(p,'hm') or (1 if G(p,'sf') else 0))
 ids=lambda p:p.get('ids',[p['id']])
+HS=('Residential land','Single family','Cabin or recreation','Manufactured home')
 def farmhome(s): return s['use']==FARM and total(s)>0
 def cu(c): return not c['sale']['ok'] and c['sale'].get('pt')=='OPEN SPACE' and not c['sale'].get('dup') and c['sale']['price']>=1000
 def kind(s,c):   # a farm home also takes homes on their own land: manufactured with manufactured, houses with houses
     if s['use']==c['use']: return True
+    if not total(s) and not total(c) and s['use'] in HS and c['use'] in HS: return True   # with no home on it, any of these is a home site
     mh=(sk(G(s,'style')) or ('',))[0]=='mh'
     return farmhome(s) and total(c)>0 and c['use']==('Manufactured home' if mh else 'Single family')
 def ok(s,c,cuo=False):
