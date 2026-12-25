@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.17 (not live yet), the Skagit look
+## 0.17 (December 24, 2026), the Skagit look
 
 - **New look** that grows out of the county's levy rate sheet: a blue bar with the seal hanging from it, blue section bars, ruled boxes, square corners, and gray every other row. The rules are in `src/skagit-tool-style.css`, and what belongs to this page alone is in `src/look.css`.
 - **One list.** Each sale is one row with its price bar, highest price first, with this home in its place. The plus sign opens the rest right there. Before, the bars and the list showed the same sales twice.
