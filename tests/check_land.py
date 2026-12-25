@@ -36,7 +36,7 @@ for h in H:
     a = A[h["id"]]; i = h["id"]
     if num(a["Total Market Value"]) != (h["av"] or 0): bad["assessed value"].append(i)
     if num(a["Building Value"]) != (h["bv"] or 0): bad["building value"].append(i)
-    if h["lh"] and not any(round(num(r["market_value"])) == h["lh"] and round(num(r["mkt_unit_price"])) == h["lb"] for r in L[i]): bad["home site value"].append(i)
+    if h["lh"] and not any(int(num(r["market_value"]) + .5) == h["lh"] and int(num(r["mkt_unit_price"]) + .5) == h["lb"] for r in L[i]): bad["home site value"].append(i)
     if h["ls"] and h["ls"] != h["lh"]: bad["compared on something else"].append(i)
     if h["lu"] is not None:
         steps += 1; v = (h["lb"] * (h["lf"] or 1) + h["lu"]) * N[h["nbc"]]["land"] / 100 * P.get((h["nbc"], h["pl"]), 100) / 100

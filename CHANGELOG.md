@@ -60,7 +60,7 @@
 **What was checked**
 
 - Assessed, building, and home site values against the county files: all 80,059 parcels match.
-- The land steps, worked out a second way for 48,811 parcels: every one reaches the value on the roll.
+- The land steps, worked out a second way for 48,816 parcels: every one reaches the value on the roll.
 - Which sales count, worked out a second way for all 38,804 sales, with and without a PACS list: no differences.
 - Top five picks, worked out a second way for 2,114 properties, and 1,314 with a made up PACS list: no differences.
 - The office page and the public page pick the same sales for 726 homes.
