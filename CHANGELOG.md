@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.23 (December 25, 2026), fixes from the staff audit
+## 0.24 (December 25, 2026), fixes from the staff audit
 
 **Appeal packets**
 
@@ -21,13 +21,22 @@
 - **Commercial and other property that is neither a home nor residential land gets no comparables.** The page gives the office's phone number. A setting turns them back on.
 - **Farm homes are compared with homes on their own land.** If that comes up short, sales PACS codes Open Space are used too, each labeled a current use sale. The sale has to have a lot size on record. In a sample of 120 farm homes, lists with a full five went from none to 52%.
 - **Short lists look further back on their own** for waterfront, land, farm homes, and triplexes and larger: three years before January 1. The page says so. It happens only from the 9 month setting, and never when someone has set filters or drawn an area.
-- **The public page keeps its own wider search** from 0.22. The new settings, the farm home rule, and the January 1 rule apply to both pages, so both still start from the same close matches.
+- **The public page keeps its own wider search,** and still takes the most similar sales. The new settings, the farm home rule, and the January 1 rule apply to both pages, because both read the same standard. In a sample of 855 homes and home sites, 44% of public lists changed, by one or two sales.
 - **Between sales within 2 points of each other, the one closest to January 1 goes first.** On 1,403 sold houses, comparables more than six months away dropped from 33% to 28%, with no loss of accuracy. At 3 points accuracy began to slip, so 2 is the standard.
 
 **Learned**
 
 - A list of facts to copy has to grow when the scores start using a new fact. A test that checks the copy only against itself will not notice.
 - A rule that makes a list look balanced can also make a conclusion true by design. Keep the two apart.
+
+## 0.23 (December 25, 2026), the public page stays with the most similar sales
+
+Requested by Danny Hagen. The office page picks the same sales as before.
+
+- **No sale is swapped in just because it is more or less desirable.** The public page used to give up a more similar sale to show one of each. Each row still says whether that home is more or less desirable.
+- **One price above and one below the assessed value stays,** when a real match exists. Tested on 1,249 properties. Without it, 32% of lists of five close matches had every price on one side of the value, up from 3%.
+- **What changed in the lists:** 38% of lists differ by at least one sale, and the least similar sale on the list is now closer. For 1,177 homes with their own recent sale, the middle price of the list missed the real price by 9.6%, against 9.1% before, so this is about sales people recognize as alike, not better accuracy.
+
 
 ## 0.22 (December 25, 2026), the public page finds sales for nearly every home
 

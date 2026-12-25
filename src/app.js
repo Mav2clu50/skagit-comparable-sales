@@ -1,6 +1,6 @@
 /* ===== Page ===== */
 {
-const VER="0.23",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VER="0.24",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=n=>n==null?"":"$"+Math.round(n).toLocaleString("en-US"),kfmt=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?1:2)+"M":"$"+Math.round(n/1000)+"K",int=n=>n==null?"":Math.round(n).toLocaleString("en-US");
 const fdate=t=>new Date(t).toLocaleDateString(LANG==="es"?"es-US":"en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}),iso=t=>new Date(t).toISOString().slice(0,10),lotf=n=>n==null?"":n>=21780?(n/43560).toFixed(2)+" acres":int(n)+" sq ft";
 const today=()=>{ const d=new Date(); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); },gradeN=v=>v==null?"":QN[Math.floor(v)]+(v%1?" plus":"");
@@ -59,13 +59,13 @@ function fixCfg(x,base=DEF){ const c=clone(base); delete c.mode; if(!x||typeof x
 const BAKED=/*HOUSE*/{},ONPUB=document.documentElement.dataset.view==="public",pubPer=p=>["v9","12","24","36","60"].includes(p)?p:"v9";
 /* v0.20 starts from 9 months on each side of January 1. A browser that still holds the old starting dates or the old region choice moves over once */
 if(!ONPUB&&!store.get("v20")){ const o=store.get("cfg"); if(o){ if(o.per==="36") o.per="v9"; if(o.where==="reg") o.where="auto"; store.set("cfg",o); } store.set("v20",1); }
-/* v0.23 has new numbers for three cycles. A browser with saved settings gets them once, except in a cycle where the office had set its own */
-if(!ONPUB&&!store.get("v23")){ const o=store.get("cfg"); if(o&&typeof o==="object"){ const C=o.cycles=o.cycles&&typeof o.cycles==="object"?o.cycles:{},was={5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2}},eq_=(p,q)=>{ const a=p||{},b=q||{},K=new Set([...Object.keys(a),...Object.keys(b)]); return [...K].every(k=>a[k]===b[k]); }; for(const y of [3,4,5]) if(eq_(C[y],was[y])) C[y]=clone(DEF.cycles[y]); store.set("cfg",o); } store.set("v23",1); }
+/* v0.24 has new numbers for three cycles. A browser with saved settings gets them once, except in a cycle where the office had set its own */
+if(!ONPUB&&!store.get("v24")){ const o=store.get("cfg"); if(o&&typeof o==="object"){ const C=o.cycles=o.cycles&&typeof o.cycles==="object"?o.cycles:{},was={5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2}},eq_=(p,q)=>{ const a=p||{},b=q||{},K=new Set([...Object.keys(a),...Object.keys(b)]); return [...K].every(k=>a[k]===b[k]); }; for(const y of [3,4,5]) if(eq_(C[y],was[y])) C[y]=clone(DEF.cycles[y]); store.set("cfg",o); } store.set("v24",1); }
 let HOUSE=fixCfg(ONPUB?{}:store.get("cfg"),fixCfg(BAKED)),MINE=ONPUB?{}:store.get("presets")||{};
 S.cfg=clone(HOUSE); S.per=ONPUB?pubPer(HOUSE.per):HOUSE.per; S.where=HOUSE.where;
 /* the rules in force for the home being compared */
 /* asking for other kinds of sale steps past the market sale rule, because the filter has already picked them */
-const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ e={...e,limits:{...e.limits,lotCap:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
+const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ /* the most similar sales. None is swapped in just because it is more or less desirable */ e={...e,both:false,limits:{...e.limits,lotCap:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
 function rescreen(){ if(S.D&&S.D.unver) LK.set=screen(S.D.parcels,S.cfg.screen); }
 /*OFFICE*/
 /* the office settings travel with the page when it is open in Claude. Anywhere else they stay in this browser */
