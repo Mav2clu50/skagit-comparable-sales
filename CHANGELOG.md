@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.1 (December 24, 2026), the office email
+
+- Appeal packets, stipulations, withdrawals, and first letters now print **assessor@skagitcountywa.gov**. They had the county's old address. A browser or a saved packet that still holds the old one is updated when it is opened.
+- No scores, limits, or picks changed.
+
 ## 0.18 (December 24, 2026), condos and manufactured homes on the map
 
 - **Why they were missing.** The map file holds lot shapes. Condo units and manufactured homes on leased land have a parcel number but often no lot, so they had no spot on the map, in reports, or in appeal packets.

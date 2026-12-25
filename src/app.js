@@ -1,6 +1,6 @@
 /* ===== Page ===== */
 {
-const VER="0.18",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VER="0.18.1",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=n=>n==null?"":"$"+Math.round(n).toLocaleString("en-US"),kfmt=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?1:2)+"M":"$"+Math.round(n/1000)+"K",int=n=>n==null?"":Math.round(n).toLocaleString("en-US");
 const fdate=t=>new Date(t).toLocaleDateString(LANG==="es"?"es-US":"en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}),iso=t=>new Date(t).toISOString().slice(0,10),lotf=n=>n==null?"":n>=21780?(n/43560).toFixed(2)+" acres":int(n)+" sq ft";
 const today=()=>{ const d=new Date(); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); },gradeN=v=>v==null?"":QN[Math.floor(v)]+(v%1?" plus":"");
