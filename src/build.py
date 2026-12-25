@@ -15,6 +15,7 @@ view = "public" if "public" in sys.argv[1:] else "office"
 t = rd("tpl.html").replace("/*FONTS*/", rd("fonts.css"))
 for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js"), ("BASE", "base.js"), ("SAMPLE", "sample.js"), ("IO", "io.js"), ("PACK", "pack.js"), ("FIND", "find.js"), ("APP", "app.js")]:
     t = t.replace(f"/*{key}*/", rd(f))
+t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js"))  # appeal packets go inside app.js
 t = t.replace("/*SEAL*/", b64("seal.png")).replace("/*HERO*/", b64("hero.jpg"))
 house = "{}"
 if os.path.exists(os.path.join(here, "house.json")):

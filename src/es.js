@@ -391,6 +391,15 @@ If none of them has a view or waterfront, you will not see those rows.|Si ningun
 Details they all share are listed once above the table.|Los detalles que todas comparten aparecen una sola vez arriba de la tabla.
 The same for every home here:|Igual en todas estas casas:
 How these were picked|Cómo se eligieron
+This home sold recently, so its own sale comes first.|Esta casa se vendió hace poco, así que su propia venta va primero.
+We look for the sales most like this home:|Buscamos las ventas más parecidas a esta casa:
+We looked for the sales most like this home.|Buscamos las ventas más parecidas a esta casa.
+The same kind of property.|El mismo tipo de propiedad.
+Close in size, age, quality, condition, and lot size.|Parecidas en tamaño, antigüedad, calidad, estado y tamaño del terreno.
+Nearby.|Cercanas.
+The same neighborhood comes first.|El mismo vecindario va primero.
+Sold on the open market.|Vendidas en el mercado abierto.
+The closest matches are shown first.|Las más parecidas se muestran primero.
 How they were picked|Cómo se eligieron
 Taken out by the limits, each counted once:|Eliminadas por los límites, cada una contada una vez:
 The number is the weight.|El número es el peso.

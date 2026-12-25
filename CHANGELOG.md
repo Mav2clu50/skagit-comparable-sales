@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.16 (December 24, 2026), appeal packets and stipulations
+
+- **Appeal packets**, in the office view. Same order as the office's packets: letter, summary, description, comments, ranked sales, conclusion, grid, map.
+- **Starts from the taxpayer's petition.** The page reads a PDF or photo in the browser, finds the home, fills in the fields, and drafts a response to each sale and each piece of evidence.
+- **Every field fills itself in and can be changed.** The agreed value on a stipulation is the exception. It stays blank until staff enter it.
+- **Choosing sales.** Lock, swap, add, remove, reorder, compare first, undo, and go back to the tool's picks. Any sale can be used, and the page says why it was skipped.
+- **Stipulations**, based on the office's form and the state's form 64 0078, with the date lines the state form has.
+- **Extra sections** with text, photos, or a table, anywhere in the packet.
+- **Save and reopen** a packet as a file. Print or save as PDF. Pages say Draft until the checks are done.
+- **How we picked** is now a few plain sentences. The office can open the numbers behind it.
+- No scores, limits, or picks changed.
+
+**Learned in review**
+
+- Typing one fact in two places is how a packet gets out of step. Each fact is now written once, and the sums are checked before it prints as final.
+- A long grid ran off the page for some homes. Checking hundreds of real parcels found it. Looking at one sample did not.
+
 ## 0.15 (December 24, 2026), total living area
 
 - **Total living area** is now the size used everywhere: the score, the size limit, more or less desirable, the filters, search results, cards, the report, and the files. It is above ground area plus finished basement. Before, the limit used above ground area alone, and so did most of the score.

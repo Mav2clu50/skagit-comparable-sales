@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.13, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.16, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## What testers should know
 
@@ -13,6 +13,26 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
 - **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
 - **Public view** at the top of the page on a computer, or in the menu on a phone, shows what the public would see, including Spanish. A fluent speaker has not checked the Spanish yet.
+
+## Appeal packets and stipulations
+
+Office view only, in English. Press **Appeal packets** at the top, then **Start from a petition**. Or pick a home first and press **Appeal packet or stipulation**.
+
+1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
+2. **Sales.** Start from the tool's picks. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
+3. **Details.** Every field fills itself in and can be changed, including facts about the subject and each sale.
+4. **Extra sections.** Text, photos, or a table, anywhere in the packet.
+5. **Check and print.** Pages print with the word Draft until every sale is confirmed and every response is finished.
+
+What to know:
+
+- **Nothing is sent anywhere.** The petition is read by files in `reader/`, inside the browser. Names, petition numbers, and notes stay in that browser and in the file staff save. The petition's pages are not put in the saved file.
+- **The agreed value on a stipulation is never suggested.** Staff enter it.
+- **A packet never changes a score, a limit, or a pick.** Corrections in a packet stay in that packet.
+- **Ratings come from the direction strengths.** Within 5 percent is comparable, up to 15 percent is slightly superior or inferior, and past that is superior or inferior. Staff can change any of them.
+- **The send by date** counts back 21 business days from the hearing without legal holidays (RCW 84.48.150, RCW 1.16.050). Staff should check it.
+- Words in [brackets] in a drafted response are questions for staff. The packet stays a draft until they are gone.
+- Reading a petition works from the web address, not from a copy of the page opened from a folder.
 
 ## How the top five are picked
 
@@ -28,6 +48,7 @@ La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own di
 ## What is known about accuracy
 
 - Separate code in `tests/check_picks.py` works out the same picks from the written rules. It matched on 600 sampled properties and on 797 more (December 24, 2026).
+- Separate code in `tests/check_packet.py` checked every number and claim on 420 packets for real parcels, with made up names (December 24, 2026).
 - In a sample of 600 residential properties, 100 from each inspection cycle, 73% got a full five. Typical single family homes did best (93%). Duplexes to fourplexes (50%), waterfront (43%), and vacant land (17%) did worst. Harder types were sampled heavily on purpose.
 - With a home's own sale hidden, the middle price of its comparables landed a median of about 8% from the real price for single family homes. Manufactured homes on leased land missed by about 22%.
 - Not tested: whether each sale was truly a market sale, and whether an appraiser would agree with each pick.
@@ -36,7 +57,7 @@ La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own di
 
 Everything in the page comes from Skagit County's free public downloads: the December 2026 assessor files and the parcel map. **Owner names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds each property's full value, the Total Market Value column. The page calls it the assessed value, which it equals on about nine properties in ten. Farm, open space, and timber land is assessed lower by law, so there the page says full value. A home with a frozen value also has a lower assessed value on its notice. The page does not mark which homes those are, because that would show who has an exemption.
 
-Nothing you type leaves your browser. The one outside request is a house photo, which loads from the county's website when it is shown.
+Nothing you type leaves your browser. The one request outside this site is a house photo, which loads from the county's website when it is shown.
 
 ## Updating the data
 
@@ -46,7 +67,7 @@ Nothing you type leaves your browser. The one outside request is a house photo, 
 
 ## Changing the code
 
-The page is one file, `index.html`, built from the parts in `src/`:
+The page is one file, `index.html`, built from the parts in `src/`. Appeal packets are in `src/packet.js` and `src/petition.js`. The files in `reader/` load only when staff add a petition; their sources and licenses are in `reader/README.md`.
 
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html
