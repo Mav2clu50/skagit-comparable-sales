@@ -1,5 +1,73 @@
 # Changelog
 
+## 0.20 (December 24, 2026), PACS sale types, a street map, and choosing your own sales
+
+**Which sales count**
+
+- **Sale types come from PACS.** The page asks the county's map server for its list of coded sales and matches them by parcel, price, and date. A Valid Sale counts as reviewed. Estate, Open Space, New Building, and Lease, Leasehold do not count. The office filter uses the same words PACS does. The public view has no filter for it.
+- **A sale PACS does not list does not count,** for the years the list covers (2023 on). Homes on leased land are the exception, because PACS does not list them. Those, older sales, and any time the server cannot be reached still go by the deed and price rules.
+- **Two homes that sold on the same day at the same price** now count when PACS has a separate sale for each one.
+- **Sale dates start at 9 months on each side of January 1.** For 2026 that is April 1, 2025 to September 30, 2026. The other choices are 12 months, 2 years, and custom dates.
+- **Distance replaces region:** closest first, same neighborhood, 1, 3, 5, or 10 miles, or the whole county. Closest first now widens by miles, not by region.
+
+**Land**
+
+- **Every value is the county's own.** The assessed value, the building value, and the home site value come straight from the county download. The page never works out a value of its own.
+- **Home sites are compared by the value on the roll, not the land table price.** Land table prices come before the neighborhood and plat modifiers, so comparing them across neighborhoods could point the wrong way. On 2,075 sales, a table price from another neighborhood explained price differences no better than leaving it out. The recorded home site value did explain them. It counts for 3.6% per 10% inside a neighborhood and 2% outside it, fitted on the same sales.
+- **View levels and bank heights count across neighborhoods.** Views run from fair to prime, and banks from none to high, from the office's land tables. The home site value already holds both, so neither is added a second time.
+- **How the land value was built** is in Details for the home being valued, office view only: home site price, adjustments, utilities, and this year's modifiers, down to the value on the roll. For other homes it lists the land and building values only. The page has no cost tables, so it does not explain building values.
+- **Subsets are land tables.** The tables, view levels, banks, modifiers, and cycles come from the office's reval library through `src/make_tables.py`. Retired tables and draft years are left out. Burlington is in.
+- **Which table a home is on is worked out, not given.** The match uses the neighborhood, the plat, how the site is priced, and the order of the prices. 41,608 of 49,560 homes have a table, up from 31,430. Each match is one of three: the library's amount agrees, worked out (confirm in PACS), or needs appraiser judgment.
+- **Two table matches were wrong in the earlier draft and are fixed:** homes in Anacortes South at $255,000 are on the fair view table, not Parkside, and Saratoga Passage has its own.
+- **North and South Skagit follow the Concrete cycle,** as the office moved them in 2026. The neighborhood now decides the cycle, not the town.
+- **A view is never read from a comment.** It shows only for a view land table or a view adjustment.
+- **The public page does not hold the land tables.** It is built with the answers already worked out.
+
+**Needs appraiser judgment**
+
+- The page says this instead of picking a side when a case is in between: a stipulation between 92% and 100%, near a line, or where two lines disagree; a packet rating within one point of the line where it would change; and a land table that is not settled.
+
+**Condition and effective age**
+
+- Tested for counting the same upkeep twice, and left as they were. On 2,075 sales each one explains price on its own, and leaving either out made the fit worse. Lower weights did not make the picks more accurate.
+
+**Filters**
+
+- Property group and present use are one list, called property type. Primary use codes show their names. Building styles that mean the same thing are one choice. Neighborhoods are picked in two steps: the part of the county, then the neighborhood, grouped by kind.
+
+**Map**
+
+- **A street map sits under the parcels:** the county's own base map close in, Esri's topographic map farther out. One button turns it off.
+- **Lot lines stay when zoomed out.** Lots too small to see at that distance are left out.
+- **Color by** sale price, living area, acreage, year built, quality, condition, or sale date. Each has its own color, light to dark. Sale date runs two ways from January 1. The sale tags take the color too.
+
+**Appeal packets**
+
+- **A confirmed sale stays confirmed** in every packet. PACS Valid Sales start confirmed. Sales staff confirm by hand are kept in the browser and travel in packet files and the settings file.
+- **The taxpayer's sales go in the grid** beside the Assessor's, marked with their petition letter. When one cannot, the response says why: not found, no sale on record, not a valid sale, more than five years old, a different kind of property, or a full grid.
+- **Stipulations have no sales step.**
+- **Respond or stipulate.** The petition step suggests what to do from the Assessor's lines, which are in Settings: offer when over 100% of market, never below 92%, and accept when the taxpayer asks for 90% or more. It is for the office only and never prints.
+- **Mark as mailed is now Lock the sales,** because a lock is all it ever was. It does not send, file, or track anything.
+
+**Public view**
+
+- **Four steps:** your home, choose sales, compare, report. The page picks five to start. People can remove any, add from a list, from the map, or by address, and start over. A report says when a person chose the sales.
+
+**Other**
+
+- A tri level's finished lower level (BMT) is added to total living area when the county's finished basement column is blank. This takes effect the next time the data is packed.
+
+**What was checked**
+
+- Assessed, building, and home site values against the county files: all 80,059 parcels match.
+- The land steps, worked out a second way for 48,816 parcels: every one reaches the value on the roll.
+- Which sales count, worked out a second way for all 38,804 sales, with and without a PACS list: no differences.
+- Top five picks, worked out a second way for 2,114 properties, and 1,314 with a made up PACS list: no differences.
+- The office page and the public page pick the same sales for 726 homes.
+- 132 appeal packets, the made up petition, and every stipulation rule: no problems.
+- With each home's own sale hidden, the middle price missed the real price by a median of 7.9% on 1,688 homes. Version 0.19 missed by 7.5%. The 95% interval for the difference runs from 0.0 points better to 1.0 worse, and most of it comes from the shorter sale window.
+- 412 of the 600 properties in the standing check get a full five, against 437 in version 0.19. The shorter window is the main reason.
+
 ## 0.19 (December 24, 2026), better unit counts for 2 to 4 unit homes
 
 - **What was wrong.** 73 properties with a 2 to 4 unit use code showed "1 units". Most are houses turned into a duplex, triplex, or fourplex that kept their one house building style. Counted as one unit, they were matched to each other or to nothing.

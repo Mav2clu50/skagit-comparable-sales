@@ -405,9 +405,10 @@ Taken out by the limits, each counted once:|Eliminadas por los límites, cada un
 The number is the weight.|El número es el peso.
 The score is fixed, not graded on a curve.|El puntaje es fijo; no se ajusta según las demás ventas.
 If nothing close has sold, nothing is called similar.|Si no se vendió nada parecido, a nada se le llama parecido.
-Assessed value is never part of the score.|El valor tasado nunca es parte del puntaje.
+The total assessed value is never part of the score.|El valor tasado total nunca es parte del puntaje.
+The county's land value helps judge how alike two home sites are.|El valor del terreno según el condado ayuda a juzgar qué tan parecidos son dos terrenos.
 Assessed value is not part of the score.|El valor tasado no es parte del puntaje.
-It is used only to try to show at least one sale on each side of it.|Solo se usa para tratar de mostrar al menos una venta de cada lado.
+The total is used only to try to show at least one sale on each side of it.|El total solo se usa para tratar de mostrar al menos una venta de cada lado.
 One sale was chosen so there is at least one above and one below this home's assessed value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor tasado de esta casa.
 One sale was chosen so there is at least one above and one below this home's full value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor completo de esta casa.
 There is at least one sale above and one below this home's assessed value.|Hay al menos una venta por encima y una por debajo del valor tasado de esta casa.
@@ -782,6 +783,16 @@ Same home|La misma casa
 This home sold recently|Esta casa se vendió hace poco
 One sale so far|Una venta hasta ahora
 View home site|Terreno con vista
+Fair view|Vista regular
+Average view|Vista promedio
+Good view|Buena vista
+Very good view|Muy buena vista
+Excellent view|Excelente vista
+Prime view|Vista excepcional
+Yes, no bank|Sí, sin barranco
+Yes, low bank|Sí, barranco bajo
+Yes, medium bank|Sí, barranco mediano
+Yes, high bank|Sí, barranco alto
 View home site means the land is valued with other view properties.|Terreno con vista significa que el terreno se valora junto con otras propiedades con vista.
 What the land record says about the view.|Lo que dice el registro del terreno sobre la vista.
 Home site and view|Terreno y vista
@@ -1070,4 +1081,79 @@ Land: sizes for {#} properties.|Land: tamaños de $1 propiedades.
 You are all set.|Todo listo.
 All set.|Todo listo.
 {#} of {#} properties are on the map.|$1 de $2 propiedades están en el mapa.
+Add|Agregar
+Add {*}|Agregar $1
+Remove {*}|Quitar $1
+Added|Agregada
+Add more sales|Agregue más ventas
+Add to my sales|Agregar a mis ventas
+Added to your sales.|Agregada a sus ventas.
+Take it out|Quitar
+Take it out of my sales|Quitar de mis ventas
+Choose sales|Elija ventas
+Closest first|Lo más cercano primero
+Distance: closest first|Distancia: lo más cercano primero
+Color by|Colorear por
+Acreage|Acres
+{*} or lower|$1 o menor
+{*} or higher|$1 o mayor
+Include sales from the last 2 years|Incluir ventas de los últimos 2 años
+Include sales from the last 5 years|Incluir ventas de los últimos 5 años
+Know a sale? Type its address or parcel number|¿Conoce una venta? Escriba su dirección o número de parcela
+Map:|Mapa:
+More than 6 months after|Más de 6 meses después
+More than 6 months before|Más de 6 meses antes
+2 to 6 months after|De 2 a 6 meses después
+2 to 6 months before|De 2 a 6 meses antes
+Within 2 months of January 1|A menos de 2 meses del 1 de enero
+Next: compare them|Siguiente: compárelas
+No other sales fit the choices you made. Press Filters to look at more dates or a wider area.|Ninguna otra venta cumple con lo que eligió. Presione Filtros para ver más fechas o un área más amplia.
+No sale on record|No hay ventas registradas
+None yet.|Ninguna todavía.
+Not sold on the open market|No se vendió en el mercado abierto
+Sold more than five years ago|Se vendió hace más de cinco años
+Sold with land that is not next door|Se vendió con terreno que no está al lado
+This is your home|Esta es su casa
+Not found|No se encontró
+Start over with our picks|Volver a nuestra selección
+Steps|Pasos
+Prototype.|Prototipo.
+Street map|Mapa de calles
+The Assessor's Office reviewed these sales.|La Oficina del Evaluador revisó estas ventas.
+Older sales and homes on leased land are screened by rules.|Las ventas más antiguas y las casas en terreno arrendado se revisan con reglas fijas.
+The person who made this report chose some or all of these sales.|La persona que hizo este informe eligió algunas o todas estas ventas.
+The person who made this file chose some or all of these sales.|La persona que hizo este archivo eligió algunas o todas estas ventas.
+These are the sales you chose. Add or remove any of them.|Estas son las ventas que eligió. Puede agregar o quitar cualquiera.
+Shown only when the land is valued from a view land table or carries a view adjustment. The levels run from fair to prime. When neither applies, nothing is said about a view.|Se muestra solo cuando el terreno se valora con una tabla de terrenos con vista o tiene un ajuste por vista. Los niveles van de regular a excepcional. Si no, no se dice nada sobre la vista.
+View adjustment|Ajuste por vista
+Same neighborhood|El mismo vecindario
+Within 1 mile|A menos de 1 milla
+Within {#} miles|A menos de $1 millas
+Within 9 months of January 1, {#}|A menos de 9 meses del 1 de enero de $1
+the area within 1 mile|el área a menos de 1 milla
+the area within {#} miles|el área a menos de $1 millas
+You can also tap a price on the map and press|También puede tocar un precio en el mapa y presionar
+Your home|Su casa
+Your sales|Sus ventas
+1 more sale fits|1 venta más cumple
+{#} more sales fit|$1 ventas más cumplen
+{#} of 10|$1 de 10
+We picked the {#} closest sales to start. Remove any that do not fit, and add others below.|Elegimos las $1 ventas más cercanas para empezar. Quite las que no sirvan y agregue otras abajo.
+We picked the closest sale to start. Remove any that do not fit, and add others below.|Elegimos la venta más cercana para empezar. Quítela si no sirve y agregue otras abajo.
+Choose sales from the list below, from the map, or by address.|Elija ventas de la lista de abajo, del mapa o por dirección.
+Under {#}|Menos de $1
+Under {#} acres|Menos de $1 acres
+Under {#} sq ft|Menos de $1 pies cuadrados
+Over 10 acres|Más de 10 acres
+{#} or more|$1 o más
+{#} or newer|$1 o más nueva
+{#} sq ft or larger|$1 pies cuadrados o más
+{#} to {#}|$1 a $2
+{#} to {#} acres|$1 a $2 acres
+{#} to {#} sq ft|$1 a $2 pies cuadrados
+lets you circle the streets you want.|le permite encerrar las calles que quiera.
+shades each lot by price, size, land, or age, and the key says what each color means.|colorea cada lote por precio, tamaño, terreno o antigüedad, y la leyenda dice qué significa cada color.
+turns the background map on or off.|muestra o quita el mapa de fondo.
+Part of the county|Parte del condado
+Any part of the county|Cualquier parte del condado
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });

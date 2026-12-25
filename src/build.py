@@ -11,11 +11,39 @@ import base64, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 rd = lambda f: open(os.path.join(here, f), encoding="utf-8").read()
 b64 = lambda f: base64.b64encode(open(os.path.join(here, f), "rb").read()).decode()
+
+def public_data(d):
+    """Takes the land tables, codes, and steps out of the homes, and puts in only the answers: view, bank, home site value, and cycle.
+    The office page works those out, so build it first. Needs Playwright with Chrome."""
+    import gzip, struct
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        path = os.environ.get("CHROME")
+        try: b = p.chromium.launch(**({"executable_path": path} if path else {}))
+        except Exception: b = p.chromium.launch(channel="chrome")
+        g = b.new_page(); g.set_default_timeout(300000); g.route(re.compile(r"^https?://"), lambda r: r.abort())
+        g.goto("file://" + os.path.join(root, "index.html")); g.wait_for_function("() => window.__app && !document.getElementById('dat').textContent && __app.S.D.parcels.length > 5000")
+        r = g.evaluate("() => { const o = {id: []}, K = ['ls', 'vg', 'bk', 'cy', 'vt', 'view']; for (const k of K) o[k] = []; for (const p of __app.S.D.parcels) { o.id.push(+p.id.slice(1)); for (const k of K) o[k].push(p[k] || p[k] === 0 ? p[k] : null); } return o; }"); b.close()
+    raw = gzip.decompress(base64.b64decode(d)); n = struct.unpack("<I", raw[:4])[0]; J = json.loads(raw[4:4 + n])
+    if J["id"] != r["id"]: sys.exit("The office page holds different homes. Run python3 src/build.py first.")
+    for k in ("lf", "lh", "bv"): J["c"].pop(k, None)
+    for k in ("sub", "pl"): J["w"].pop(k, None)
+    for k in ("ls", "vg", "bk", "cy", "vt"): J["c"][k] = r[k]
+    W = [None]; at = {None: 0}
+    for v in r["view"]:
+        if v not in at: at[v] = len(W); W.append(v)
+    J["w"]["view"] = [[at[v] for v in r["view"]], W]; J["pub"] = 1
+    j = json.dumps(J, separators=(",", ":"), ensure_ascii=False).encode()
+    return base64.b64encode(gzip.compress(struct.pack("<I", len(j)) + j + raw[4 + n:], 9, mtime=0)).decode()
+
 view = "public" if "public" in sys.argv[1:] else "office"
 sheet = rd("skagit-tool-style.css"); look, fonts = sheet.split("/* Fonts, built in", 1)  # the shared Skagit style, with its fonts at the end
 t = rd("tpl.html").replace("/*FONTS*/", "/* Fonts, built in" + fonts).replace("/*STYLE*/", look + rd("look.css"))
 for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js"), ("BASE", "base.js"), ("SAMPLE", "sample.js"), ("IO", "io.js"), ("PACK", "pack.js"), ("FIND", "find.js"), ("APP", "app.js")]:
     t = t.replace(f"/*{key}*/", rd(f))
+# the public page never gets the land tables or the modifiers. Its homes come with the answers already worked out
+stub = "const LYR=0,LTAB={},LMOD={},LTM={},LTS={},LTV={};\n"
+t = t.replace("/*TABLES*/", (rd("landtables.js") if view == "office" else stub) + rd("landvalue.js") + rd("county.js"))
 t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js"))  # appeal packets go inside app.js
 t = t.replace("/*SEAL*/", b64("seal.png"))
 house = "{}"
@@ -27,6 +55,8 @@ if os.path.exists(os.path.join(here, "homes.gz")):
 else:
     old = open(os.path.join(root, "index.html"), encoding="utf-8").read()
     data = re.search(r'<script[^>]* id="dat">([^<]*)</script>', old).group(1).strip()
+if view == "public":
+    data = public_data(data)
 t = t.replace("/*VIEW*/", view).replace("/*DATA*/", data)
 t = t.replace("<title>Skagit comparable sales</title>", f"<title>Skagit comparable sales, {view} view</title>\n<meta name=\"robots\" content=\"noindex\">")
 out = os.path.join(root, "index.html" if view == "office" else "public.html")

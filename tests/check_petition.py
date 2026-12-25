@@ -4,7 +4,7 @@
 
 Every name, address, price, and reason is made up. Needs reportlab, Pillow, and poppler (pdftoppm). Nothing real is used, and no real petition belongs in this folder.
 """
-import functools, glob, http.server, os, subprocess, tempfile, textwrap, threading
+import functools, glob, http.server, os, re, subprocess, tempfile, textwrap, threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from reportlab.pdfgen import canvas
@@ -40,11 +40,14 @@ def make(D,tmp):
         for x,v in zip(X,r): T(x,111+i*20,str(v).replace('$','').replace(',','') if x==420 else v,0,9)
     c.showPage(); c.save(); subprocess.run(['pdftoppm','-r','150','-png',tmp+'/a.pdf',tmp+'/p'],check=True)
     L=[Image.open(f).convert('RGB') for f in sorted(glob.glob(tmp+'/p-*.png'))]; L[0].save(tmp+'/petition.pdf',save_all=True,append_images=L[1:],resolution=150); return tmp+'/petition.pdf'
+# the page may ask for map pictures, house photos, and the county's whole sales list. Nothing from the petition may be in any address it asks for
+MAP=re.compile(r'^https://(services\.arcgisonline\.com/ArcGIS/rest/services/World_Topo_Map|geo\.skagitcountywa\.gov/server/rest/services/Basemaps/SkagitBasemap)/MapServer/tile/\d+/\d+/\d+$'); PIC=re.compile(r'^https://classic\.skagitcountywa\.gov/Assessor/Images/PublicImages/\d\d/P\d+\.jpg$')
+PACS=re.compile(r'PACS_Sales_Data/MapServer/0/query\?where=1%3D1&outFields=SaleDate,SaleType,SalePrice,maxPNumber&orderByFields=OBJECTID&returnGeometry=false&f=json&resultOffset=\d+&resultRecordCount=2000$')
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL=f'http://127.0.0.1:{srv.server_port}/index.html'; bad=[]
 def ck(n,a,b):
     print('ok  ' if a==b else 'FAIL',n,'' if a==b else f'read {a!r}, should be {b!r}'); a==b or bad.append(n)
 with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
-    b=p.chromium.launch(); g=b.new_page(viewport=dict(width=1440,height=900)); out=[]; er=[]; g.on('pageerror',lambda e:er.append(str(e)[:300])); g.on('request',lambda r:out.append(r.url) if '127.0.0.1' not in r.url and not r.url.startswith(('data:','blob:')) else None); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort())
+    b=p.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.environ.get("CHROME") else {})); g=b.new_page(viewport=dict(width=1440,height=900)); out=[]; er=[]; g.on('pageerror',lambda e:er.append(str(e)[:300])); g.on('request',lambda r:out.append(r.url) if '127.0.0.1' not in r.url and not r.url.startswith(('data:','blob:')) else None); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort())
     g.goto(URL); g.wait_for_function('()=>window.__app&&__app.S.D.parcels.length>5000'); s=g.evaluate("()=>{const p=__app.S.D.parcels.find((q,i)=>i>3000&&q.use==='Single family'&&q.sf&&q.av>3e5);return {parcel:p.id,av:p.av}}")
     D=dict(parcel=s['parcel'],name='Jane Q. Sample',street='PO Box 55',city='Mount Vernon',zip='98273',addr='1 Made Up Lane',acres='0.25',A=dict(land=150000,imp=s['av']-150000,tot=s['av']),B=dict(land=120000,imp=160000,tot=280000),comps=[['P99999991','12 Nowhere Lane','0.18','$387,400','10/10/2024'],['P99999992','14 Nowhere Lane','0.20','$354,000','7/3/2024'],['P99999993','16 Nowhere Lane','0.30','$300,000','2/2/2025']])
     for r in D['comps']: r[0]='P'+r[0][-6:]
@@ -52,5 +55,5 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     with g.expect_file_chooser() as f: g.click('[data-d=p]')
     f.value.set_files(make(D,tmp)); g.wait_for_function('()=>__app.pk()&&__app.pk().pet',timeout=120000); r=g.evaluate('()=>{const p=__app.pk();return {base:p.base,name:p.name,mail:p.mail,date:p.petDate,est:p.pet.est,roll:p.roll,agent:p.pet.agent,reason:p.pet.reason,theirs:p.pet.theirs,ps:p.psales.map(q=>[q.parcel,q.also,q.price,q.date]),ev:p.ev.map(e=>e.k)}}')
     ck('parcel',r['base'],s['parcel']); ck('name',r['name'],D['name']); ck('mailing address',r['mail'],'PO Box 55\nMount Vernon, WA 98273'); ck('petition date',r['date'],'2026-06-22'); ck('agent',r['agent'],'Sam Agent'); ck('their estimate',r['est'],D['B']); ck('our value',[int(r['roll'][k]) for k in ('land','imp','tot')],[D['A'][k] for k in ('land','imp','tot')]); ck('reasons',r['reason'].startswith('We ask the Board') and r['reason'].endswith('cannot be developed.'),True)
-    ck('sales',r['ps'],[['P999991','',387400,'2024-10-10'],['P999992','D10001',354000,'2024-07-03'],['P999993','',300000,'2025-02-02']]); ck('points to answer',r['ev'],['broker','limit']); ck('nothing sent out',[u for u in out if 'skagitcountywa' not in u],[]); ck('page errors',er,[]); b.close()
+    ck('sales',r['ps'],[['P999991','',387400,'2024-10-10'],['P999992','D10001',354000,'2024-07-03'],['P999993','',300000,'2025-02-02']]); ck('points to answer',r['ev'],['broker','limit']); ck('nothing sent out',[u for u in out if not(MAP.match(u) or PACS.search(u) or PIC.match(u))],[]); ck('page errors',er,[]); b.close()
 assert not bad

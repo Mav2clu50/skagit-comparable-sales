@@ -4,14 +4,14 @@ const DAY=864e5, MI=5280;
 const DEF={
   weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
   limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,big:false,far:10},
-  curve:{sizeZero:35,sizeMain:0,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:2,viewMiss:30,viewDiff:60,unitMiss:10},
-  lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:2.5,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
-  screen:{minPrice:1000,dup:true,built:true,ratio:true,low:50,high:200,deeds:{}},
-  count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, valueDate:"2026-01-01", per:"36", where:"auto",
+  curve:{sizeZero:35,sizeMain:0,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:3,viewMiss:30,viewDiff:60,viewStep:15,bankStep:25,unitMiss:10},
+  lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:3.6,siteFar:2,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
+  screen:{pacs:true,minPrice:1000,dup:true,built:true,ratio:true,low:50,high:200,deeds:{}},
+  adv:{floor:92,accept:90,over:100}, count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, valueDate:"2026-01-01", per:"v9", where:"auto",
   /* each inspection cycle starts from the county standard. Only what is listed here is different */
-  cycles:{2:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},6:{lean_size:2.7,lean_qual:11,lean_cond:4.5,lean_lot:7,lean_site:0,lean_gar:1,lean_bath:1,lean_view:5}}
+  cycles:{2:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},6:{lean_size:2.7,lean_qual:11,lean_cond:4.5,lean_lot:7,lean_site:1.6,lean_siteFar:1.4,lean_gar:1,lean_bath:1,lean_view:5}}
 };
-const CYCLES={1:"Burlington",2:"La Conner and Conway",3:"Anacortes",4:"Sedro Woolley",5:"Concrete and Darrington",6:"Mount Vernon"},CYR={Burlington:1,"La Conner":2,Conway:2,Anacortes:3,"Sedro Woolley":4,Hamilton:4,Lyman:4,Concrete:5,Darrington:5,"Mount Vernon":6},cyOf=p=>p&&CYR[p.reg]||0;
+const CYCLES={1:"Burlington",2:"La Conner and Conway",3:"Anacortes",4:"Sedro Woolley",5:"Concrete and Darrington",6:"Mount Vernon"},CYR={Burlington:1,"La Conner":2,Conway:2,Anacortes:3,"Sedro Woolley":4,Hamilton:4,Lyman:4,Concrete:5,Darrington:5,"Mount Vernon":6},cyOf=p=>p&&(p.cy||CYR[p.reg])||0; /* the neighborhood says which cycle a home is in. The town only stands in when it does not */
 /* the rules for one property: county standard, then its cycle, then anything loosened for this search */
 function eff(cfg,s){ const o=cfg.cycles&&cfg.cycles[cyOf(s)],l=cfg.loose; if(!o&&!l) return cfg; const c={...cfg,weights:{...cfg.weights},limits:{...cfg.limits},curve:{...cfg.curve},lean:{...cfg.lean}}; for(const k in o||{}){ const i=k.indexOf("_"),g=k.slice(0,i); if(c[g]) c[g][k.slice(i+1)]=o[k]; } if(l) Object.assign(c.limits,l); return c; }
 const BIG="Multifamily 5 or more",DUO="2 to 4 units",unitsOf=p=>p.use===DUO&&!p.pk?(p.un>1?p.un:p.hm>1?p.hm:0):homesOf(p),unitDiff=(s,c)=>(s.use===DUO||s.hm>1||c.hm>1)&&!(s.pk||c.pk)&&unitsOf(s)>0&&unitsOf(s)!==unitsOf(c); /* 0 means the count is not recorded. A home with no count takes sales of any count. A sale with no count ranks behind one that matches */
@@ -41,8 +41,13 @@ function simStyle(a,b,K=DEF.curve){
 }
 /* a view that is not noted is unknown, not "no view", so two homes with nothing noted leave this item out */
 function simView(a,b,K=DEF.curve){ const k=v=>has(v)&&v!=="None",A=k(a),B=k(b); if(!A&&!B) return a==="None"&&b==="None"?1:null; if(A!==B) return K.viewMiss/100; const t=v=>v.split(",")[0],l=v=>/limited/.test(v); return (t(a)===t(b)?1:K.viewDiff/100)-(l(a)!==l(b)?.25:0); }
-/* inside one neighborhood the land table says it best: the same home site base is the same kind of site. Across neighborhoods, compare the views */
-function simSite(s,c,K=DEF.curve){ if(s.lb&&c.lb&&s.nb&&s.nb===c.nb&&s.lm===c.lm){ const t=clamp(1-Math.log(Math.max(s.lb,c.lb)/Math.min(s.lb,c.lb))/Math.log(K.siteZero)); const v=simView(s.view,c.view,K); return v===null||s.vt||c.vt?t:.6*t+.4*v; } return simView(s.view,c.view,K); }
+/* how alike two home sites are. Inside one neighborhood the land table already holds the view and the water, so the price says it all.
+   Across neighborhoods it is the home site value the county recorded, with the view level and the height of the bank beside it. A table price is never compared across neighborhoods, because the modifiers come after it */
+const near2=(a,b,K)=>clamp(1-Math.log(Math.max(a,b)/Math.min(a,b))/Math.log(K.siteZero));
+/* view level: 0 none, 1 fair to 6 prime, 9 a view with no level given. Null when either one is not known */
+function simGrade(s,c,K){ const a=s.vg,b=c.vg; if(!has(a)||!has(b)) return null; if(!a!==!b) return K.viewMiss/100; if(a===b) return 1; return a===9||b===9?K.viewDiff/100:clamp(1-K.viewStep/100*Math.abs(a-b)); }
+const simBank=(s,c,K)=>s.wf===1&&c.wf===1&&s.bk&&c.bk?clamp(1-K.bankStep/100*Math.abs(s.bk-c.bk)):null;
+function simSite(s,c,K=DEF.curve){ const same=!!s.nb&&s.nb===c.nb,t=s.ls&&c.ls?near2(s.ls,c.ls,K):same&&s.lb&&c.lb&&s.lm===c.lm?near2(s.lb,c.lb,K):null; if(same&&t!==null&&(s.vt||c.vt||has(s.vg)&&has(c.vg))) return t; const v=[simGrade(s,c,K)??simView(s.view,c.view,K),simBank(s,c,K)].filter(x=>x!==null),m=v.length?v.reduce((x,y)=>x+y,0)/v.length:null; return t===null?m:m===null?t:.6*t+.4*m; }
 const onWater=p=>p.wf===1;
 function ageOf(p,m=.5){ if(has(p.yb)&&has(p.eyb)) return p.yb*(1-m)+p.eyb*m; return has(p.yb)?p.yb:(has(p.eyb)?p.eyb:null); }
 /* each factor returns 0 to 1, or null when either side is missing */
@@ -87,7 +92,8 @@ const GATES=[
   ["lot","Lot size too different",(s,c,L)=>!(s.lot>0)||!(c.lot>0)||Math.max(s.lot,c.lot)/Math.min(s.lot,c.lot)<=L.lotX+1e-9]
 ];
 function gate(s,c,L,m,v){ if(s.id===c.id||((s.pk||c.pk)&&idsOf(s).some(i=>idsOf(c).includes(i)))) return "self"; for(const [k,,t] of GATES) if(!t(s,c,L,m,v)) return k; return ""; }
-/* ranks the pool. where: auto, nb, reg, all */
+/* ranks the pool. where: auto, nb, a number of miles, or all. Auto starts close and widens until enough sales score well */
+const AUTO=["nb","3","5","10","all"];
 function rank(s,pool,cfg,where){
   if(s.use===BIG&&!cfg.limits.big) pool=pool.filter(c=>idsOf(c).some(i=>idsOf(s).includes(i)));
   const out={fail:{},total:pool.length,used:"",tried:[],list:[],low:0,s,wide:[]};
@@ -95,9 +101,10 @@ function rank(s,pool,cfg,where){
   const same=c=>idsOf(c).length===idsOf(s).length&&idsOf(c).every(i=>idsOf(s).includes(i)); out.own=null;
   for(const c of pool){ const g=gate(s,c,cfg.limits,cfg.mode,cfg.valueDate); if(g==="self"&&cfg.ownFirst!==false&&c.sale&&c.sale.ok&&same(c)&&(cfg.limits.after!==false||c.sale.t<Date.parse(cfg.valueDate)+DAY)){ const o={...c,ownSale:1}; out.own=Object.assign({c:o,own:1},score(s,o,cfg)); } if(g) out.fail[g]=(out.fail[g]||0)+1; else pass.push(c); }
   out.passed=pass.length;
-  const area={nb:c=>s.nb&&c.nb===s.nb,reg:c=>s.reg&&c.reg===s.reg,all:()=>true};
-  const good=k=>pass.filter(area[k]).map(c=>Object.assign({c},score(s,c,cfg)));
-  const steps=where==="auto"?["nb","reg","all"]:[where];
+  /* an area is the same neighborhood, a number of miles, or the whole county. A sale in the same neighborhood is always close enough. With no spot on the map, only the neighborhood can tell */
+  const nbd_=c=>!!s.nb&&c.nb===s.nb,area=k=>k==="all"?()=>true:k==="nb"?nbd_:c=>{ if(nbd_(c)) return true; const d=dist(s,c); return d!==null&&d<=+k*MI; };
+  const good=k=>pass.filter(area(k)).map(c=>Object.assign({c},score(s,c,cfg)));
+  const steps=where==="auto"?AUTO:[where];
   for(const k of steps){
     out.list=good(k); out.used=k;
     const n=out.list.filter(r=>Math.round(r.score)>=cfg.minScore).length; out.tried.push([k,n]);
@@ -144,9 +151,9 @@ function linkSales(P){ LAND=P; LG=null; const G=new Map(),st={packs:0,parcels:0,
 /* Which sales count when the file has no office sales codes. The rules run in this order and the first one that applies is the reason.
    saleWhy only answers. screen writes the answer on the sales, and can be run again after a setting changes */
 const deedKey=d=>String(d||"").toUpperCase().trim(),deedOn=(d,Q)=>{ const o=Q.deeds&&Q.deeds[deedKey(d)]; return typeof o==="boolean"?o:!d||goodDeed(d); };
-function saleWhy(s,p,Q=DEF.screen){ if(s.src!=="deed") return s.ok?"":"code"; const u=s.pk?s.u:p; if(!deedOn(s.deed,Q)) return "deed"; if(s.price<Q.minPrice) return "min"; if(Q.dup&&s.dup) return "dup"; if(Q.built&&u.yb&&u.yb>new Date(s.t).getUTCFullYear()) return "built"; if(Q.ratio&&u.av){ const r=s.price/u.av*100; if(r<Q.low) return "low"; if(r>Q.high) return "high"; } return ""; }
-const WHYT={min:"The price is below the lowest price that counts",dup:"Same date and price as another home, so it may be one sale of several",built:"The home was built after this sale",low:"Price is far below the assessed value, so the office should confirm it",high:"Price is far above the assessed value, so the office should confirm it"};
-function screen(P,Q=DEF.screen){ let n=0; const rec=Date.now()-3*365.25*DAY,seen=new Set(); for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); if(s.src!=="deed") continue; const w=s.wk=saleWhy(s,p,Q); s.ok=!w; s.why=!w?"":w==="deed"?"Deed type: "+(s.deed?nice(s.deed):"unknown"):WHYT[w]; if(["built","low","high"].includes(w)&&s.t>rec) n++; } return n; }
+function saleWhy(s,p,Q=DEF.screen){ if(s.src!=="deed") return s.ok?"":"code"; const u=s.pk?s.u:p,pc=Q.pacs!==false; if(pc&&s.pt){ if(s.pt!=="VALID SALE") return "pacs"; if(Q.dup&&s.dup&&!s.dn) return "dup"; return Q.built&&u.yb&&u.yb>new Date(s.t).getUTCFullYear()?"built":""; } if(!deedOn(s.deed,Q)) return "deed"; if(s.price<Q.minPrice) return "min"; if(Q.dup&&s.dup) return "dup"; if(Q.built&&u.yb&&u.yb>new Date(s.t).getUTCFullYear()) return "built"; if(pc&&s.pn) return "np"; if(Q.ratio&&u.av){ const r=s.price/u.av*100; if(r<Q.low) return "low"; if(r>Q.high) return "high"; } return ""; }
+const WHYT={np:"PACS does not list it as a valid sale",min:"The price is below the lowest price that counts",dup:"Same date and price as another home, so it may be one sale of several",built:"The home was built after this sale",low:"Price is far below the assessed value, so the office should confirm it",high:"Price is far above the assessed value, so the office should confirm it"};
+function screen(P,Q=DEF.screen){ let n=0; const rec=Date.now()-3*365.25*DAY,seen=new Set(); for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); if(s.src!=="deed") continue; const w=s.wk=saleWhy(s,p,Q); s.ok=!w; s.why=!w?"":w==="pacs"?"PACS sale type: "+nice(s.pt):w==="deed"?"Deed type: "+(s.deed?nice(s.deed):"unknown"):WHYT[w]; if(["built","low","high"].includes(w)&&s.t>rec) n++; } return n; }
 /* which way a sale leans against the subject. Strengths are percent of price, fitted on Skagit sales. This only sorts a sale into more, about as, or less desirable. It never changes a price */
 function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFinite(v)) seen++; if(isFinite(v)&&Math.abs(v)>1e-9) w.push([k,v,v>0?up:dn]); },ln=(a,b)=>Math.log(b/a),g=p=>Math.log(1+p/100),A=liv(s),B=liv(c);
   if(A>0&&B>0){ const p=Math.round(Math.abs(B-A)/A*100); ad("size",g(L.size)/Math.log(1.1)*ln(A,B),p+"% larger",p+"% smaller"); }
@@ -154,8 +161,9 @@ function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFin
   const y=p=>p.eyb||p.yb; if(y(s)&&y(c)){ const d=y(c)-y(s),r=s.yb&&c.yb?c.yb-s.yb:0,o=Math.abs(r)>=3&&r*d>0; ad("age",g(L.age)*d/10,o?Math.abs(r)+" years newer":"Newer effective year",o?Math.abs(r)+" years older":"Older effective year"); }
   if(unitDiff(s,c)){ const a=unitsOf(s),b=unitsOf(c); if(a>0&&b>0) s.use===DUO?ad("units",g(L.units)/Math.log(2)*ln(a,b),"More units","Fewer units"):ad("second",g(L.second)*(b-a),"Has another home on it","No second unit"); }
   if(s.lot>0&&c.lot>0) ad("lot",g(L.lot)/Math.log(2)*ln(s.lot,c.lot),"More land","Less land");
-  if(s.lb&&c.lb&&s.lm===c.lm) ad("site",g(L.site)/Math.log(1.1)*ln(s.lb,c.lb),"Better home site","Lesser home site");
-  if(!(s.nb===c.nb&&s.lb&&c.lb&&s.lm===c.lm)) ad("water",g(L.water)*((c.wf===1)-(s.wf===1)),"On the water","Not on the water");
-  if(s.view&&c.view) ad("view",g(L.view)*((c.view!=="None")-(s.view!=="None")),"Has a view","No view");
+  /* the recorded home site value already holds its view and its water, so those are not added again. A table price stands in only inside one neighborhood */
+  const st=s.ls&&c.ls?[s.ls,c.ls]:s.nb&&s.nb===c.nb&&s.lb&&c.lb&&s.lm===c.lm?[s.lb,c.lb]:null; if(st) ad("site",g(s.nb&&s.nb===c.nb?L.site:L.siteFar??L.site)/Math.log(1.1)*ln(...st),"Better home site","Lesser home site");
+  if(!st) ad("water",g(L.water)*((c.wf===1)-(s.wf===1)),"On the water","Not on the water");
+  if(!st&&s.view&&c.view) ad("view",g(L.view)*((c.view!=="None")-(s.view!=="None")),"Has a view","No view");
   if(A>0&&B>0){ ad("gar",g(L.gar)*((c.gar>0)-(s.gar>0)),"Has a garage","No garage"); if(s.ba&&c.ba) ad("bath",g(L.bath)*(c.ba-s.ba),"More baths","Fewer baths"); }
   if(!seen||!(A>0&&B>0||s.lot>0&&c.lot>0)) return null; const t=w.reduce((x,q)=>x+q[1],0),b=g(L.band),d=t>b?1:t<-b?-1:0; return {t,d,why:w.filter(q=>(d===0||q[1]*d>0)&&Math.abs(q[1])>=.01).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).map(q=>q[2])}; }

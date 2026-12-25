@@ -45,7 +45,7 @@ One row for each property, saved as CSV, or as text with a line `|`, tab, comma,
 | Building Style | Helps | Codes such as 1, 1.5, 2, 1BF (one story, finished basement), DW (double wide), or words such as One Story |
 | Acres or Lot Sq Ft | Helps | |
 | Total Market Value | Helps | Used for one sale above and one below, and to set aside prices far from it |
-| Bedrooms, Bathrooms, Garage Area, View, Waterfront, City, Region | Helps | Region is a larger area that groups neighborhoods |
+| Bedrooms, Bathrooms, Garage Area, View, Waterfront, City, Region, Subset | Helps | Region is a larger area that groups neighborhoods |
 | Sale Deed Type | Helps | Warranty deeds count. Quitclaims and gifts do not. A blank counts |
 | SL_Ratio_Type_CD | Best | Your office's own sale code. 0, Valid, Good, or Yes counts as a market sale, and it replaces the deed rule |
 | Excise Number | Helps | Proves that several parcels were one sale |
@@ -54,7 +54,7 @@ One row for each property, saved as CSV, or as text with a line `|`, tab, comma,
 
 Anything missing is left out of the score, and the page says so for the main ones. Owner name and exemption columns are never read, but it is good practice to leave them out of the file.
 
-**Skagit's own files** come from a PACS system, as three text files: Assessor Data, Improvements, and Land. If your county uses PACS and has exports with the same headings, load all three. Improvements adds quality, condition, style, and unit counts. Land adds lot size, waterfront, and views from appraisers' notes.
+**Skagit's own files** come from a PACS system, as three text files: Assessor Data, Improvements, and Land. If your county uses PACS and has exports with the same headings, load all three. Improvements adds quality, condition, style, and unit counts. Land adds lot size and waterfront. Views come only from a land table or a view adjustment, never from a note.
 
 **The map** needs the `.shp` and `.dbf` files of your parcel map, or one zip with both. If your county also has a point file with a spot for each account, add it too. It places condos and manufactured homes that have a parcel number but no lot shape. Without map files everything else works, and distance is left out. The map must be in feet, such as State Plane. As the code stands, a map only matches parcel numbers of 4 to 7 digits. See [Parcel numbers](#parcel-numbers).
 
@@ -91,6 +91,10 @@ Anything missing is left out of the score, and the page says so for the main one
 | Areas and inspection cycles | `CYCLES`, `CYR`, and `DEF.cycles` in `src/engine.js`, and `regOf` in `src/io.js`. An area that is not listed simply uses the countywide rules, so you can empty these at first. The list of six in Settings is in `openSet` in `src/app.js` |
 | Rivers, roads, and town names behind the map | `src/base.js`, placed by hand for Skagit. Your parcels draw without it |
 | Property types | `useOf` in `src/io.js` reads Washington's land use codes |
+| Sale types from your property system | `src/county.js` asks Skagit's map server for its coded sales. If your county publishes the same thing, change `PACSQ` and `PTY`. If not, leave it. When a file does not line up with Skagit's list, the page ignores the list and uses the deed rules |
+| Land tables | `src/landtables.js` is Skagit's. A Subset column in your file, and your own names in `LTAB`, are all you need. Empty `LMOD`, `LTM`, `LTS`, and `LTV`. Home sites are then compared by the value in your land file, and the steps behind a land value are not shown |
+| Street map | It shows only for Skagit's part of Washington State Plane North. Change `SP` in `src/base.js` for your zone, and `inSkagit` and the first line of `TB` in `src/app.js` |
+| When to respond or stipulate | The three lines in Settings are the Skagit Assessor's. Set your own |
 | Deeds that count as market sales | `goodDeed` in `src/io.js`, or Settings, **Which sales count** |
 | Valuation date, scores, limits, and strengths | Change them in Settings on the page, save the settings file, and put it in `src/house.json` before you build |
 | Appeal packets and letters | `PKOFF` (names, addresses, phone numbers), `PKSTD` (the wording), and `PKCY` (the area revalued each year) in `src/packet.js`. Staff can also change the wording on the page, under Details |

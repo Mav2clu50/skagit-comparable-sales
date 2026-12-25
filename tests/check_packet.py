@@ -49,7 +49,7 @@ def check(kind,pid,o):
         if all('x' in c for c in O+[s]):
             d=max(math.hypot(c['x']-s['x'],c['y']-s['y']) for c in O)/5280; m=re.search(r'All are within ([\d.]+) miles?\.',t); ck((d>15 and not m) or (m and d<=float(m[1])+1e-6 and float(m[1])-d<.1001),f'distance {d:.2f}')
 with sync_playwright() as p:
-    g=p.chromium.launch().new_page(viewport=dict(width=1300,height=850)); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort()); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:300])); g.goto(PAGE); g.wait_for_function('()=>__app.S.D.parcels.length>5000'); L=g.evaluate(PICK,N); cnt={}; tm=[]
+    g=p.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.environ.get("CHROME") else {})).new_page(viewport=dict(width=1300,height=850)); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort()); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:300])); g.goto(PAGE); g.wait_for_function('()=>__app.S.D.parcels.length>5000'); L=g.evaluate(PICK,N); cnt={}; tm=[]
     for k,i in L:
         o=g.evaluate(ONE,i); check(k,i,o); c=cnt.setdefault(k,[0,0,0]); c[0]+=1; c[1]+=bool(o['J']['comps']); c[2]=max(c[2],o['n']); tm.append(o['ms'])
     print('kind: packets, with sales, most pages'); [print(f'  {k}: {v[0]}, {v[1]}, {v[2]}') for k,v in cnt.items()]; print(f'{len(L)} packets, slowest {max(tm):.0f} ms'); print('page errors',er); print('problems',len(bad)); [print('  ',b) for b in bad[:25]]
