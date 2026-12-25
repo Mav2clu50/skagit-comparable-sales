@@ -1,7 +1,5 @@
 /* ===== Spanish wording. Left side is the English on the page ===== */
 const ES=Object.fromEntries(`
-Office view|Vista de oficina
-Public view|Vista pública
 View|Vista
 View.|Vista.
 Larger text|Texto más grande

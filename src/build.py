@@ -6,6 +6,10 @@
 The homes are packed inside the page. They come from src/homes.gz when that file is there,
 and otherwise from the index.html already in the repository, so a code change never needs the raw data.
 Office defaults can be changed for everyone by saving a settings file from the page as src/house.json.
+The respond or stipulate lines are taken out of that file on the way in, because anything built here is public.
+
+The two pages are separate files. Office only code sits between /*OFFICE*/ and /*/OFFICE*/ in src, or in packet.js and
+petition.js, and is cut out of the public page. The build stops if any of it is left.
 """
 import base64, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
@@ -44,11 +48,18 @@ for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js")
 # the public page never gets the land tables or the modifiers. Its homes come with the answers already worked out
 stub = "const LYR=0,LTAB={},LMOD={},LTM={},LTS={},LTV={};\n"
 t = t.replace("/*TABLES*/", (rd("landtables.js") if view == "office" else stub) + rd("landvalue.js") + rd("county.js"))
-t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js"))  # appeal packets go inside app.js
+t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js") if view == "office" else "")  # appeal packets go inside app.js
+OPEN, SHUT = "/*OFFICE*/", "/*/OFFICE*/"
+def cut(t, keep):
+    """Keeps or removes everything between the office marks. The marks themselves never reach the page."""
+    if re.search(re.escape(OPEN) + r"(?:(?!" + re.escape(SHUT) + r").)*?" + re.escape(OPEN), t, re.S) or t.count(OPEN) != t.count(SHUT):
+        sys.exit("An office mark in src is not closed, or one is inside another.")
+    return re.sub(re.escape(OPEN) + r"(.*?)" + re.escape(SHUT), (lambda m: m.group(1)) if keep else "", t, flags=re.S)
+t = cut(t, view == "office")
 t = t.replace("/*SEAL*/", b64("seal.png"))
 house = "{}"
 if os.path.exists(os.path.join(here, "house.json")):
-    h = json.loads(rd("house.json")); house = json.dumps(h.get("cfg", h))
+    h = json.loads(rd("house.json")); cfg = h.get("cfg", h); cfg.pop("adv", None); house = json.dumps(cfg)
 t = t.replace("/*HOUSE*/{}", house)
 if os.path.exists(os.path.join(here, "homes.gz")):
     data = b64("homes.gz")
@@ -59,5 +70,9 @@ if view == "public":
     data = public_data(data)
 t = t.replace("/*VIEW*/", view).replace("/*DATA*/", data)
 t = t.replace("<title>Skagit comparable sales</title>", f"<title>Skagit comparable sales, {view} view</title>\n<meta name=\"robots\" content=\"noindex\">")
+if view == "public":
+    seen = re.sub(r'<script[^>]* id="dat">[^<]*</script>', "", t)
+    left = [w for w in ("stipulat", "appeal packet", "petition", "packet", "adv.", "openSet", "openData", "index.html", "github", "office view") if w in seen.lower() or w in seen]
+    if left: sys.exit("Office only text is still in the public page: " + ", ".join(left))
 out = os.path.join(root, "index.html" if view == "office" else "public.html")
 open(out, "w", encoding="utf-8").write(t); print(out, len(t))

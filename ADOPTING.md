@@ -75,7 +75,7 @@ Anything missing is left out of the score, and the page says so for the main one
 
    Use your own file names, and the day your files were made. One CSV is enough. The first script prints how many homes have an address, a size, a quality, and so on. Read that before you go on.
 4. **Check it.** See [Before you publish](#before-you-publish).
-5. **Publish** `index.html` and the `reader` folder. The `reader` folder is only needed for reading taxpayer petitions.
+5. **Publish** `index.html` and the `reader` folder for the office. For the public, run `python3 src/build.py public` and publish `public.html` by itself. It has none of the office tools in it. The `reader` folder is only needed for reading taxpayer petitions.
 
 ### What to change
 
@@ -94,7 +94,7 @@ Anything missing is left out of the score, and the page says so for the main one
 | Sale types from your property system | `src/county.js` asks Skagit's map server for its coded sales. If your county publishes the same thing, change `PACSQ` and `PTY`. If not, leave it. When a file does not line up with Skagit's list, the page ignores the list and uses the deed rules |
 | Land tables | `src/landtables.js` is Skagit's. A Subset column in your file, and your own names in `LTAB`, are all you need. Empty `LMOD`, `LTM`, `LTS`, and `LTV`. Home sites are then compared by the value in your land file, and the steps behind a land value are not shown |
 | Street map | It shows only for Skagit's part of Washington State Plane North. Change `SP` in `src/base.js` for your zone, and `inSkagit` and the first line of `TB` in `src/app.js` |
-| When to respond or stipulate | The three lines in Settings are the Skagit Assessor's. Set your own |
+| When to respond or stipulate | These start empty. Type your office's own in Settings, on each computer that needs them, or share a settings file inside the office. Do not put them in the code, which is public |
 | Deeds that count as market sales | `goodDeed` in `src/io.js`, or Settings, **Which sales count** |
 | Valuation date, scores, limits, and strengths | Change them in Settings on the page, save the settings file, and put it in `src/house.json` before you build |
 | Appeal packets and letters | `PKOFF` (names, addresses, phone numbers), `PKSTD` (the wording), and `PKCY` (the area revalued each year) in `src/packet.js`. Staff can also change the wording on the page, under Details |

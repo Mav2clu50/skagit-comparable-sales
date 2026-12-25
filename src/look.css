@@ -19,6 +19,7 @@
 .sk .hl{align-self:center;padding-left:var(--edge);font-weight:700;font-size:var(--size-small);max-width:calc(50% - 40px);line-height:1.3}.hh{display:none}.home .hh{display:inline}.home .hn{display:none}
 .sk .hr{display:flex;align-items:stretch}
 .sk .hr button,.sk .hr .seg button:first-child,.sk .hr .seg button:last-child{border:0;margin:0;background:none;color:#fff;min-height:50px;padding:0 14px}
+/*OFFICE*/.sk .hr .vwl{display:flex;align-items:center;color:#fff;padding:0 14px;font-weight:600;font-size:var(--size-small)}/*/OFFICE*/
 .sk #hd .hr button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .sk #list .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .sk #seal.sk-seal{width:70px;height:70px;z-index:2}
@@ -86,9 +87,9 @@
 .sk #stk{padding:0 0 0 var(--edge)}.sk #stk[hidden]{display:none}.sk #stkT{flex:1;text-align:left;border:0;padding:0;font-size:var(--size-row);min-height:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sk #stkM{border:0;min-height:50px;padding:0 var(--edge)}
 .sk #nav{border-top:2px solid var(--ink);padding:0 0 env(safe-area-inset-bottom)}.sk #nav button{border:0;border-left:2px solid var(--ink);color:var(--ink);font-size:1rem;font-weight:700;min-height:52px;display:block;text-align:center}.sk #nav button:not([hidden]):first-child{border-left:0}.sk #nav .li{background:var(--ink);color:#fff}
 
-/* the appeal packet work screen. The printed pages keep the office's own format */
+/*OFFICE*//* the appeal packet work screen. The printed pages keep the office's own format */
 .sk #pkw{background:#fff}.sk #pkw>header{background:var(--sheet-blue);color:#fff;padding:8px var(--edge)}.sk #pkw>header h2{color:#fff}.sk #pkw>header h2 small{color:#fff;font-weight:400;font-size:var(--size-small)}
-.sk #pkw>header button{background:none;color:#fff;border-color:#fff}.sk #pkw>header button.go,.sk #pkw>header button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}.sk #pkw>header button:disabled{color:#fff;border-color:#ffffffb0}
+.sk #pkw>header button{background:none;color:#fff;border-color:#fff}.sk #pkw>header button.go,.sk #pkw>header button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}.sk #pkw>header button:disabled{color:#fff;border-color:#ffffffb0}/*/OFFICE*/
 .sk #pkt_{gap:0;padding:12px var(--edge);border:0}.sk #pkt_ button{margin-left:-2px;border-radius:0;min-height:48px}.sk #pkt_ button:first-child{margin-left:0}.sk #pkt_ button[aria-current=step]{background:var(--ink);border-color:var(--ink);color:#fff}.sk #pkt_ .sm{margin-left:14px;color:var(--ink)}
 .sk #pkb>div{padding:0 var(--edge) 16px}.sk #pkl{border-right:2px solid var(--ink);gap:0;align-content:start}.sk #pkr{background:#fff}
 .sk #pkl h3,.sk #pkr h3{font-size:var(--size-row)}.sk #pkl>.row{padding:10px 0}
