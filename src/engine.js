@@ -14,7 +14,7 @@ const DEF={
 const CYCLES={1:"Burlington",2:"La Conner and Conway",3:"Anacortes",4:"Sedro Woolley",5:"Concrete and Darrington",6:"Mount Vernon"},CYR={Burlington:1,"La Conner":2,Conway:2,Anacortes:3,"Sedro Woolley":4,Hamilton:4,Lyman:4,Concrete:5,Darrington:5,"Mount Vernon":6},cyOf=p=>p&&CYR[p.reg]||0;
 /* the rules for one property: county standard, then its cycle, then anything loosened for this search */
 function eff(cfg,s){ const o=cfg.cycles&&cfg.cycles[cyOf(s)],l=cfg.loose; if(!o&&!l) return cfg; const c={...cfg,weights:{...cfg.weights},limits:{...cfg.limits},curve:{...cfg.curve},lean:{...cfg.lean}}; for(const k in o||{}){ const i=k.indexOf("_"),g=k.slice(0,i); if(c[g]) c[g][k.slice(i+1)]=o[k]; } if(l) Object.assign(c.limits,l); return c; }
-const BIG="Multifamily 5 or more",DUO="2 to 4 units",unitsOf=p=>p.use===DUO?p.un||homesOf(p):homesOf(p),unitDiff=(s,c)=>(s.use===DUO||s.hm>1||c.hm>1)&&!(s.pk||c.pk)&&unitsOf(s)!==unitsOf(c);
+const BIG="Multifamily 5 or more",DUO="2 to 4 units",unitsOf=p=>p.use===DUO&&!p.pk?(p.un>1?p.un:p.hm>1?p.hm:0):homesOf(p),unitDiff=(s,c)=>(s.use===DUO||s.hm>1||c.hm>1)&&!(s.pk||c.pk)&&unitsOf(s)>0&&unitsOf(s)!==unitsOf(c); /* 0 means the count is not recorded. A home with no count takes sales of any count. A sale with no count ranks behind one that matches */
 /* far: past the distance limit, or in another area when there is no map location */
 const farOff=(s,c,mi)=>{ if(s.nb&&s.nb===c.nb) return false; const d=dist(s,c); return d===null?s.reg!==c.reg:d>mi*MI; };
 /* living area means total living area: above ground plus finished basement. Above ground is shown beside it, and only stands in when there is no total */

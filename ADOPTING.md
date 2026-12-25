@@ -54,7 +54,7 @@ One row for each property, saved as CSV, or as text with a line `|`, tab, comma,
 
 Anything missing is left out of the score, and the page says so for the main ones. Owner name and exemption columns are never read, but it is good practice to leave them out of the file.
 
-**Skagit's own files** come from a PACS system, as three text files: Assessor Data, Improvements, and Land. If your county uses PACS and has exports with the same headings, load all three. Improvements adds quality, condition, and style. Land adds lot size, waterfront, and views from appraisers' notes.
+**Skagit's own files** come from a PACS system, as three text files: Assessor Data, Improvements, and Land. If your county uses PACS and has exports with the same headings, load all three. Improvements adds quality, condition, style, and unit counts. Land adds lot size, waterfront, and views from appraisers' notes.
 
 **The map** needs the `.shp` and `.dbf` files of your parcel map, or one zip with both. If your county also has a point file with a spot for each account, add it too. It places condos and manufactured homes that have a parcel number but no lot shape. Without map files everything else works, and distance is left out. The map must be in feet, such as State Plane. As the code stands, a map only matches parcel numbers of 4 to 7 digits. See [Parcel numbers](#parcel-numbers).
 
