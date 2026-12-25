@@ -1803,6 +1803,7 @@ Prepared {*}|Preparado el $1
 /* ===== Matching engine: pure functions, no page access ===== */
 const QN=["","Low","Fair","Average","Good","Very good","Excellent"];
 const DAY=864e5, MI=5280;
+/* ===== Standard settings of this page ===== */
 const DEF={
   weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
   limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,farm:true,split:true,big:false,other:false,far:10},
@@ -2725,7 +2726,7 @@ let HOUSE=fixCfg(ONPUB?{}:store.get("cfg"),fixCfg(BAKED)),MINE=ONPUB?{}:store.ge
 S.cfg=clone(HOUSE); S.per=ONPUB?pubPer(HOUSE.per):HOUSE.per; S.where=HOUSE.where;
 /* the rules in force for the home being compared */
 /* asking for other kinds of sale steps past the market sale rule, because the filter has already picked them */
-const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ /* the most similar sales. None is swapped in just because it is more or less desirable */ e={...e,both:false,limits:{...e.limits,lotCap:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
+const CF=()=>{ let e=eff(S.cfg,S.subj); if(S.pub){ e={...e,limits:{...e.limits,lotCap:true}}; if(S.sx){ Object.assign(e.limits,S.sx.lim); if(S.sx.kin) e.limits.kin=S.sx.kin; e.minScore=S.sx.ms; } } return S.F&&S.F.st?{...e,limits:{...e.limits,verified:false}}:e; };
 function rescreen(){ if(S.D&&S.D.unver) LK.set=screen(S.D.parcels,S.cfg.screen); }
 
 /* the office settings travel with the page when it is open in Claude. Anywhere else they stay in this browser */
