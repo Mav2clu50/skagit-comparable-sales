@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23 (December 25, 2026), the public page stays with the most similar sales
+
+Requested by Danny Hagen. The office page picks the same sales as before.
+
+- **No sale is swapped in just because it is more or less desirable.** The public page used to give up a more similar sale to show one of each. Each row still says whether that home is more or less desirable.
+- **One price above and one below the assessed value stays,** when a real match exists. Tested on 1,249 properties. Without it, 32% of lists of five close matches had every price on one side of the value, up from 3%.
+- **What changed in the lists:** 38% of lists differ by at least one sale, and the least similar sale on the list is now closer. For 1,177 homes with their own recent sale, the middle price of the list missed the real price by 9.6%, against 9.1% before, so this is about sales people recognize as alike, not better accuracy.
+
+
 ## 0.22 (December 25, 2026), the public page finds sales for nearly every home
 
 Requested by Danny Hagen after a ten user audit of the public page. All of this is on the public page. The office page picks the same sales as before.

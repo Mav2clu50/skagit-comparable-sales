@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.22, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.23, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -57,7 +57,7 @@ What to know:
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront.
 2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score.
-3. **Balance.** The five try to include one sale above and one below the property's assessed value, and one more desirable and one less desirable home.
+3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. On the office page they also try to include one more desirable and one less desirable home. The public page does not, so it stays with the most similar sales.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price.
 
 A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units get no comparables. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
