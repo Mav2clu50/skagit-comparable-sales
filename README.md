@@ -74,7 +74,7 @@ The look is the Skagit Tool Style, which grows out of the county's levy rate she
 
 ## Data
 
-Everything in the page comes from Skagit County's free public downloads: the December 2026 assessor files and the parcel map. **Owner names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds each property's full value, the Total Market Value column. The page calls it the assessed value, which it equals on about nine properties in ten. Farm, open space, and timber land is assessed lower by law, so there the page says full value. A home with a frozen value also has a lower assessed value on its notice. The page does not mark which homes those are, because that would show who has an exemption.
+Everything in the page comes from Skagit County's free public downloads: the December 2026 assessor files and the two parcel map files, lot shapes and parcel number points. **Owner names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds each property's full value, the Total Market Value column. The page calls it the assessed value, which it equals on about nine properties in ten. Farm, open space, and timber land is assessed lower by law, so there the page says full value. A home with a frozen value also has a lower assessed value on its notice. The page does not mark which homes those are, because that would show who has an exemption.
 
 Nothing you type leaves your browser. The one request outside this site is a house photo, which loads from the county's website when it is shown.
 
@@ -84,7 +84,7 @@ Nothing you type leaves your browser. The one request outside this site is a hou
 2. Open the page, choose **Load county data**, and pick the files. That updates your own view.
 3. To update it for everyone, pack the same files into the page and build it again. This needs Python 3 and the one time setup at the top of `src/pack_data.py`.
 
-       python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip
+       python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip ParcelNumbers.zip
        python3 src/build.py
 
    Use the day the county made the files. The first command prints what it found. Compare its counts with the last update before you build. A big drop means a file or a column has changed.

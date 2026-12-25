@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.18 (not live yet), condos and manufactured homes on the map
+## 0.18 (December 24, 2026), condos and manufactured homes on the map
 
 - **Why they were missing.** The map file holds lot shapes. Condo units and manufactured homes on leased land have a parcel number but often no lot, so they had no spot on the map, in reports, or in appeal packets.
 - **Fixed with a second county file,** Assessor Parcel Numbers, which has a point for each account. Homes with living area and no map spot went from 3,567 to 10. The spots for homes already on the map did not change.
