@@ -112,7 +112,7 @@ Good matches on the home, with more land|Buenas comparaciones de la casa, con m�
 One close match so far|Una casa muy parecida hasta ahora
 It is above all of them.|Está por encima de todas.
 It is below all of them.|Está por debajo de todas.
-There can be good reasons, such as condition or features not shown here.|Puede haber buenas razones, como el estado de la casa o características que no se ven aquí.
+There can be good reasons, such as condition or features not shown here.|Puede haber buenas razones, como la condición de la casa o características que no se ven aquí.
 If something looks off, call us.|Si algo no parece correcto, llámenos.
 We are glad to look at it with you.|Con gusto lo revisamos con usted.
 Keep land in mind: most of these homes sit on less land than this one, which may explain part of the difference.|Tenga en cuenta el terreno: la mayoría de estas casas tienen menos terreno que esta, y eso puede explicar parte de la diferencia.
@@ -168,7 +168,7 @@ Look beyond this area|Buscar fuera de esta área
 Clear my filters|Quitar mis filtros
 Allow bigger differences in land|Permitir más diferencia de terreno
 Allow one more step of quality|Permitir un nivel más de diferencia en calidad
-Allow one more step of condition|Permitir un nivel más de diferencia en estado
+Allow one more step of condition|Permitir un nivel más de diferencia en condición
 Something look wrong about this home?|¿Hay algo incorrecto sobre esta casa?
 How were these picked?|¿Cómo se eligieron?
 Sort|Ordenar
@@ -212,8 +212,8 @@ Same age|Misma antigüedad
 Same quality|Misma calidad
 Higher quality|Mejor calidad
 Lower quality|Menor calidad
-Better condition|En mejor estado
-Worse condition|En peor estado
+Better condition|En mejor condición
+Worse condition|En peor condición
 No view noted|Sin vista registrada
 No view|Sin vista
 Water view|Vista al agua
@@ -314,8 +314,8 @@ Property type|Tipo de propiedad
 Building style|Estilo de la casa
 Quality|Calidad
 Quality.|Calidad.
-Condition|Estado
-Condition.|Estado.
+Condition|Condición
+Condition.|Condición.
 Year built|Año de construcción
 Effective year built|Año efectivo de construcción
 Effective year built.|Año efectivo de construcción.
@@ -393,7 +393,7 @@ This home sold recently, so its own sale comes first.|Esta casa se vendió hace 
 We look for the sales most like this home:|Buscamos las ventas más parecidas a esta casa:
 We looked for the sales most like this home.|Buscamos las ventas más parecidas a esta casa.
 The same kind of property.|El mismo tipo de propiedad.
-Close in size, age, quality, condition, and lot size.|Parecidas en tamaño, antigüedad, calidad, estado y tamaño del terreno.
+Close in size, age, quality, condition, and lot size.|Parecidas en tamaño, antigüedad, calidad, condición y tamaño del terreno.
 Nearby.|Cercanas.
 The same neighborhood comes first.|El mismo vecindario va primero.
 Sold on the open market.|Vendidas en el mercado abierto.
@@ -446,7 +446,7 @@ Lot size, sq ft|Terreno, pies²
 Lot size, acres|Terreno, acres
 All styles|Todos los estilos
 Building quality|Calidad de la casa
-Building condition|Estado de la casa
+Building condition|Condición de la casa
 Any|Cualquiera
 Several parcels|Varias parcelas
 Any sale|Cualquier venta
@@ -477,7 +477,7 @@ A sale outside any of these is never offered as a comparable, whatever its score
 Living area within, %|Área habitable dentro de, %
 Year built within, years|Año de construcción dentro de, años
 Quality within, steps|Calidad dentro de, niveles
-Condition within, steps|Estado dentro de, niveles
+Condition within, steps|Condición dentro de, niveles
 Lot size within, times|Terreno dentro de, veces
 Lowest score for the top 5|Puntaje mínimo para las 5 mejores
 Score called similar|Puntaje llamado parecida
@@ -516,7 +516,7 @@ the county download page|la página de descargas del condado
 and choose|y elija
 Download Assessor Data|Download Assessor Data
 . Get Improvements and Land too.|. Descargue también Improvements y Land.
-They add quality, condition, and style.|Agregan la calidad, el estado y el estilo.
+They add quality, condition, and style.|Agregan la calidad, la condición y el estilo.
 Get the two map files.|Obtenga los dos archivos del mapa.
 On the same page, choose|En la misma página, elija
 Assessor Tax Parcels (SHP file)|Assessor Tax Parcels (SHP file)
@@ -661,7 +661,7 @@ If something is wrong, call the Assessor's Office at|Si algo está mal, llame a 
 . Have your parcel number and what should change.|. Tenga a la mano su número de parcela y lo que debe cambiar.
 Correct records help everyone.|Los registros correctos ayudan a todos.
 My assessment looks higher than these sales|Mi valor tasado parece más alto que estas ventas
-There can be good reasons, such as condition, a view, or an extra building.|Puede haber buenas razones, como el estado, una vista o un edificio adicional.
+There can be good reasons, such as condition, a view, or an extra building.|Puede haber buenas razones, como la condición, una vista o un edificio adicional.
 The best first step is to talk with us at|El mejor primer paso es hablar con nosotros al
 . A saved report from this page is a great thing to have in hand.|. Es muy útil tener a la mano un informe guardado de esta página.
 You also have the right to appeal.|También tiene derecho a apelar.
@@ -970,7 +970,7 @@ above ground living area {#}|área habitable sobre el suelo $1
 location ({#})|ubicación ($1)
 quality ({#})|calidad ($1)
 age ({#})|antigüedad ($1)
-condition ({#})|estado ($1)
+condition ({#})|condición ($1)
 building style ({#})|estilo ($1)
 lot size ({#})|terreno ($1)
 sale date ({#})|fecha de venta ($1)
@@ -987,8 +987,8 @@ Taken out: {*}|Eliminadas: $1
 {#} were built more than {#} years apart|$1 se construyeron con más de $2 años de diferencia
 {#} were more than {#} step apart in quality|$1 tenían más de $2 nivel de diferencia en calidad
 {#} were more than {#} steps apart in quality|$1 tenían más de $2 niveles de diferencia en calidad
-{#} were more than {#} step apart in condition|$1 tenían más de $2 nivel de diferencia en estado
-{#} were more than {#} steps apart in condition|$1 tenían más de $2 niveles de diferencia en estado
+{#} were more than {#} step apart in condition|$1 tenían más de $2 nivel de diferencia en condición
+{#} were more than {#} steps apart in condition|$1 tenían más de $2 niveles de diferencia en condición
 {#} had a lot more than {#} times larger or smaller|$1 tenían un terreno más de $2 veces mayor o menor
 The public file has no sales codes, so {#} sales from the last three years were set aside for the office to confirm, because the price was far from the assessed value or the home was built later.|El archivo público no tiene códigos de venta, así que se apartaron $1 ventas de los últimos tres años para que la oficina las confirme, porque el precio estaba lejos del valor tasado o la casa se construyó después.
 The current county website preset is the exception: it limits sale prices to within {#} of the assessed value.|La excepción es el ajuste del sitio web actual del condado: limita los precios a dentro del $1 del valor tasado.
@@ -1026,7 +1026,7 @@ neighborhood {*}|vecindario $1
 property type {*}|tipo de propiedad $1
 building style {*}|estilo de la casa $1
 quality {*}|calidad $1
-condition {*}|estado $1
+condition {*}|condición $1
 heat {*}|calefacción $1
 fireplace {*}|chimenea $1
 view {*}|vista $1
@@ -1038,7 +1038,7 @@ Living area: {#}|Área habitable: $1
 Location: {#}|Ubicación: $1
 Quality: {#}|Calidad: $1
 Age: {#}|Antigüedad: $1
-Condition: {#}|Estado: $1
+Condition: {#}|Condición: $1
 Building style: {#}|Estilo de la casa: $1
 Lot size: {#}|Tamaño del terreno: $1
 Sale date: {#}|Fecha de venta: $1
@@ -1074,7 +1074,7 @@ Filters and sale dates ({#})|Filtros y fechas de venta ($1)
 Reading {*}, {#} MB|Leyendo $1, $2 MB
 Map file: {#} parcels, matched on the {*} column.|Mapa: $1 parcelas, unidas por la columna $2.
 Improvements: {#} building parts on {#} properties.|Improvements: $1 partes de edificios en $2 propiedades.
-Quality, condition, and style found.|Se encontraron calidad, estado y estilo.
+Quality, condition, and style found.|Se encontraron calidad, condición y estilo.
 Land: sizes for {#} properties.|Land: tamaños de $1 propiedades.
 You are all set.|Todo listo.
 All set.|Todo listo.
@@ -1136,8 +1136,6 @@ Your sales|Sus ventas
 1 more sale fits|1 venta más cumple
 {#} more sales fit|$1 ventas más cumplen
 {#} of 10|$1 de 10
-We picked the {#} closest sales to start. Remove any that do not fit, and add others below.|Elegimos las $1 ventas más cercanas para empezar. Quite las que no sirvan y agregue otras abajo.
-We picked the closest sale to start. Remove any that do not fit, and add others below.|Elegimos la venta más cercana para empezar. Quítela si no sirve y agregue otras abajo.
 Choose sales from the list below, from the map, or by address.|Elija ventas de la lista de abajo, del mapa o por dirección.
 Under {#}|Menos de $1
 Under {#} acres|Menos de $1 acres
@@ -1154,4 +1152,82 @@ shades each lot by price, size, land, or age, and the key says what each color m
 turns the background map on or off.|muestra o quita el mapa de fondo.
 Part of the county|Parte del condado
 Any part of the county|Cualquier parte del condado
+or|o
+Share|Compartir
+This property|Esta propiedad
+Next steps|Próximos pasos
+Next steps:|Próximos pasos:
+What to do if you disagree with your value|Qué hacer si no está de acuerdo con su valor
+Lower taxes for seniors and people with disabilities|Impuestos más bajos para personas mayores y personas con discapacidades
+From county records.|Según los registros del condado.
+Not an appraisal, and not an official determination of value.|No es un avalúo ni una determinación oficial del valor.
+The county's sale list could not be reached, so these sales were checked by deed and price instead.|No se pudo consultar la lista de ventas del condado, así que estas ventas se revisaron por escritura y precio.
+The county's list of reviewed sales could not be reached, so these were checked by deed and price.|No se pudo consultar la lista de ventas revisadas del condado, así que estas se revisaron por escritura y precio.
+These are close matches.|Estas ventas son muy parecidas a esta casa.
+We also try to include a higher and a lower sale, so you see both sides.|También tratamos de incluir una venta más alta y una más baja, para que vea ambos lados.
+Nothing close to this has sold lately, so we looked further.|No se ha vendido nada muy parecido últimamente, así que buscamos más allá.
+These sales are older or less alike.|Estas ventas son más antiguas o menos parecidas.
+They are a starting point, not a close match.|Son un punto de partida, no una comparación cercana.
+{#} of these is a close match.|$1 de estas es muy parecida.
+{#} of these are close matches.|$1 de estas son muy parecidas.
+We looked further to fill the list, so the rest are older or less alike.|Buscamos más allá para completar la lista, así que las demás son más antiguas o menos parecidas.
+This sale was {#}.|Esta venta fue de $1.
+Wider search|Búsqueda más amplia
+Wider search: {*}|Búsqueda más amplia: $1
+older sale|venta más antigua
+another kind of property|otro tipo de propiedad
+not on the water|no está frente al agua
+less alike|menos parecida
+Sold low for what it offers|Se vendió por poco para lo que ofrece
+Sold high for what it offers|Se vendió por mucho para lo que ofrece
+It sold for less than a home we call less desirable.|Se vendió por menos que una casa que consideramos menos deseable.
+It sold for more than a home we call more desirable.|Se vendió por más que una casa que consideramos más deseable.
+The reason may be something our records do not show, such as repairs, updates, or the terms of the sale.|La razón puede ser algo que nuestros registros no muestran, como reparaciones, mejoras o las condiciones de la venta.
+This page compares homes and home sites.|Esta página compara casas y terrenos para casas.
+This property is another kind, so sales of homes would not be a fair comparison.|Esta propiedad es de otro tipo, así que las ventas de casas no serían una comparación justa.
+This is farm, open space, or timber land with no home on it.|Este es un terreno agrícola, de espacio abierto o forestal sin una casa.
+Our records do not show a living area here, so there is nothing to match it with.|Nuestros registros no muestran un área habitable aquí, así que no hay con qué compararla.
+Our office is glad to go over the value with you.|Con gusto revisamos el valor con usted.
+Not a home or home site|No es una casa ni un terreno para casa
+Only 1 sale fits.|Solo 1 venta cumple.
+Only {#} sales fit.|Solo $1 ventas cumplen.
+No sale fits.|Ninguna venta cumple.
+Your own choices narrow the search.|Lo que usted eligió limita la búsqueda.
+We looked across the county, back five years.|Buscamos en todo el condado, hasta cinco años atrás.
+Let the page choose the dates|Dejar que la página elija las fechas
+Link copied. It opens this home with these sales.|Enlace copiado. Abre esta casa con estas ventas.
+Link to this home|Enlace a esta casa
+Copy this address to come back to this home, or to send it to someone.|Copie esta dirección para volver a esta casa o para enviársela a alguien.
+Which report|Qué informe
+One page|Una página
+Full report|Informe completo
+One page with this home, its sales, a map, and the main facts.|Una página con esta casa, sus ventas, un mapa y los datos principales.
+Every detail for these homes, with a map and what the words mean.|Todos los detalles de estas casas, con un mapa y lo que significan las palabras.
+About four pages.|Unas cuatro páginas.
+Bedrooms and baths|Habitaciones y baños
+Sales are listed from the highest price to the lowest.|Las ventas van del precio más alto al más bajo.
+The search goes back up to five years first, because an older sale of a similar home tells you more than a recent sale of a different one.|La búsqueda primero va hasta cinco años atrás, porque una venta más antigua de una casa parecida dice más que una venta reciente de una casa diferente.
+Then it allows more difference in size, age, land, and kind of property.|Después permite más diferencia en tamaño, antigüedad, terreno y tipo de propiedad.
+If a sale does not fit, press Remove beside it. You can add another one from the list.|Si una venta no sirve, presione Quitar junto a ella. Puede agregar otra de la lista.
+Narrow the search|Limitar la búsqueda
+Choose the sale dates, distance, size, or price.|Elija las fechas de venta, la distancia, el tamaño o el precio.
+Most people never need to.|La mayoría de las personas no lo necesita.
+Choose which sales to compare|Elegir qué ventas comparar
+Pick a home and the page starts you with five sales.|Elija una casa y la página empieza con cinco ventas.
+The numbers on the map match the numbers in the list.|Los números del mapa son los mismos de la lista.
+beside a sale that does not fit, and|junto a una venta que no sirva, y
+beside one that does. You can undo it, and you can have up to ten.|junto a una que sí. Puede deshacerlo, y puede tener hasta diez.
+Understand a wider search|Entender una búsqueda más amplia
+Some homes are one of a kind.|Algunas casas son únicas.
+When fewer than five close matches have sold, the page looks further: first back in time, up to five years, then at homes that are less alike.|Cuando se han vendido menos de cinco casas muy parecidas, la página busca más allá: primero hacia atrás en el tiempo, hasta cinco años, y luego casas menos parecidas.
+Those sales say|Esas ventas dicen
+and why. They are a starting point, not a close match. If it matters to you, call us.|y por qué. Son un punto de partida, no una comparación cercana. Si es importante para usted, llámenos.
+Save my place or send it to someone|Guardar mi lugar o enviárselo a alguien
+under the search box. The link opens the same home with the same sales. It holds only parcel numbers and dates.|debajo del cuadro de búsqueda. El enlace abre la misma casa con las mismas ventas. Solo contiene números de parcela y fechas.
+. The one page report has the prices, a map, and the main facts. The full report adds every detail and what the words mean.|. El informe de una página tiene los precios, un mapa y los datos principales. El informe completo agrega todos los detalles y lo que significan las palabras.
+Anything lower is a weak match, and shows only in a wider search.|Una más baja es una comparación débil y solo aparece en una búsqueda más amplia.
+is somewhat similar. Anything lower is a weak match, and shows only in a wider search.|es algo parecida. Una más baja es una comparación débil y solo aparece en una búsqueda más amplia.
+These sales did not set your value. It comes from a yearly study of many sales, neighborhood by neighborhood.|Estas ventas no fijaron su valor. Su valor sale de un estudio anual de muchas ventas, vecindario por vecindario.
+The results are not an appraisal or an official determination; the county assessor makes the official determination of assessed value.|Los resultados no son un avalúo ni una determinación oficial; el evaluador del condado hace la determinación oficial del valor tasado.
+Prepared {*}|Preparado el $1
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });

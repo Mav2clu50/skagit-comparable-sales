@@ -75,7 +75,7 @@ Anything missing is left out of the score, and the page says so for the main one
 
    Use your own file names, and the day your files were made. One CSV is enough. The first script prints how many homes have an address, a size, a quality, and so on. Read that before you go on.
 4. **Check it.** See [Before you publish](#before-you-publish).
-5. **Publish** `index.html` and the `reader` folder for the office. For the public, run `python3 src/build.py public` and publish `public.html` by itself. It has none of the office tools in it. The `reader` folder is only needed for reading taxpayer petitions.
+5. **Publish** `index.html` and the `reader` folder for the office. For the public, run `python3 src/build.py public` and publish `public.html` by itself. It has none of the office tools in it. It looks further than the office page when few close matches have sold. The steps are in `further` in `src/wider.js`, and the two links to county pages are in `LINKS_` in the same file. Change both for your county. The `reader` folder is only needed for reading taxpayer petitions.
 
 ### What to change
 

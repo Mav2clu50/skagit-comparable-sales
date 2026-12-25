@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.21, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.22, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -27,6 +27,7 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
 - **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
 - **Public page** at the top of the page on a computer, or in the menu on a phone, opens the separate page the public would use, including Spanish. That page has no link back to this one. A fluent speaker has not checked the Spanish yet.
+- **The public page looks further than this one.** When fewer than five close matches have sold, it fills the list with older or less alike sales and marks each one. So a taxpayer may bring in a sale the office page did not pick.
 
 ## Appeal packets, stipulations, and letters
 
@@ -105,7 +106,7 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html. Build the office view first
 
-Build both every time. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
+Build both every time. What only the public page does, the wider search, the link for each home, and the one page report, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
 To change the starting settings for everyone, save a settings file from the page as `src/house.json` and build again.
 
@@ -135,6 +136,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
     python3 tests/check_views.py       checks that the public page has nothing from the office in it
+    python3 tests/check_wider.py       checks the public page's wider search, home links, and one page report
     python3 tests/check_petition.py    checks that a made up petition is read correctly
     node tests/check_units.js          checks how unit counts are read from made up notes
 

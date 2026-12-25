@@ -76,6 +76,7 @@ function score(s,c,cfg){
 }
 const own=p=>p.hm||(p.sf>0?1:0),homesOf=p=>p.pk?p.pk.homes:own(p),idsOf=p=>p.pk?p.pk.ids:[p.id];
 /* hard limits, in the order they are reported. Returns the first one failed, or "" */
+const LOTS=["Residential land","Single family","Cabin or recreation","Manufactured home"]; /* with no home on it, any of these is a home site */
 const GATES=[
   ["self","The home being compared",()=>true],
   ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok],
@@ -83,8 +84,10 @@ const GATES=[
   ["after","Sold after the valuation date",(s,c,L,m,v)=>L.after!==false||!(v&&c.sale.t>=Date.parse(v)+DAY)],
   ["apart","Sold with land that is not next door",(s,c,L,m)=>m==="av"||!c.pk||c.pk.touch!==false],
   ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
-  ["use","Different property type",(s,c,L)=>L.sameUse===false||s.use===c.use],
-  ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)],
+  ["use","Different property type",(s,c,L)=>L.sameUse===false||s.use===c.use||!!L.kin&&L.kin.includes(c.use)||!!L.split&&!(liv(s)>0)&&!(liv(c)>0)&&LOTS.includes(s.use)&&LOTS.includes(c.use)],
+  /* the public page never compares land with a home, or a home with land. A lot whose price is far over its own recorded value most likely sold with a home that is not on the roll yet */
+  ["bare","One has a home and the other does not",(s,c,L)=>!L.split||(liv(s)>0)===(liv(c)>0)&&(liv(s)>0||!(c.av>0)||c.sale.price<=2*c.av)],
+  ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)||!!L.dry&&onWater(s)],
   ["size","Total living area too different",(s,c,L)=>!liv(s)||(liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9)],
   ["age","Year built too different",(s,c,L)=>!has(s.yb)||(has(c.yb)&&Math.abs(c.yb-s.yb)<=L.ageYrs)],
   ["quality","Quality too different",(s,c,L)=>!has(s.q)||!has(c.q)||Math.abs(c.q-s.q)<=L.qualSteps],
