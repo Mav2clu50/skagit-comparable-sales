@@ -4,7 +4,7 @@ const DAY=864e5, MI=5280;
 const DEF={
   weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
   limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,big:false,far:10},
-  curve:{sizeZero:35,sizeTotal:30,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:2,viewMiss:30,viewDiff:60,unitMiss:10},
+  curve:{sizeZero:35,sizeMain:0,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:2,viewMiss:30,viewDiff:60,unitMiss:10},
   lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:2.5,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
   screen:{minPrice:1000,dup:true,built:true,ratio:true,low:50,high:200,deeds:{}},
   count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, valueDate:"2026-01-01", per:"36", where:"auto",
@@ -17,7 +17,9 @@ function eff(cfg,s){ const o=cfg.cycles&&cfg.cycles[cyOf(s)],l=cfg.loose; if(!o&
 const BIG="Multifamily 5 or more",DUO="2 to 4 units",unitsOf=p=>p.use===DUO?p.un||homesOf(p):homesOf(p),unitDiff=(s,c)=>(s.use===DUO||s.hm>1||c.hm>1)&&!(s.pk||c.pk)&&unitsOf(s)!==unitsOf(c);
 /* far: past the distance limit, or in another area when there is no map location */
 const farOff=(s,c,mi)=>{ if(s.nb&&s.nb===c.nb) return false; const d=dist(s,c); return d===null?s.reg!==c.reg:d>mi*MI; };
-const FACT=[["size","Living area"],["location","Location"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
+/* living area means total living area: above ground plus finished basement. Above ground is shown beside it, and only stands in when there is no total */
+const liv=p=>p.tsf||p.sf||null;
+const FACT=[["size","Total living area"],["location","Location"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
 const clamp=v=>Math.max(0,Math.min(1,v));
 const has=v=>v!==null&&v!==undefined&&v!=="";
 const dist=(a,b)=>has(a.x)&&has(b.x)?Math.hypot(a.x-b.x,a.y-b.y):null;
@@ -45,9 +47,9 @@ const onWater=p=>p.wf===1;
 function ageOf(p,m=.5){ if(has(p.yb)&&has(p.eyb)) return p.yb*(1-m)+p.eyb*m; return has(p.yb)?p.yb:(has(p.eyb)?p.eyb:null); }
 /* each factor returns 0 to 1, or null when either side is missing */
 function factors(s,c,cfg){
-  const f={},K=cfg.curve||DEF.curve,pt=K.sizeTotal/100;
+  const f={},K=cfg.curve||DEF.curve,pm=(K.sizeMain||0)/100,A=liv(s),B=liv(c);
   const pc=(a,b)=>clamp(1-Math.abs(b-a)/a/(K.sizeZero/100));
-  f.size=has(s.sf)&&has(c.sf)&&s.sf>0?(has(s.tsf)&&has(c.tsf)?(1-pt)*pc(s.sf,c.sf)+pt*pc(s.tsf,c.tsf):pc(s.sf,c.sf)):null;
+  f.size=A&&B?(pm&&s.sf>0&&c.sf>0?(1-pm)*pc(A,B)+pm*pc(s.sf,c.sf):pc(A,B)):null;
   const d=dist(s,c),rt=K.regTop/100,ot=K.outTop/100;
   if(s.nb&&s.nb===c.nb) f.location=1-K.mileDrop/100*clamp((d===null?0:d)/MI);
   else if(s.reg&&s.reg===c.reg) f.location=rt-(rt-Math.min(rt,ot))*clamp((d===null?MI*2:d)/(K.regMiles*MI));
@@ -78,7 +80,7 @@ const GATES=[
   ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
   ["use","Different property type",(s,c,L)=>L.sameUse===false||s.use===c.use],
   ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)],
-  ["size","Living area too different",(s,c,L)=>!(s.sf>0)||(c.sf>0&&Math.abs(c.sf-s.sf)/s.sf<=L.sizePct/100+1e-9)],
+  ["size","Total living area too different",(s,c,L)=>!liv(s)||(liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9)],
   ["age","Year built too different",(s,c,L)=>!has(s.yb)||(has(c.yb)&&Math.abs(c.yb-s.yb)<=L.ageYrs)],
   ["quality","Quality too different",(s,c,L)=>!has(s.q)||!has(c.q)||Math.abs(c.q-s.q)<=L.qualSteps],
   ["condition","Condition too different",(s,c,L)=>!has(s.cd)||!has(c.cd)||Math.abs(c.cd-s.cd)<=L.condSteps],
@@ -146,8 +148,8 @@ function saleWhy(s,p,Q=DEF.screen){ if(s.src!=="deed") return s.ok?"":"code"; co
 const WHYT={min:"The price is below the lowest price that counts",dup:"Same date and price as another home, so it may be one sale of several",built:"The home was built after this sale",low:"Price is far below the assessed value, so the office should confirm it",high:"Price is far above the assessed value, so the office should confirm it"};
 function screen(P,Q=DEF.screen){ let n=0; const rec=Date.now()-3*365.25*DAY,seen=new Set(); for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); if(s.src!=="deed") continue; const w=s.wk=saleWhy(s,p,Q); s.ok=!w; s.why=!w?"":w==="deed"?"Deed type: "+(s.deed?nice(s.deed):"unknown"):WHYT[w]; if(["built","low","high"].includes(w)&&s.t>rec) n++; } return n; }
 /* which way a sale leans against the subject. Strengths are percent of price, fitted on Skagit sales. This only sorts a sale into more, about as, or less desirable. It never changes a price */
-function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFinite(v)) seen++; if(isFinite(v)&&Math.abs(v)>1e-9) w.push([k,v,v>0?up:dn]); },ln=(a,b)=>Math.log(b/a),g=p=>Math.log(1+p/100),A=s.tsf||s.sf,B=c.tsf||c.sf;
-  if(A>0&&B>0){ const k=g(L.size)/Math.log(1.1),a=s.sf>0?s.sf:A,b=c.sf>0?c.sf:B,p=Math.round(Math.abs(b-a)/a*100),x=A-a>1,y=B-b>1; ad("size",k*ln(a,b),p+"% larger",p+"% smaller"); /* above ground and finished basement are named apart, and add up to total living area */ ad("bsmt",k*(ln(A,B)-ln(a,b)),x?"More finished basement":"Has a finished basement",y?"Less finished basement":"No finished basement"); }
+function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFinite(v)) seen++; if(isFinite(v)&&Math.abs(v)>1e-9) w.push([k,v,v>0?up:dn]); },ln=(a,b)=>Math.log(b/a),g=p=>Math.log(1+p/100),A=liv(s),B=liv(c);
+  if(A>0&&B>0){ const p=Math.round(Math.abs(B-A)/A*100); ad("size",g(L.size)/Math.log(1.1)*ln(A,B),p+"% larger",p+"% smaller"); }
   if(s.q&&c.q) ad("qual",g(L.qual)*(c.q-s.q),"Higher quality","Lower quality"); if(s.cd&&c.cd) ad("cond",g(L.cond)*(c.cd-s.cd),"Better condition","Worse condition");
   const y=p=>p.eyb||p.yb; if(y(s)&&y(c)){ const d=y(c)-y(s),r=s.yb&&c.yb?c.yb-s.yb:0,o=Math.abs(r)>=3&&r*d>0; ad("age",g(L.age)*d/10,o?Math.abs(r)+" years newer":"Newer effective year",o?Math.abs(r)+" years older":"Older effective year"); }
   if(unitDiff(s,c)){ const a=unitsOf(s),b=unitsOf(c); if(a>0&&b>0) s.use===DUO?ad("units",g(L.units)/Math.log(2)*ln(a,b),"More units","Fewer units"):ad("second",g(L.second)*(b-a),"Has another home on it","No second unit"); }

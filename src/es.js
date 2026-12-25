@@ -138,10 +138,6 @@ On the water|Frente al agua
 Has a garage|Tiene garaje
 No garage|Sin garaje
 More baths|Más baños
-More finished basement|Más sótano terminado
-Less finished basement|Menos sótano terminado
-Has a finished basement|Tiene sótano terminado
-No finished basement|Sin sótano terminado
 Fewer baths|Menos baños
 The assessed value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor tasado es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
 The full value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor completo es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
@@ -459,7 +455,7 @@ Choose|Elegir
 You do not have to fill in anything here.|No tiene que llenar nada aquí.
 Use only the boxes you care about, and leave the rest blank.|Use solo las casillas que le interesen y deje las demás en blanco.
 From and To set a range.|Desde y Hasta fijan un rango.
-For example, 1200 to 1800 in living area.|Por ejemplo, de 1200 a 1800 en área habitable.
+For example, 1200 to 1800 in total living area.|Por ejemplo, de 1200 a 1800 en área habitable total.
 Nothing you do here changes a record, and Clear filters puts it all back.|Nada de lo que haga aquí cambia un registro, y Quitar filtros lo deja como estaba.
 Mostly for office staff.|Principalmente para el personal de la oficina.
 The tool works well without changing anything here, and Restore defaults always puts it back.|La herramienta funciona bien sin cambiar nada aquí, y Restaurar valores siempre la deja como estaba.
@@ -574,7 +570,8 @@ No second unit|Sin segunda vivienda
 Other living area on the property|Otra área habitable en la propiedad
 The Assessor's estimate of assessed value as of January 1.|La estimación del Evaluador del valor tasado al 1 de enero.
 Finished living space, not counting any basement or garage.|Espacio habitable terminado, sin contar sótano ni garaje.
-Above ground living area plus finished basement.|Área habitable sobre el suelo más el sótano terminado.
+All finished living space: above ground plus any finished basement.|Todo el espacio habitable terminado: sobre el suelo más el sótano terminado, si hay.
+This is the size used to compare homes.|Este es el tamaño que se usa para comparar las casas.
 How well the home was built: its design, materials, and workmanship.|Qué tan bien se construyó la casa: su diseño, materiales y mano de obra.
 It is not about how updated or tidy it is.|No se trata de qué tan remodelada o arreglada está.
 How well the home has been kept up compared to others its age.|Qué tan bien se ha mantenido la casa en comparación con otras de su edad.
@@ -939,6 +936,8 @@ No data for {*}, so the other items carry the score.|No hay datos de $1, así qu
 {#} scored under {#} and can never be in the top {#}.|$1 tuvieron un puntaje menor de $2 y nunca pueden estar entre las $3 mejores.
 The rest are scored 0 to 100 on {*}.|A las demás se les da un puntaje de 0 a 100 según $1.
 living area ({#})|área habitable ($1)
+total living area ({#})|área habitable total ($1)
+above ground living area {#}|área habitable sobre el suelo $1
 location ({#})|ubicación ($1)
 quality ({#})|calidad ($1)
 age ({#})|antigüedad ($1)

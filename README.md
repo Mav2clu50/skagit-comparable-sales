@@ -17,7 +17,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 ## How the top five are picked
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront.
-2. **Score.** What is left is scored from 0 to 100 on living area, location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Assessed value is never part of the score.
+2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Assessed value is never part of the score.
 3. **Balance.** The five try to include one sale above and one below the property's assessed value, and one more desirable and one less desirable home.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price.
 

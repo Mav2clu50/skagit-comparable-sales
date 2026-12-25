@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.15 (December 24, 2026), total living area
+
+- **Total living area** is now the size used everywhere: the score, the size limit, more or less desirable, the filters, search results, cards, the report, and the files. It is above ground area plus finished basement. Before, the limit used above ground area alone, and so did most of the score.
+- Above ground living area and finished basement still show in the details, the side by side grid, the report, and Excel, right under the total. Above ground is left out when it is the same as the total for every home.
+- Settings has **Share given to area above ground**, set to 0. Raise it to bring above ground area back into the score.
+- **Picks change.** About 4 in 10 homes have at least one different sale in their top five, and nearly every home with a finished basement does.
+
+**Learned in review**
+
+- Before this change, 38 percent of the sales picked for homes with a finished basement differed by more than a quarter in total living area. Now it is under 1 percent.
+- On 700 sold homes, using the total alone came as close to real sale prices as any blend with above ground area (typical miss 8.1 percent, against 8.2 to 8.5), and found a full five more often.
+- The totals were checked against the building records. One home counts its basement twice, because the county file lists the basement as its living area.
+
 ## 0.14 (December 24, 2026), a clearer picture
 
 - The picture at the top is now one bar for each home, highest price first, with this home in its place among them. The sale price is written on each bar, the words say more or less desirable, and the color says how similar. Press a bar to open that home.

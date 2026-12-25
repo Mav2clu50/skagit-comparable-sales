@@ -57,10 +57,11 @@ def far(s,c):
     if G(s,'x') and G(c,'x'): return math.hypot(s['x']-c['x'],s['y']-c['y'])>10*MI
     return G(s,'reg')!=G(c,'reg')
 def sc(s,c): return max(0,sc0(s,c)-(10 if ud(s,c) else 0))
+def total(p): return G(p,'tsf') or G(p,'sf') or 0   # above ground plus finished basement
 def sc0(s,c):
     f={}
     pc=lambda a,b:cl(1-abs(b-a)/a/.35)
-    if G(s,'sf') and G(c,'sf'): f['size']=.7*pc(s['sf'],c['sf'])+.3*pc(s['tsf'],c['tsf'])
+    if total(s) and total(c): f['size']=pc(total(s),total(c))
     d=math.hypot(s['x']-c['x'],s['y']-c['y']) if G(s,'x') and G(c,'x') else None
     f['location']=1-.3*cl((d or 0)/MI) if G(s,'nb') and s['nb']==G(c,'nb') else .6-.4*cl((2*MI if d is None else d)/(5*MI)) if G(s,'reg') and s['reg']==G(c,'reg') else .2-.2*cl((10*MI if d is None else d)/(10*MI))
     for k,n in(('quality','q'),('condition','cd')):
@@ -87,8 +88,8 @@ def ok(s,c):
         if not(two or fill): return False
     wide=cy(s) in (2,5)
     if s['use']!=c['use'] or (G(s,'wf')==1)!=(G(c,'wf')==1): return False
-    if G(s,'sf'):
-        if not G(c,'sf') or abs(c['sf']-s['sf'])/s['sf']>(.35 if wide else .25)+1e-9: return False
+    if total(s):
+        if not total(c) or abs(total(c)-total(s))/total(s)>(.35 if wide else .25)+1e-9: return False
     if G(s,'yb') and (not G(c,'yb') or abs(c['yb']-s['yb'])>(50 if wide else 30)): return False
     for n in('q','cd'):
         if G(s,n) and G(c,n) and abs(s[n]-c[n])>(2 if wide and n=='cd' else 1): return False
