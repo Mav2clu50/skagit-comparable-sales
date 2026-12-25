@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.19 (December 24, 2026), better unit counts for 2 to 4 unit homes
+
+- **What was wrong.** 73 properties with a 2 to 4 unit use code showed "1 units". Most are houses turned into a duplex, triplex, or fourplex that kept their one house building style. Counted as one unit, they were matched to each other or to nothing.
+- **Where the count comes from now.** The building style and description first, as before. When those show fewer than 2, the page reads the count from the appraiser's note in Improvements.txt, or counts separate main areas of 300 square feet or more. With none of these, it says "2 to 4 units" and never 1.
+- **What changed in the data.** 46 properties went to 2, 7 to 3, and 5 to 4. 16 have no count anywhere and now say so. No count that was already 2 or more changed, and no other fact on any of the 80,059 properties changed. Only the count is kept in the page, never the note.
+- **An unknown count is not a match.** A home with no count takes sales of any count. A sale with no count ranks behind one with the same count, as it did when it showed 1.
+- **Effect.** Of the 74 changed properties, those with no comparables went from 34 to 24, and those with a full five went from 6 to 16. Of 350 other 2 to 4 unit properties, the list changed for 12. Of 700 other properties, none changed.
+
+**Learned.** A blank or a 1 in the unit count can mean nobody filled it in. Check it against the use code before trusting it.
+
 ## 0.18.1 (December 24, 2026), the office email
 
 - Appeal packets, stipulations, withdrawals, and first letters now print **assessor@skagitcountywa.gov**. They had the county's old address. A browser or a saved packet that still holds the old one is updated when it is opened.

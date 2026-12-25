@@ -48,10 +48,12 @@ MV=dict(size=2.7,qual=11,cond=4.5,lot=7,site=0,gar=1,bath=1,view=5)
 cy=lambda p:CYM.get(p.get('reg'),0)
 def units(p):
     h=homes(p)
-    return (G(p,'un') or h) if p['use']=='2 to 4 units' else h
+    if p['use']=='2 to 4 units' and 'ids' not in p:   # 0 means the count is not recorded
+        return p['un'] if (G(p,'un') or 0)>1 else p['hm'] if (G(p,'hm') or 0)>1 else 0
+    return h
 def ud(s,c):
     if 'ids' in s or 'ids' in c: return False
-    return (s['use']=='2 to 4 units' or (G(s,'hm') or 0)>1 or (G(c,'hm') or 0)>1) and units(s)!=units(c)
+    return (s['use']=='2 to 4 units' or (G(s,'hm') or 0)>1 or (G(c,'hm') or 0)>1) and units(s)>0 and units(s)!=units(c)
 def far(s,c):
     if G(s,'nb') and G(s,'nb')==G(c,'nb'): return False
     if G(s,'x') and G(c,'x'): return math.hypot(s['x']-c['x'],s['y']-c['y'])>10*MI

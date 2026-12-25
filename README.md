@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.18.1, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.19, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -55,7 +55,7 @@ What to know:
 3. **Balance.** The five try to include one sale above and one below the property's assessed value, and one more desirable and one less desirable home.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price.
 
-A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units get no comparables. Every number above can be changed in Settings, for the whole county or for one inspection cycle.
+A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units get no comparables. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
 
 La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own direction strengths.
 
@@ -120,6 +120,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
     python3 tests/check_petition.py    checks that a made up petition is read correctly
+    node tests/check_units.js          checks how unit counts are read from made up notes
 
 `tests/check_search.js` tests search against a list of addresses you give it.
 
