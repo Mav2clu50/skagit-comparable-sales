@@ -134,3 +134,4 @@
  .sk .db,.sk .dh,.sk .hp{--edge:20px}
 }
 @media(min-width:900px) and (max-width:1240px){.sk .hr button,.sk .hr .seg button:first-child,.sk .hr .seg button:last-child{padding:0 9px}.sk #bBig{display:block}.sk .hl{font-size:1.0625rem}}
+@media(max-width:899px){.sk #pkl{border-right:0}}
