@@ -684,10 +684,8 @@ One button does the work|Un botón hace el trabajo
 It finds the five closest sales.|Encuentra las cinco ventas más parecidas.
 If only three are close enough, you get three.|Si solo tres son lo bastante parecidas, verá tres.
 See where they are|Vea dónde están
-Your home is the amber pin.|Su casa es el marcador ámbar.
 The numbers match the list.|Los números son los mismos de la lista.
 What it means, in plain words|Qué significa, en palabras sencillas
-Each card says how a sale is like this home and how it differs.|Cada tarjeta dice en qué se parece una venta a esta casa y en qué se diferencia.
 Press any ? for an explanation.|Presione cualquier ? para ver una explicación.
 Help is always here|La ayuda siempre está aquí
 Search for what you want to do, or look up a word.|Busque lo que quiere hacer o busque una palabra.
@@ -865,6 +863,19 @@ Assessed {#}|Tasada $1
 {#} years after|$1 años después
 Time from January 1, {#}|Tiempo desde el 1 de enero de $1
 January 1, {#}|del 1 de enero de $1
+Version {#}|Versión $1
+Skagit County|Condado de Skagit
+1 year newer|1 año más nueva
+1 year older|1 año más antigua
+{#} more|$1 más
+{#} fewer|$1 menos
+Less than 1% larger|Menos de 1% más grande
+Less than 1% smaller|Menos de 1% más pequeña
+Not on the parcel map file:|No está en el archivo del mapa de parcelas:
+sale {#}|venta $1
+Sold twice within a year|Vendida dos veces en un año
+Your home is the blue box. The numbers match the list.|Su casa es el recuadro azul. Los números coinciden con la lista.
+Each row says how a sale is like this home and how it differs. Press any ? for an explanation.|Cada fila dice en qué se parece y en qué se diferencia una venta de esta casa. Pulse cualquier ? para ver una explicación.
 {#} larger|$1 más grande
 {#} smaller|$1 más pequeña
 {#} miles away|A $1 millas
