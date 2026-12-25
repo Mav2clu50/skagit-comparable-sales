@@ -10,8 +10,8 @@ from playwright.sync_api import sync_playwright
 PAGE='file://'+os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html'); N=int(sys.argv[1]) if len(sys.argv)>1 else 12
 PICK="""n=>{const A=__app,S=A.S,o={},ok=p=>p.id.length>2;S.D.parcels.forEach((p,i)=>{if(!ok(p)||i%17!==5||!p.av)return;const k=p.wf===1&&p.sf?'waterfront':p.use;(o[k]=o[k]||[]).push(p.id)});const r=[];for(const k in o){const L=o[k],st=Math.max(1,Math.floor(L.length/n));for(let i=0,c=0;i<L.length&&c<n;i+=st,c++)r.push([k,L[i]])}return r}"""
 ONE="""id=>{const A=__app,S=A.S;S.pub=false;A.pick(id);const t0=performance.now();A.pkStart();const p=A.pk();p.name='Test Person';p.mail='1 Test Way';p.boe='26-000';p.off.signer='Test Signer';p.off.website='example.com';p.roll.land=String(Math.round(p.roll.tot*.4));const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;width:816px;height:1056px';document.body.append(f);const r=A.pkPages(f.contentDocument,false),d=f.contentDocument;
- const T=[...d.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.innerText.trim()))),text=d.body.innerText;f.remove();const J=JSON.parse(A.pkFile()),pic=A.chosen().map(r=>r.c.id);document.querySelector('#pkw').hidden=true;for(const e of document.body.children)e.inert=false;
- const rates=J.comps.map((e,i)=>A.rateOf(p.comps[i])),lt=J.comps.map((e,i)=>{const l=e.snap.ownSale?null:A.lean(A.pkSubj(),e.snap,A.CF().lean);return l&&l.t});const o={J,T,text,n:r.n,tall:r.tall,pic,rates,lt,ms:performance.now()-t0};window.__pkkill&&0;A.pkForget();return o}"""
+ const T=[...d.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.innerText.trim()))),text=d.body.innerText;f.remove();const J=JSON.parse(A.pkFile()),pic=A.top5({...A.R()},{...A.CF(),bracket:''},null).sort((x,y)=>(y.own||0)-(x.own||0)||y.score-x.score).map(r=>r.c.id);document.querySelector('#pkw').hidden=true;for(const e of document.body.children)e.inert=false;
+ const rates=J.comps.map((e,i)=>A.rateOf(p.comps[i])),lt=J.comps.map((e,i)=>{const l=e.snap.ownSale?null:A.lean(A.pkSubj(),e.snap,A.CF().lean);return l&&l.t}),page=J.comps.map(e=>{const l=e.snap.ownSale?null:A.lean(S.subj,A.UN(e.snap.id),A.CF().lean);return l&&l.t}),up=A.UN&&S.cfg.pkt.bracket;const o={J,T,text,n:r.n,tall:r.tall,pic,rates,lt,page,ms:performance.now()-t0};window.__pkkill&&0;A.pkForget();return o}"""
 usd=lambda v:'${:,}'.format(round(v)); bad=[]; W="no one two three four five six seven eight nine ten".split()
 def ms(t): return datetime.datetime(1970,1,1)+datetime.timedelta(milliseconds=t)
 def away(t):
@@ -34,6 +34,7 @@ def check(kind,pid,o):
         m=re.match(r'Sale (\d+)',r[0])
         if m:
             c=C[int(m[1])-1]['snap']; ck(int(re.sub(r'\D','',r[1]))==c['sale']['price'],'ranked price'); a=away(c['sale']['t']); ck(a is None or r[2]==a,f"time {r[2]} should be {a}")
+    ck(all((a is None)==(b is None) and (a is None or abs(a-b)<1e-9) for a,b in zip(o['lt'],o['page'])),'a rating does not match the search page')
     for r,l in zip(o['rates'],o['lt']):
         if l is None: continue
         b=math.log(1.05); w='Comparable' if abs(l)<=b else ('Slightly ' if abs(l)<=math.log(1.15) else '')+('superior' if l>0 else 'inferior'); ck(r.lower()==w.lower(),f'rating {r} should be {w}')

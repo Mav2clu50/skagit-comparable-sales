@@ -251,6 +251,16 @@ No|No
 Same|Igual
 Different|Diferente
 Better|Mejor
+Better:|Mejor:
+Not as good|No tan bueno
+Not as good:|No tan bueno:
+Current use sale|Venta con uso actual del terreno
+The land was in a farm, open space, or timber program when it sold.|El terreno estaba en un programa agrícola, de espacio abierto o forestal cuando se vendió.
+This tool compares homes and residential land, and our records show this property as something else.|Esta herramienta compara casas y terrenos residenciales, y nuestros registros muestran esta propiedad como otra cosa.
+Few properties like this one have sold lately, so this list goes back to January {#}.|Pocas propiedades como esta se han vendido últimamente, así que esta lista llega hasta enero de $1.
+{#} of {#} sold while the land was in a farm, open space, or timber program.|$1 de $2 se vendieron mientras el terreno estaba en un programa agrícola, de espacio abierto o forestal.
+Those sales are used only because few farm homes have sold.|Esas ventas se usan solo porque se han vendido pocas casas en terreno agrícola.
+Homes on farm land and homes on their own land.|Casas en terreno agrícola y casas en su propio terreno.
 Lower|Menor
 Low|Baja
 Fair|Regular

@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.23, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.24, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -44,7 +44,7 @@ The menu at the top switches between the **appeal packet**, the **stipulation**,
 What to know:
 
 - **Nothing is sent anywhere.** The petition is read by files in `reader/`, inside the browser. Names, petition numbers, and notes stay in that browser and in the file staff save. The petition's pages are not put in the saved file.
-- **Respond or stipulate** is a suggestion for the office. It never prints. It starts from the middle price of the Assessor's sales, which is rough, so type in your own opinion of market value when you have one. The lines it uses start empty, because this page and its code are public. Type the office's own in Settings, or load a settings file from someone who has them. Never put them in this repository.
+- **Respond or stipulate** is a suggestion for the office. It never prints. It waits until the appraiser types an opinion of market value. The middle price of the sales is shown, but it is too rough to decide this. The lines it uses start empty, because this page and its code are public. Type the office's own in Settings, or load a settings file from someone who has them. Never put them in this repository.
 - **The agreed value on a stipulation is never filled in.** Staff enter it.
 - **Lock the sales** only keeps the sales in a packet from being changed by accident. Keep track of appeals where you do now.
 - **A packet never changes a score, a limit, or a pick.** Corrections in a packet stay in that packet.
@@ -55,14 +55,16 @@ What to know:
 
 ## How the top five are picked
 
-1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront.
-2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score.
-3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. On the office page they also try to include one more desirable and one less desirable home. The public page does not, so it stays with the most similar sales.
-4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price.
+1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront. Property with no living area on record is compared only with other property that has none, and a home site can match any other home site.
+2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
+3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. On the office page they also try to include one more desirable and one less desirable home. The public page does not, so it stays with the most similar sales. An appeal packet leaves out the first half of that, because its conclusion says where the value falls among the sales. **Settings, Appeal packets** turns it back on.
+4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price. The page lists what is better and what is not as good, both, for every sale.
 
-A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units get no comparables. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
+**When a list comes up short.** A home on farm, open space, or timber land is compared with homes on their own land as well. If that finds fewer than five, it also takes sales PACS codes Open Space, and labels each one a current use sale. Waterfront, land, farm homes, and triplexes and larger then look back three years before January 1. Each step is kept only if it finds more, the page says when it was used, and none of it happens when someone has set filters.
 
-La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own direction strengths.
+A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units, and commercial and other property that is neither a home nor residential land, get no comparables. The page gives the office's phone number instead. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
+
+La Conner/Conway and Concrete use wider limits. Anacortes, Sedro Woolley, Concrete, and Mount Vernon use their own direction strengths. Anacortes, Sedro Woolley, and Concrete give living area half its usual weight, and Concrete gives quality more. Burlington follows the county standard.
 
 ## How it looks
 
@@ -70,12 +72,12 @@ The look is the Skagit Tool Style, which grows out of the county's levy rate she
 
 ## What is known about accuracy
 
-- Separate code in `tests/check_picks.py` works out the same picks from the written rules. It matched on 2,114 properties (December 24, 2026). `tests/check_sale_types.py` does the same for which sales count, on all 38,804.
-- Separate code in `tests/check_packet.py` checked every number and claim on 420 packets for real parcels, with made up names (December 24, 2026).
+- Separate code in `tests/check_picks.py` works out the same picks from the written rules. For version 0.24 it matched on 1,817 properties, with and without a list of PACS sale types. `tests/check_sale_types.py` does the same for which sales count, on all 38,804.
+- Separate code in `tests/check_packet.py` checks every number and claim on packets for real parcels, with made up names. It also checks that every rating in a packet matches the search page.
 - `tests/check_petition.py` makes up a petition like the county's online form, saves it as pictures, and checks what the page reads from it.
 - In 466 single family homes with the real PACS list, 90% got a full five from the 9 months on each side of January 1.
 - Version 0.16, which used three years of sales, was tested on 600 residential properties, 100 from each inspection cycle, and 73% got a full five. Typical single family homes did best (93%). Duplexes to fourplexes (50%), waterfront (43%), and vacant land (17%) did worst. Harder types were sampled heavily on purpose.
-- With a home's own sale hidden, the middle price of its comparables landed a median of about 8% from the real price for single family homes. Manufactured homes on leased land missed by about 22%.
+- Version 0.24 on the live PACS list: with a home's own sale hidden, the middle price of its comparables landed a median of about 7% from the real price, on 1,403 sold houses. Manufactured homes on leased land missed by about 22%.
 - Not tested: whether an appraiser would agree with each pick, and whether each home is on the land table the page shows.
 
 ## Data

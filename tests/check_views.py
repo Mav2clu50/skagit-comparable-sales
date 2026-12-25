@@ -34,9 +34,10 @@ with sync_playwright() as p:
         u.goto("about:blank"); u.goto("file://" + os.path.join(root, "public.html") + q); u.wait_for_function(READY); ok(f"public page stays public with {q}", u.evaluate("() => __app.S.pub"))
     ok("public page has no office functions to call", not u.evaluate("() => ['pkStart','petStart','advise','openSet','openData','setView'].filter(k => k in __app).length"))
     # the public page takes the most similar sales. The office page also tries to show one of each, so the more and less desirable part is turned off here to compare the rest of the rules
-    o.evaluate("() => { __app.S.cfg.both = false; }"); a, c = o.evaluate(PICKS, 150), u.evaluate(PICKS, 150); call = u.evaluate("ids => ids.filter(i => __app.noCmp(__app.PARC(i)))", list(a)); a = {k: v for k, v in a.items() if k not in call}; full = [k for k in a if len(a[k]) >= 5]; d = [k for k in full if sorted(a[k]) != sorted(c.get(k))]
+    o.evaluate("() => { __app.S.cfg.both = false; }")
+    a, c = o.evaluate(PICKS, 150), u.evaluate(PICKS, 150); call = u.evaluate("ids => ids.filter(i => __app.noCmp(__app.PARC(i)))", list(a)); back = o.evaluate("ids => ids.filter(i => { __app.pick(i, false); return __app.S.rx; })", list(a)); a = {k: v for k, v in a.items() if k not in call and k not in back}; full = [k for k in a if len(a[k]) >= 5]; d = [k for k in full if sorted(a[k]) != sorted(c.get(k))]
     ok("both pages pick the same sales when five are close and the desirable swap is off", not d and len(full) > 100, f"{len(full)} homes, {len(d)} differ")
-    # the public page looks further when the office page comes up short. It only adds, and never drops a close match
+    # each page looks further in its own way when it comes up short, so homes where the office page did are left out. The public page looks further when the office page comes up short. It only adds, and never drops a close match
     short = [k for k in a if len(a[k]) < 5]; ok("the wider search keeps every close match", all(set(a[k]) <= set(c[k]) and len(c[k]) >= len(a[k]) for k in short), f"{len(short)} homes")
 
     # the public page from start to finish, on a computer and a phone, in both languages
@@ -49,15 +50,16 @@ with sync_playwright() as p:
         ok(f"public page ran with no errors, {n}", not g.errs, "; ".join(g.errs)[:200])
 
     # the office lines start empty, can be typed, are kept, and can be cleared
-    g = page("index.html"); A = "() => { __app.pkForget(); for (const p of __app.S.D.parcels) { if (!p.av || !p.sf || p.use !== 'Single family') continue; __app.pick(p.id, false); if (__app.chosen().length === 5) break; } __app.pkStart(); const r = __app.advise(); return {unset: !!r.unset, do: r.do || ''}; }"
-    r = g.evaluate(A); ok("no suggestion until the office sets its lines", r["unset"] and not r["do"], str(r))
+    g = page("index.html"); A0 = "() => { __app.pkForget(); for (const p of __app.S.D.parcels) { if (!p.av || !p.sf || p.use !== 'Single family') continue; __app.pick(p.id, false); if (__app.chosen().length === 5) break; } __app.pkStart(); if (MKT) { const k = __app.pk(); k.mkt = String(Math.round(k.subj.av / MKT)); } const r = __app.advise(); return {unset: !!r.unset, do: r.do || ''}; }"
+    A = A0.replace("MKT", "0"); r = g.evaluate(A); ok("no suggestion until the office sets its lines", r["unset"] and not r["do"], str(r))
     def setl(vals):
         g.evaluate("() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); __app.openSet(); }")
         for k, v in vals.items(): e = g.locator(f"#s-adv_{k}"); e.evaluate("(x, v) => { x.closest('details').open = true; x.value = v; x.dispatchEvent(new Event('input', {bubbles: true})); x.dispatchEvent(new Event('change', {bubbles: true})); }", v)
         g.evaluate("() => document.querySelector('#dlg [data-d=ok]').click()"); g.wait_for_timeout(200); return g.evaluate("() => __app.HOUSE().adv")
     # made up numbers, not the office's
     s = setl({"over": "110", "floor": "80", "accept": "70"}); ok("typed lines are saved", s == {"over": 110, "floor": 80, "accept": 70}, str(s))
-    r = g.evaluate(A); ok("a suggestion shows once they are set", not r["unset"] and r["do"], str(r))
+    r = g.evaluate(A); ok("no suggestion until the appraiser types a value", not r["unset"] and not r["do"], str(r))
+    r = g.evaluate(A0.replace("MKT", "1.2")); ok("a suggestion shows once both are there", r["do"] == "offer", str(r))
     g.reload(); g.wait_for_function(READY); ok("they are kept in this browser", g.evaluate("() => __app.HOUSE().adv.floor") == 80)
     s = setl({"over": "", "floor": "", "accept": ""}); ok("they can be cleared", s == {"over": None, "floor": None, "accept": None}, str(s))
     ok("office page ran with no errors", not g.errs and not o.errs, "; ".join(g.errs + o.errs)[:200]); b.close()

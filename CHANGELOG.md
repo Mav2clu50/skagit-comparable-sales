@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.24 (December 25, 2026), fixes from the staff audit
+
+**Appeal packets**
+
+- **Packet ratings now match the search page.** The packet kept a copy of each property that left out the recorded home site value, so its ratings ignored land. In a check of 652 ratings, 90 did not match. Now all do, and `tests/check_packet.py` checks it. A packet saved before this version, and not locked, gets the missing value when it is opened, and says to check its ratings again.
+- **A packet no longer picks a sale just to sit on the other side of the assessed value.** The conclusion says where the value falls among the sales, so the sales should not be chosen to make that come out. It still tries for one superior and one inferior sale. Settings, **Appeal packets**, turns the old rule back on. The search page and the public page still use it.
+- **A warning when the value is above every sale,** in the Sales step as well as the last step, and a note when a sale rated superior sold for less than one rated inferior.
+- **Both sides of every rating.** The reasons list what is superior and what is inferior. Before, they listed only what agreed with the rating.
+- **Respond or stipulate waits for the appraiser's own opinion of value.** On 1,404 homes that sold, the middle price of the sales gave the right answer 56% of the time.
+- **Drafted answers to the taxpayer's sales** say how the sale differs in one sentence, and end with what the office did with it and why. How far a price is from the assessed value is never given as a reason.
+- **Locking the sales keeps the ratings and reasons** as they were, even if the settings change later.
+- A table no longer leaves one row by itself on the next page.
+
+**Which sales are picked**
+
+- **New settings for three cycles.** Living area gets half its usual weight in Anacortes, Sedro Woolley, and Concrete, and quality gets more in Concrete. All three have their own direction strengths. They were tuned on 4,009 single family cases and judged on homes left out of the tuning. Concrete is a clear gain (average miss 15.1% to 14.2%). The other two are small. Burlington, La Conner/Conway, and Mount Vernon did not change. A browser with saved settings gets the new numbers once, except in a cycle where the office had set its own.
+- **Property with no living area on record is compared only with other property that has none.** Before, it could be compared with full priced houses.
+- **Land is compared with land,** whichever residential code it carries, the same as the public page since 0.22. One difference: the public page leaves out a lot whose price is over twice its own recorded value. The office page keeps it, because a value should not screen the sales in an appeal and staff can see when a lot sold with a home.
+- **Commercial and other property that is neither a home nor residential land gets no comparables.** The page gives the office's phone number. A setting turns them back on.
+- **Farm homes are compared with homes on their own land.** If that comes up short, sales PACS codes Open Space are used too, each labeled a current use sale. The sale has to have a lot size on record. In a sample of 120 farm homes, lists with a full five went from none to 52%.
+- **Short lists look further back on their own** for waterfront, land, farm homes, and triplexes and larger: three years before January 1. The page says so. It happens only from the 9 month setting, and never when someone has set filters or drawn an area.
+- **The public page keeps its own wider search,** and still takes the most similar sales. The new settings, the farm home rule, and the January 1 rule apply to both pages, because both read the same standard. In a sample of 855 homes and home sites, 44% of public lists changed, by one or two sales.
+- **Between sales within 2 points of each other, the one closest to January 1 goes first.** On 1,403 sold houses, comparables more than six months away dropped from 33% to 28%, with no loss of accuracy. At 3 points accuracy began to slip, so 2 is the standard.
+
+**Learned**
+
+- A list of facts to copy has to grow when the scores start using a new fact. A test that checks the copy only against itself will not notice.
+- A rule that makes a list look balanced can also make a conclusion true by design. Keep the two apart.
+
 ## 0.23 (December 25, 2026), the public page stays with the most similar sales
 
 Requested by Danny Hagen. The office page picks the same sales as before.
