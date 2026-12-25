@@ -1,10 +1,22 @@
 # Skagit comparable sales
 
-Finds recent sales like a Skagit County property and shows them on a map, side by side, and in a report. Built for the Skagit County Assessor's Office by Danny Hagen, Skagit County Assessor.
+Finds recent sales like a Skagit County property and shows them on a map, side by side, and in a report. Staff can also turn the sales into an appeal packet, a stipulation, or a letter. It is one web page with no login, no server, and no cost. Built for the Skagit County Assessor's Office by Danny Hagen, Skagit County Assessor.
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
 **Status:** version 0.18, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+
+## For other counties
+
+You are welcome to use this. It is free, and it can read another county's data.
+
+- **See it work.** Open the link above and search for an address.
+- **Try it with your own homes in about ten minutes.** One spreadsheet of properties and sales is enough. The page reads it on your own computer and does not send it anywhere.
+- **Publish your own version** with your county's name, data, and letters.
+
+[ADOPTING.md](ADOPTING.md) has the steps, the columns to include, everything that is specific to Skagit, and what to check before you rely on it. `examples/made-up-county.csv` is a small made up county to practice with.
+
+It is a tool to help an appraiser choose and explain sales. It does not set values, adjust prices, or connect to a property system.
 
 ## What testers should know
 
@@ -70,7 +82,14 @@ Nothing you type leaves your browser. The one request outside this site is a hou
 
 1. Download the new assessor files and both map files from the county: Assessor Tax Parcels (lot shapes) and Assessor Parcel Numbers (a spot for each account, which places condos and manufactured homes that have no lot of their own).
 2. Open the page, choose **Load county data**, and pick the files. That updates your own view.
-3. To update it for everyone, the files are packed into the page again. The steps are in `src/pack.js` and `src/io.js`.
+3. To update it for everyone, pack the same files into the page and build it again. This needs Python 3 and the one time setup at the top of `src/pack_data.py`.
+
+       python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip
+       python3 src/build.py
+
+   Use the day the county made the files. The first command prints what it found. Compare its counts with the last update before you build. A big drop means a file or a column has changed.
+4. Run the tests below, look up a few homes you know, and then publish `index.html`. `src/homes.gz` is a working file and does not need to be kept.
+5. When the valuation year changes, also change **Values are as of January 1** in Settings, and save it for everyone as described under Changing the code.
 
 ## Changing the code
 
@@ -81,8 +100,31 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
 
 To change the starting settings for everyone, save a settings file from the page as `src/house.json` and build again.
 
+| File in `src/` | What it does |
+|---|---|
+| `engine.js` | The limits, the score, and the top five. Every standard setting is at the top, in `DEF` |
+| `io.js` | Reads the county's files and Excel exports. Column names it knows are in `ALIAS` |
+| `pack.js`, `pack_data.py` | Pack the homes into the page |
+| `find.js` | Search |
+| `app.js` | The screens, the map, settings, and the report |
+| `packet.js`, `petition.js` | Appeal packets, stipulations, letters, and reading petitions |
+| `es.js`, `i18n.js` | Spanish |
+| `base.js`, `sample.js` | The map behind the parcels, and made up sample homes |
+| `tpl.html`, `skagit-tool-style.css`, `look.css` | The page and its look |
+
+### Tests
+
+Run these after a change. They need `pip install playwright` and `playwright install chromium`, plus what each file lists at its top.
+
+    python3 tests/check_picks.py       works out the top five a second way
+    python3 tests/check_land_note.py   checks that the note about land is true
+    python3 tests/check_packet.py      checks the numbers and claims in appeal packets
+    python3 tests/check_petition.py    checks that a made up petition is read correctly
+
+`tests/check_search.js` tests search against a list of addresses you give it.
+
 ## License
 
-The code and text are under the MIT License. The Skagit County seal and the photograph are not. Replace them in any copy you publish. The Public Sans font is under the SIL Open Font License 1.1, copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans).
+The code and text are under the MIT License. The Skagit County seal and the photograph are not. Replace them in any copy you publish. The Public Sans font and the petition reader have their own licenses, in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Questions: Skagit County Assessor's Office, (360) 416-1780.
