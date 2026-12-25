@@ -88,7 +88,7 @@ Anything missing is left out of the score, and the page says so for the main one
 | House photos | `photoURL` in `src/app.js`. If your county has none online, make `hasPic` always return `false` |
 | Links to the county's property page | Search for `search/Property` in `src/app.js` |
 | Where to download the county's files | `openData` in `src/app.js` |
-| Areas and inspection cycles | `CYCLES`, `CYR`, and `DEF.cycles` in `src/engine.js`, and `regOf` in `src/io.js`. An area that is not listed simply uses the countywide rules, so you can empty these at first. The list of six in Settings is in `openSet` in `src/app.js` |
+| Areas and inspection cycles | `CYCLES` and `CYR` in `src/engine.js`, `cycles` in `src/settings-office.js` and `src/settings-public.js`, and `regOf` in `src/io.js`. An area that is not listed simply uses the countywide rules, so you can empty these at first. The list of six in Settings is in `openSet` in `src/app.js` |
 | Rivers, roads, and town names behind the map | `src/base.js`, placed by hand for Skagit. Your parcels draw without it |
 | Property types | `useOf` in `src/io.js` reads Washington's land use codes |
 | Sale types from your property system | `src/county.js` asks Skagit's map server for its coded sales. If your county publishes the same thing, change `PACSQ` and `PTY`. If not, leave it. When a file does not line up with Skagit's list, the page ignores the list and uses the deed rules |
@@ -96,7 +96,7 @@ Anything missing is left out of the score, and the page says so for the main one
 | Street map | It shows only for Skagit's part of Washington State Plane North. Change `SP` in `src/base.js` for your zone, and `inSkagit` and the first line of `TB` in `src/app.js` |
 | When to respond or stipulate | These start empty. Type your office's own in Settings, on each computer that needs them, or share a settings file inside the office. Do not put them in the code, which is public |
 | Deeds that count as market sales | `goodDeed` in `src/io.js`, or Settings, **Which sales count** |
-| Valuation date, scores, limits, and strengths | Change them in Settings on the page, save the settings file, and put it in `src/house.json` before you build |
+| Valuation date, scores, limits, and strengths | Change them in Settings on the page, save the settings file, and before you build put it in `src/house.json` for the office page and `src/house-public.json` for the public page |
 | Appeal packets and letters | `PKOFF` (names, addresses, phone numbers), `PKSTD` (the wording), and `PKCY` (the area revalued each year) in `src/packet.js`. Staff can also change the wording on the page, under Details |
 | Reading petitions | `src/petition.js` knows the state's form REV 64 0075 and Skagit's online petition. Your county's own form may need work |
 | Made up sample homes | `src/sample.js`, set in Skagit towns |

@@ -5,7 +5,9 @@
 
 The homes are packed inside the page. They come from src/homes.gz when that file is there,
 and otherwise from the index.html already in the repository, so a code change never needs the raw data.
-Office defaults can be changed for everyone by saving a settings file from the page as src/house.json.
+Each page has its own version number, in src/versions.json, and its own standard settings, in src/settings-office.js and
+src/settings-public.js. A settings file saved from the office page can stand in for them: src/house.json for the office page,
+src/house-public.json for the public page. Neither one reaches the other page.
 The respond or stipulate lines are taken out of that file on the way in, because anything built here is public.
 
 The two pages are separate files. Office only code sits between /*OFFICE*/ and /*/OFFICE*/ in src, or in packet.js and
@@ -56,11 +58,13 @@ def cut(t, keep):
     if re.search(re.escape(OPEN) + r"(?:(?!" + re.escape(SHUT) + r").)*?" + re.escape(OPEN), t, re.S) or t.count(OPEN) != t.count(SHUT):
         sys.exit("An office mark in src is not closed, or one is inside another.")
     return re.sub(re.escape(OPEN) + r"(.*?)" + re.escape(SHUT), (lambda m: m.group(1)) if keep else "", t, flags=re.S)
+t = t.replace("/*SETTINGS*/\n", rd(f"settings-{view}.js"))  # and its own standard settings
 t = cut(t, view == "office")
 t = t.replace("/*SEAL*/", b64("seal.png"))
-house = "{}"
-if os.path.exists(os.path.join(here, "house.json")):
-    h = json.loads(rd("house.json")); cfg = h.get("cfg", h); cfg.pop("adv", None); house = json.dumps(cfg)
+t = t.replace("/*VER*/", json.loads(rd("versions.json"))[view])  # each page has its own version number
+house = "{}"; mine = "house.json" if view == "office" else "house-public.json"
+if os.path.exists(os.path.join(here, mine)):
+    h = json.loads(rd(mine)); cfg = h.get("cfg", h); cfg.pop("adv", None); house = json.dumps(cfg)
 t = t.replace("/*HOUSE*/{}", house)
 if os.path.exists(os.path.join(here, "homes.gz")):
     data = b64("homes.gz")
