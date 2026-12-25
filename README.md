@@ -21,7 +21,8 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 ## What testers should know
 
 - **Sale types come from PACS.** The page matches each sale to the county's list of coded sales, 2023 on. A Valid Sale counts as reviewed. Older sales, and homes on leased land, still go by deed and price rules.
-- **Land tables are worked out, not given.** Confirm the 3 digit code in PACS before you rely on it. Burlington's home site tables are not in yet.
+- **Values are the county's own.** Assessed, building, and home site values come straight from the download. The page never makes one up.
+- **Land tables are worked out, not given.** Confirm the 3 digit code in PACS before you rely on it. One that is not settled says it needs appraiser judgment.
 - **The sales did not set anyone's value.** Values come from a ratio study, neighborhood by neighborhood.
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
 - **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
@@ -54,7 +55,7 @@ What to know:
 ## How the top five are picked
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront.
-2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Assessed value is never part of the score.
+2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score.
 3. **Balance.** The five try to include one sale above and one below the property's assessed value, and one more desirable and one less desirable home.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price.
 
@@ -94,14 +95,14 @@ Nothing you type leaves your browser. The page asks other sites for three things
    Use the day the county made the files. The first command prints what it found. Compare its counts with the last update before you build. A big drop means a file or a column has changed.
 4. Run the tests below, look up a few homes you know, and then publish `index.html`. `src/homes.gz` is a working file and does not need to be kept.
 5. When the valuation year changes, also change **Values are as of January 1** in Settings, and save it for everyone as described under Changing the code.
-6. When home site prices change, the land table match has to be made again, because it goes by price inside each neighborhood. Until then those homes show no table. A subset code for each parcel, from PACS, would end that step: add it as a Subset column.
+6. Each year, when the reval library is updated, set `YEAR` in `src/make_tables.py`, run it with the library file, and read what it prints. When home site prices change, `src/table_matches.json` has to be brought up to date too, because the match goes by price inside each neighborhood. Until then those homes show no table. Then run `tests/check_land.py`. A subset code for each parcel, from PACS, would end that step: add it as a Subset column.
 
 ## Changing the code
 
 The page is one file, `index.html`, built from the parts in `src/`. Appeal packets are in `src/packet.js` and `src/petition.js`. The files in `reader/` load only when staff add a petition; their sources and licenses are in `reader/README.md`.
 
     python3 src/build.py            the office view, index.html
-    python3 src/build.py public     the public view, public.html
+    python3 src/build.py public     the public view, public.html. Build the office view first
 
 To change the starting settings for everyone, save a settings file from the page as `src/house.json` and build again.
 
@@ -110,7 +111,9 @@ To change the starting settings for everyone, save a settings file from the page
 | `engine.js` | The limits, the score, and the top five. Every standard setting is at the top, in `DEF` |
 | `io.js` | Reads the county's files and Excel exports. Column names it knows are in `ALIAS` |
 | `pack.js`, `pack_data.py` | Pack the homes into the page |
-| `landtables.js` | The land table crosswalk, and which neighborhoods and prices go with each table |
+| `landtables.js` | Land tables, view levels, banks, and this year's modifiers. Made by `make_tables.py`, so do not edit it by hand |
+| `make_tables.py`, `table_matches.json` | Reads the reval library, and which prices go with each table |
+| `landvalue.js` | Finds each home's table and view, and explains how its land value was built |
 | `county.js` | The PACS sale types |
 | `find.js` | Search |
 | `app.js` | The screens, the map, settings, and the report |

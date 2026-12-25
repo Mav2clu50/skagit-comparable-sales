@@ -92,7 +92,7 @@ Anything missing is left out of the score, and the page says so for the main one
 | Rivers, roads, and town names behind the map | `src/base.js`, placed by hand for Skagit. Your parcels draw without it |
 | Property types | `useOf` in `src/io.js` reads Washington's land use codes |
 | Sale types from your property system | `src/county.js` asks Skagit's map server for its coded sales. If your county publishes the same thing, change `PACSQ` and `PTY`. If not, leave it. When a file does not line up with Skagit's list, the page ignores the list and uses the deed rules |
-| Land tables | `LTAB`, `LTM`, and `LTV` in `src/landtables.js` are Skagit's. A Subset column in your file, and your own names in `LTAB`, are all you need. Empty `LTM` and `LTV` |
+| Land tables | `src/landtables.js` is Skagit's. A Subset column in your file, and your own names in `LTAB`, are all you need. Empty `LMOD`, `LTM`, `LTS`, and `LTV`. Home sites are then compared by the value in your land file, and the steps behind a land value are not shown |
 | Street map | It shows only for Skagit's part of Washington State Plane North. Change `SP` in `src/base.js` for your zone, and `inSkagit` and the first line of `TB` in `src/app.js` |
 | When to respond or stipulate | The three lines in Settings are the Skagit Assessor's. Set your own |
 | Deeds that count as market sales | `goodDeed` in `src/io.js`, or Settings, **Which sales count** |

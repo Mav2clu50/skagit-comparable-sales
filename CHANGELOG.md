@@ -10,11 +10,26 @@
 - **Sale dates start at 9 months on each side of January 1.** For 2026 that is April 1, 2025 to September 30, 2026. The other choices are 12 months, 2 years, and custom dates.
 - **Distance replaces region:** closest first, same neighborhood, 1, 3, 5, or 10 miles, or the whole county. Closest first now widens by miles, not by region.
 
-**Land tables and views**
+**Land**
 
-- **Subsets are land tables.** `src/landtables.js` lists 284 of them: the 3 digit code, the table name, and its description, from the office's documents for 2021 to 2026. Tables that were crossed out are retired and left out.
-- **Which table a home is on is worked out, not given.** The public download has no subset code. The match uses the neighborhood, how the site is priced, and the order of the prices, then checks the result against the number of parcels the office lists for each table. Of 72 tables with a count, 68 came within 35% of it. 31,430 of 49,562 homes have a table. The rest say nothing. A subset code in the data always wins.
-- **A view is never read from a comment.** It shows only for a view land table or a view adjustment. With neither, the page says nothing about a view. About 2,500 homes lost a view that came from a note.
+- **Every value is the county's own.** The assessed value, the building value, and the home site value come straight from the county download. The page never works out a value of its own.
+- **Home sites are compared by the value on the roll, not the land table price.** Land table prices come before the neighborhood and plat modifiers, so comparing them across neighborhoods could point the wrong way. On 2,075 sales, a table price from another neighborhood explained price differences no better than leaving it out. The recorded home site value did explain them. It counts for 3.6% per 10% inside a neighborhood and 2% outside it, fitted on the same sales.
+- **View levels and bank heights count across neighborhoods.** Views run from fair to prime, and banks from none to high, from the office's land tables. The home site value already holds both, so neither is added a second time.
+- **How the land value was built** is in Details for the home being valued, office view only: home site price, adjustments, utilities, and this year's modifiers, down to the value on the roll. When the steps do not reach that value they are left out, and the page says it needs appraiser judgment. The page has no cost tables, so it does not explain building values.
+- **Subsets are land tables.** The tables, view levels, banks, modifiers, and cycles come from the office's reval library through `src/make_tables.py`. Retired tables and draft years are left out. Burlington is in.
+- **Which table a home is on is worked out, not given.** The match uses the neighborhood, the plat, how the site is priced, and the order of the prices. 41,608 of 49,560 homes have a table, up from 31,430. Each match is one of three: the library's amount agrees, worked out (confirm in PACS), or needs appraiser judgment.
+- **Two table matches were wrong in the earlier draft and are fixed:** homes in Anacortes South at $255,000 are on the fair view table, not Parkside, and Saratoga Passage has its own.
+- **North and South Skagit follow the Concrete cycle,** as the office moved them in 2026. The neighborhood now decides the cycle, not the town.
+- **A view is never read from a comment.** It shows only for a view land table or a view adjustment.
+- **The public page does not hold the land tables.** It is built with the answers already worked out.
+
+**Needs appraiser judgment**
+
+- The page says this instead of picking a side when a case is in between: a stipulation between 92% and 100%, near a line, or where two lines disagree; a packet rating within one point of the line where it would change; a land table that is not settled; and a home site value the steps do not reach.
+
+**Condition and effective age**
+
+- Tested for counting the same upkeep twice, and left as they were. On 2,075 sales each one explains price on its own, and leaving either out made the fit worse. Lower weights did not make the picks more accurate.
 
 **Filters**
 
@@ -44,13 +59,14 @@
 
 **What was checked**
 
+- Assessed, building, and home site values against the county files: all 80,059 parcels match.
+- The land steps, worked out a second way for 48,811 parcels: every one reaches the value on the roll.
 - Which sales count, worked out a second way for all 38,804 sales, with and without a PACS list: no differences.
-- Top five picks, worked out a second way for 2,114 properties, with and without a PACS list: no differences.
-- 132 appeal packets, and the made up petition: no problems.
-- With the real PACS list, 420 of 466 single family homes got a full five. With the old three years of dates and deed rules it was 442.
-- With each home's own sale hidden, the middle price missed the real price by a median of 8.3%, and by 7.7% under the old dates and rules. The 95% interval for the difference runs from 0.8 points better to 1.4 points worse, so the test cannot tell them apart.
-
-**Learned.** The office had already coded these sales, and the codes were public on the map server all along. Look for the office's own answer before writing rules that guess at it. And when a page reads another office system, plan for the day that system does not answer.
+- Top five picks, worked out a second way for 2,114 properties, and 1,314 with a made up PACS list: no differences.
+- The office page and the public page pick the same sales for 726 homes.
+- 132 appeal packets, the made up petition, and every stipulation rule: no problems.
+- With each home's own sale hidden, the middle price missed the real price by a median of 7.9% on 1,688 homes. Version 0.19 missed by 7.5%. The 95% interval for the difference runs from 0.0 points better to 1.0 worse, and most of it comes from the shorter sale window.
+- 412 of the 600 properties in the standing check get a full five, against 437 in version 0.19. The shorter window is the main reason.
 
 ## 0.19 (December 24, 2026), better unit counts for 2 to 4 unit homes
 

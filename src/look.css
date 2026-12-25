@@ -146,3 +146,4 @@
 @media(max-width:420px){.stp button{font-size:13.5px}.stp button b{display:block}}
 @media(min-width:900px) and (max-width:1330px){.sk #ml{flex-wrap:wrap}.sk #ml button,.sk #ml select{padding:0 10px;flex:0 0 auto}.sk #ml .sp{flex:1 0 0}}
 @media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr)}.prow>button{justify-self:start;margin:0 0 14px 54px}}
+.landb table{width:100%}.landb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.landb tr.tot td{border-top:2px solid currentColor}

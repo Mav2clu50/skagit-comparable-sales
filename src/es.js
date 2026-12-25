@@ -405,9 +405,10 @@ Taken out by the limits, each counted once:|Eliminadas por los límites, cada un
 The number is the weight.|El número es el peso.
 The score is fixed, not graded on a curve.|El puntaje es fijo; no se ajusta según las demás ventas.
 If nothing close has sold, nothing is called similar.|Si no se vendió nada parecido, a nada se le llama parecido.
-Assessed value is never part of the score.|El valor tasado nunca es parte del puntaje.
+The total assessed value is never part of the score.|El valor tasado total nunca es parte del puntaje.
+The county's land value helps judge how alike two home sites are.|El valor del terreno según el condado ayuda a juzgar qué tan parecidos son dos terrenos.
 Assessed value is not part of the score.|El valor tasado no es parte del puntaje.
-It is used only to try to show at least one sale on each side of it.|Solo se usa para tratar de mostrar al menos una venta de cada lado.
+The total is used only to try to show at least one sale on each side of it.|El total solo se usa para tratar de mostrar al menos una venta de cada lado.
 One sale was chosen so there is at least one above and one below this home's assessed value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor tasado de esta casa.
 One sale was chosen so there is at least one above and one below this home's full value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor completo de esta casa.
 There is at least one sale above and one below this home's assessed value.|Hay al menos una venta por encima y una por debajo del valor tasado de esta casa.
@@ -782,6 +783,16 @@ Same home|La misma casa
 This home sold recently|Esta casa se vendió hace poco
 One sale so far|Una venta hasta ahora
 View home site|Terreno con vista
+Fair view|Vista regular
+Average view|Vista promedio
+Good view|Buena vista
+Very good view|Muy buena vista
+Excellent view|Excelente vista
+Prime view|Vista excepcional
+Yes, no bank|Sí, sin barranco
+Yes, low bank|Sí, barranco bajo
+Yes, medium bank|Sí, barranco mediano
+Yes, high bank|Sí, barranco alto
 View home site means the land is valued with other view properties.|Terreno con vista significa que el terreno se valora junto con otras propiedades con vista.
 What the land record says about the view.|Lo que dice el registro del terreno sobre la vista.
 Home site and view|Terreno y vista
@@ -1113,7 +1124,7 @@ Older sales and homes on leased land are screened by rules.|Las ventas más anti
 The person who made this report chose some or all of these sales.|La persona que hizo este informe eligió algunas o todas estas ventas.
 The person who made this file chose some or all of these sales.|La persona que hizo este archivo eligió algunas o todas estas ventas.
 These are the sales you chose. Add or remove any of them.|Estas son las ventas que eligió. Puede agregar o quitar cualquiera.
-Shown only when the land is valued from a view land table or carries a view adjustment. When neither applies, nothing is said about a view.|Se muestra solo cuando el terreno se valora con una tabla de terrenos con vista o tiene un ajuste por vista. Si no, no se dice nada sobre la vista.
+Shown only when the land is valued from a view land table or carries a view adjustment. The levels run from fair to prime. When neither applies, nothing is said about a view.|Se muestra solo cuando el terreno se valora con una tabla de terrenos con vista o tiene un ajuste por vista. Los niveles van de regular a excepcional. Si no, no se dice nada sobre la vista.
 View adjustment|Ajuste por vista
 Same neighborhood|El mismo vecindario
 Within 1 mile|A menos de 1 milla
