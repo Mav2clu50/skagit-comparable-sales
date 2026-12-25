@@ -166,10 +166,10 @@ def sides2(s,T,own,order):
         if hit: T=hit; must.append(f)
     return T
 def even(L,rank):
-    """among sales within 3 points of the best one left, in the same group, the one closest to January 1 goes first"""
+    """among sales within 2 points of the best one left, in the same group, the one closest to January 1 goes first"""
     L=list(L)
     for i in range(min(12,len(L))):
-        near=[x for x in L[i:] if rank(x)==rank(L[i]) and abs(L[i][0]-x[0])<=3+1e-9]; b=min(near,key=lambda x:abs(x[1]['sale']['t']-VD)); L.remove(b); L.insert(i,b)
+        near=[x for x in L[i:] if rank(x)==rank(L[i]) and abs(L[i][0]-x[0])<=2+1e-9]; b=min(near,key=lambda x:abs(x[1]['sale']['t']-VD)); L.remove(b); L.insert(i,b)
     return L
 def few(s): return G(s,'wf')==1 or s['use']=='Residential land' or farmhome(s) or (s['use']=='2 to 4 units' and 'ids' not in s and units(s)!=2)
 def top(s,now,back):
