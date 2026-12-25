@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.20 (not released yet), PACS sale types, a street map, and choosing your own sales
+## 0.20 (December 24, 2026), PACS sale types, a street map, and choosing your own sales
 
 **Which sales count**
 
@@ -15,7 +15,7 @@
 - **Every value is the county's own.** The assessed value, the building value, and the home site value come straight from the county download. The page never works out a value of its own.
 - **Home sites are compared by the value on the roll, not the land table price.** Land table prices come before the neighborhood and plat modifiers, so comparing them across neighborhoods could point the wrong way. On 2,075 sales, a table price from another neighborhood explained price differences no better than leaving it out. The recorded home site value did explain them. It counts for 3.6% per 10% inside a neighborhood and 2% outside it, fitted on the same sales.
 - **View levels and bank heights count across neighborhoods.** Views run from fair to prime, and banks from none to high, from the office's land tables. The home site value already holds both, so neither is added a second time.
-- **How the land value was built** is in Details for the home being valued, office view only: home site price, adjustments, utilities, and this year's modifiers, down to the value on the roll. When the steps do not reach that value they are left out, and the page says it needs appraiser judgment. The page has no cost tables, so it does not explain building values.
+- **How the land value was built** is in Details for the home being valued, office view only: home site price, adjustments, utilities, and this year's modifiers, down to the value on the roll. For other homes it lists the land and building values only. The page has no cost tables, so it does not explain building values.
 - **Subsets are land tables.** The tables, view levels, banks, modifiers, and cycles come from the office's reval library through `src/make_tables.py`. Retired tables and draft years are left out. Burlington is in.
 - **Which table a home is on is worked out, not given.** The match uses the neighborhood, the plat, how the site is priced, and the order of the prices. 41,608 of 49,560 homes have a table, up from 31,430. Each match is one of three: the library's amount agrees, worked out (confirm in PACS), or needs appraiser judgment.
 - **Two table matches were wrong in the earlier draft and are fixed:** homes in Anacortes South at $255,000 are on the fair view table, not Parkside, and Saratoga Passage has its own.
@@ -25,7 +25,7 @@
 
 **Needs appraiser judgment**
 
-- The page says this instead of picking a side when a case is in between: a stipulation between 92% and 100%, near a line, or where two lines disagree; a packet rating within one point of the line where it would change; a land table that is not settled; and a home site value the steps do not reach.
+- The page says this instead of picking a side when a case is in between: a stipulation between 92% and 100%, near a line, or where two lines disagree; a packet rating within one point of the line where it would change; and a land table that is not settled.
 
 **Condition and effective age**
 
