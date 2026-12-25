@@ -3,13 +3,17 @@ const QN=["","Low","Fair","Average","Good","Very good","Excellent"];
 const DAY=864e5, MI=5280;
 const DEF={
   weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
-  limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,big:false,far:10},
+  limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,farm:true,big:false,other:false,far:10},
   curve:{sizeZero:35,sizeMain:0,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:3,viewMiss:30,viewDiff:60,viewStep:15,bankStep:25,unitMiss:10},
   lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:3.6,siteFar:2,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
   screen:{pacs:true,minPrice:1000,dup:true,built:true,ratio:true,low:50,high:200,deeds:{}},
-  /*OFFICE*/adv:{floor:null,accept:null,over:null}, /*/OFFICE*/count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, valueDate:"2026-01-01", per:"v9", where:"auto",
+  /*OFFICE*/adv:{floor:null,accept:null,over:null}, /*/OFFICE*/count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, dateTie:3, reach:true, /*OFFICE*/pkt:{bracket:false}, /*/OFFICE*/ valueDate:"2026-01-01", per:"v9", where:"auto",
   /* each inspection cycle starts from the county standard. Only what is listed here is different */
-  cycles:{2:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},6:{lean_size:2.7,lean_qual:11,lean_cond:4.5,lean_lot:7,lean_site:1.6,lean_siteFar:1.4,lean_gar:1,lean_bath:1,lean_view:5}}
+  cycles:{2:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},
+    3:{weights_size:13,lean_size:3.3,lean_qual:15,lean_cond:1,lean_age:11,lean_lot:4,lean_site:4.6,lean_siteFar:2.8,lean_gar:8,lean_bath:0},
+    4:{weights_size:13,lean_size:2.8,lean_qual:11,lean_cond:5,lean_age:3,lean_lot:5,lean_site:1.8,lean_siteFar:2.5,lean_gar:4,lean_bath:.5},
+    5:{weights_size:13,weights_quality:17,limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2,lean_size:2,lean_qual:11,lean_cond:0,lean_age:8,lean_lot:3,lean_site:3.1,lean_siteFar:3.8,lean_gar:2,lean_bath:2.5},
+    6:{lean_size:2.7,lean_qual:11,lean_cond:4.5,lean_lot:7,lean_site:1.6,lean_siteFar:1.4,lean_gar:1,lean_bath:1,lean_view:5}}
 };
 const CYCLES={1:"Burlington",2:"La Conner and Conway",3:"Anacortes",4:"Sedro Woolley",5:"Concrete and Darrington",6:"Mount Vernon"},CYR={Burlington:1,"La Conner":2,Conway:2,Anacortes:3,"Sedro Woolley":4,Hamilton:4,Lyman:4,Concrete:5,Darrington:5,"Mount Vernon":6},cyOf=p=>p&&(p.cy||CYR[p.reg])||0; /* the neighborhood says which cycle a home is in. The town only stands in when it does not */
 /* the rules for one property: county standard, then its cycle, then anything loosened for this search */
@@ -17,8 +21,16 @@ function eff(cfg,s){ const o=cfg.cycles&&cfg.cycles[cyOf(s)],l=cfg.loose; if(!o&
 const BIG="Multifamily 5 or more",DUO="2 to 4 units",unitsOf=p=>p.use===DUO&&!p.pk?(p.un>1?p.un:p.hm>1?p.hm:0):homesOf(p),unitDiff=(s,c)=>(s.use===DUO||s.hm>1||c.hm>1)&&!(s.pk||c.pk)&&unitsOf(s)>0&&unitsOf(s)!==unitsOf(c); /* 0 means the count is not recorded. A home with no count takes sales of any count. A sale with no count ranks behind one that matches */
 /* far: past the distance limit, or in another area when there is no map location */
 const farOff=(s,c,mi)=>{ if(s.nb&&s.nb===c.nb) return false; const d=dist(s,c); return d===null?s.reg!==c.reg:d>mi*MI; };
+/* property that is neither a home nor residential land gets no comparables, and neither do 5 or more units, unless a setting turns them on */
+const NOHOME=new Set(["Commercial","Other"]),noComp=(s,L=DEF.limits)=>s.use===BIG?!L.big:NOHOME.has(s.use)&&!L.other;
 /* living area means total living area: above ground plus finished basement. Above ground is shown beside it, and only stands in when there is no total */
 const liv=p=>p.tsf||p.sf||null;
+/* a home on farm, open space or timber land is compared with homes on their own land as well as other farm homes. The lot limit keeps the acreage alike */
+const FARM="Open space, farm or timber",farmHome=s=>s.use===FARM&&liv(s)>0,sameKind=(s,c,L)=>s.use===c.use||L.farm!==false&&farmHome(s)&&liv(c)>0&&c.use===((styleKey(s.style)||{}).f==="mh"?"Manufactured home":"Single family");
+/* a sale PACS codes Open Space: the land was in a current use program when it sold. It counts only for a farm home that came up short */
+const cuSale=c=>!!c.sale&&!c.sale.ok&&c.sale.pt==="OPEN SPACE"&&!c.sale.dup&&c.sale.price>=1000;
+/* the kinds of property with few sales. When one comes up short, its dates reach back on their own */
+const thin3=s=>s.wf===1||s.use==="Residential land"||farmHome(s)||s.use===DUO&&!s.pk&&unitsOf(s)!==2;
 const FACT=[["size","Total living area"],["location","Location"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
 const clamp=v=>Math.max(0,Math.min(1,v));
 const has=v=>v!==null&&v!==undefined&&v!=="";
@@ -78,24 +90,24 @@ const own=p=>p.hm||(p.sf>0?1:0),homesOf=p=>p.pk?p.pk.homes:own(p),idsOf=p=>p.pk?
 /* hard limits, in the order they are reported. Returns the first one failed, or "" */
 const GATES=[
   ["self","The home being compared",()=>true],
-  ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok],
+  ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok||!!L.cu&&cuSale(c)],
   ["multi","Sold with other parcels",(s,c,L,m)=>m==="av"||!c.pk||L.multi],
   ["after","Sold after the valuation date",(s,c,L,m,v)=>L.after!==false||!(v&&c.sale.t>=Date.parse(v)+DAY)],
   ["apart","Sold with land that is not next door",(s,c,L,m)=>m==="av"||!c.pk||c.pk.touch!==false],
   ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
-  ["use","Different property type",(s,c,L)=>L.sameUse===false||s.use===c.use],
+  ["use","Different property type",(s,c,L)=>L.sameUse===false||sameKind(s,c,L)],
   ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)],
-  ["size","Total living area too different",(s,c,L)=>!liv(s)||(liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9)],
+  ["size","Total living area too different",(s,c,L)=>liv(s)?liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9:!liv(c)],
   ["age","Year built too different",(s,c,L)=>!has(s.yb)||(has(c.yb)&&Math.abs(c.yb-s.yb)<=L.ageYrs)],
   ["quality","Quality too different",(s,c,L)=>!has(s.q)||!has(c.q)||Math.abs(c.q-s.q)<=L.qualSteps],
   ["condition","Condition too different",(s,c,L)=>!has(s.cd)||!has(c.cd)||Math.abs(c.cd-s.cd)<=L.condSteps],
-  ["lot","Lot size too different",(s,c,L)=>!(s.lot>0)||!(c.lot>0)||Math.max(s.lot,c.lot)/Math.min(s.lot,c.lot)<=L.lotX+1e-9]
+  ["lot","Lot size too different",(s,c,L)=>!(s.lot>0)||!(c.lot>0)&&!farmHome(s)||c.lot>0&&Math.max(s.lot,c.lot)/Math.min(s.lot,c.lot)<=L.lotX+1e-9]
 ];
 function gate(s,c,L,m,v){ if(s.id===c.id||((s.pk||c.pk)&&idsOf(s).some(i=>idsOf(c).includes(i)))) return "self"; for(const [k,,t] of GATES) if(!t(s,c,L,m,v)) return k; return ""; }
 /* ranks the pool. where: auto, nb, a number of miles, or all. Auto starts close and widens until enough sales score well */
 const AUTO=["nb","3","5","10","all"];
 function rank(s,pool,cfg,where){
-  if(s.use===BIG&&!cfg.limits.big) pool=pool.filter(c=>idsOf(c).some(i=>idsOf(s).includes(i)));
+  if(noComp(s,cfg.limits)) pool=pool.filter(c=>idsOf(c).some(i=>idsOf(s).includes(i)));
   const out={fail:{},total:pool.length,used:"",tried:[],list:[],low:0,s,wide:[]};
   const pass=[];
   const same=c=>idsOf(c).length===idsOf(s).length&&idsOf(c).every(i=>idsOf(s).includes(i)); out.own=null;
@@ -115,9 +127,11 @@ function rank(s,pool,cfg,where){
   out.low=out.list.filter(r=>Math.round(r.score)<cfg.minScore).length;
   return out;
 }
+/* sales within tie points of the best one left count as even, and the one closest to the valuation date goes first. Only the front of the list matters, so only that is worked out */
+function evenDate(Q,tie,vd,n){ if(!(tie>0)||!isFinite(vd)) return Q; for(let i=0;i<Math.min(n,Q.length);i++){ const a=Q[i]; let b=i; const f=q=>Math.abs(q[2].c.sale.t-vd); for(let j=i+1;j<Q.length&&Q[j][0]===a[0];j++) if(Math.abs(a[2].score-Q[j][2].score)<=tie+1e-9&&f(Q[j])<f(Q[b])) b=j; if(b!==i) Q.splice(i,0,Q.splice(b,1)[0]); } return Q; }
 /* the home's own sale leads when it sold inside the sales window. Then the highest scores, the same neighborhood first.
    If every sale is on one side of the assessed value, the last one gives way to the best match on the other side. The limits and the lowest score still apply */
-function top5(r,cfg,skip){ const s=r.s,gone=x=>skip&&skip.has(x.c.id),ok=l=>l.filter(x=>Math.round(x.score)>=cfg.minScore&&!gone(x)),nbd=x=>r.s&&r.s.nb&&x.c.nb===r.s.nb,A0=ok(r.list),mi=cfg.limits.far||1e9,rk=x=>(unitDiff(s,x.c)?4:0)+(farOff(s,x.c,mi)?2:0)+(cfg.nbFirst&&!nbd(x)?1:0),by=L=>L.map((x,i)=>[rk(x),i,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(q=>q[2]),W0=by(ok(r.wide||[])),A=by(s&&(s.use===DUO||s.hm>1)&&!s.pk?[...A0,...W0]:A0),own=r.own&&!gone(r.own)?[r.own]:[],_=r.ln=null,N=cfg.count||5,m=N-own.length,out=[...own,...A.slice(0,m)]; r.br=null; if(!s||!out.length) return out; if(!cfg.bracket||!(s.av>0)) return sides(r,cfg,out,own,A,W0,null);
+function top5(r,cfg,skip){ const s=r.s,gone=x=>skip&&skip.has(x.c.id),ok=l=>l.filter(x=>Math.round(x.score)>=cfg.minScore&&!gone(x)),nbd=x=>r.s&&r.s.nb&&x.c.nb===r.s.nb,A0=ok(r.list),mi=cfg.limits.far||1e9,rk=x=>(unitDiff(s,x.c)?4:0)+(farOff(s,x.c,mi)?2:0)+(cfg.nbFirst&&!nbd(x)?1:0),by=L=>evenDate(L.map((x,i)=>[rk(x),i,x]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]),cfg.mode==="av"?0:cfg.dateTie,Date.parse(cfg.valueDate),Math.max(12,cfg.count||5)).map(q=>q[2]),W0=by(ok(r.wide||[])),A=by(s&&(s.use===DUO||s.hm>1)&&!s.pk?[...A0,...W0]:A0),own=r.own&&!gone(r.own)?[r.own]:[],_=r.ln=null,N=cfg.count||5,m=N-own.length,out=[...own,...A.slice(0,m)]; r.br=null; if(!s||!out.length) return out; if(!cfg.bracket||!(s.av>0)) return sides(r,cfg,out,own,A,W0,null);
   const v=x=>x.c.sale.price,up=x=>v(x)>=s.av,dn=x=>v(x)<=s.av,miss=!out.some(up)?"up":!out.some(dn)?"dn":""; r.br={miss,alt:null}; const K=[up,dn]; if(!miss) return sides(r,cfg,out,own,A,W0,K);
   const f=miss==="up"?up:dn,x=A.slice(m).find(f)||W0.find(f); if(!x) return sides(r,cfg,out,own,A,W0,K); r.br={miss:"",side:miss,alt:x.c.id}; return sides(r,cfg,[...out.slice(0,Math.max(own.length,Math.min(out.length,N-1))),x],own,A,W0,K); }
 /* then, when it can, at least one more desirable and one less desirable sale. It never undoes the price balance, never drops the home's own sale, and never gives up more than cfg.giveUp points of similarity on the sale it swaps out */
@@ -166,4 +180,4 @@ function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFin
   if(!st) ad("water",g(L.water)*((c.wf===1)-(s.wf===1)),"On the water","Not on the water");
   if(!st&&s.view&&c.view) ad("view",g(L.view)*((c.view!=="None")-(s.view!=="None")),"Has a view","No view");
   if(A>0&&B>0){ ad("gar",g(L.gar)*((c.gar>0)-(s.gar>0)),"Has a garage","No garage"); if(s.ba&&c.ba) ad("bath",g(L.bath)*(c.ba-s.ba),"More baths","Fewer baths"); }
-  if(!seen||!(A>0&&B>0||s.lot>0&&c.lot>0)) return null; const t=w.reduce((x,q)=>x+q[1],0),b=g(L.band),d=t>b?1:t<-b?-1:0; return {t,d,why:w.filter(q=>(d===0||q[1]*d>0)&&Math.abs(q[1])>=.01).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).map(q=>q[2])}; }
+  if(!seen||!(A>0&&B>0||s.lot>0&&c.lot>0)) return null; const t=w.reduce((x,q)=>x+q[1],0),b=g(L.band),d=t>b?1:t<-b?-1:0; const on=k=>w.filter(q=>q[1]*k>0&&Math.abs(q[1])>=.01).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).map(q=>q[2]); return {t,d,up:on(1),dn:on(-1),why:w.filter(q=>(d===0||q[1]*d>0)&&Math.abs(q[1])>=.01).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).map(q=>q[2])}; }

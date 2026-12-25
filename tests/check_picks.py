@@ -13,6 +13,10 @@ from shapely.geometry import Polygon,Point
 from playwright.sync_api import sync_playwright
 W=dict(size=26,location=20,quality=12,age=10,condition=8,style=8,lot=6,date=6,view=12);MI=5280;DAY=864e5
 cl=lambda v:max(0,min(1,v))
+# what is different in each inspection cycle, typed from the changelog
+CW={3:dict(size=13),4:dict(size=13),5:dict(size=13,quality=17)}
+CL={3:dict(size=3.3,qual=15,cond=1,age=11,lot=4,site=4.6,far=2.8,gar=8,bath=0),4:dict(size=2.8,qual=11,cond=5,age=3,lot=5,site=1.8,far=2.5,gar=4,bath=.5),5:dict(size=2,qual=11,cond=0,age=8,lot=3,site=3.1,far=3.8,gar=2,bath=2.5)}
+FARM='Open space, farm or timber'
 VD=datetime.datetime(2026,1,1,tzinfo=datetime.timezone.utc).timestamp()*1000
 def sk(s):
     if not s: return None
@@ -89,12 +93,18 @@ def sc0(s,c):
     f['date']=cl(1-abs(c['sale']['t']-VD)/DAY/30.4375/36)
     vv=site(s,c)
     if vv is not None: f['view']=vv
-    return 100*sum(W[k]*v for k,v in f.items())/sum(W[k] for k in f)
+    w={**W,**CW.get(cy(s),{})}; return 100*sum(w[k]*v for k,v in f.items())/sum(w[k] for k in f)
 def homes(p): return p['homes'] if 'homes' in p else (G(p,'hm') or (1 if G(p,'sf') else 0))
 ids=lambda p:p.get('ids',[p['id']])
-def ok(s,c):
+def farmhome(s): return s['use']==FARM and total(s)>0
+def cu(c): return not c['sale']['ok'] and c['sale'].get('pt')=='OPEN SPACE' and not c['sale'].get('dup') and c['sale']['price']>=1000
+def kind(s,c):   # a farm home also takes homes on their own land: manufactured with manufactured, houses with houses
+    if s['use']==c['use']: return True
+    mh=(sk(G(s,'style')) or ('',))[0]=='mh'
+    return farmhome(s) and total(c)>0 and c['use']==('Manufactured home' if mh else 'Single family')
+def ok(s,c,cuo=False):
     if set(ids(s))&set(ids(c)): return False
-    if not c['sale']['ok']: return False
+    if not c['sale']['ok'] and not(cuo and cu(c)): return False
     if c.get('touch') is False: return False
     wide=cy(s) in (2,5)
     if ('ids' in s or 'ids' in c or (G(s,'hm') or 0)>1 or (G(c,'hm') or 0)>1) and homes(s)!=homes(c):
@@ -102,16 +112,18 @@ def ok(s,c):
         two=s['use']==c['use']=='2 to 4 units'; fill=(G(s,'hm') or 0)>1 and (G(c,'sf') or 0)>0 and homes(c)<s['hm']
         if not(two or fill): return False
     wide=cy(s) in (2,5)
-    if s['use']!=c['use'] or (G(s,'wf')==1)!=(G(c,'wf')==1): return False
+    if not kind(s,c) or (G(s,'wf')==1)!=(G(c,'wf')==1): return False
     if total(s):
         if not total(c) or abs(total(c)-total(s))/total(s)>(.35 if wide else .25)+1e-9: return False
+    elif total(c): return False
     if G(s,'yb') and (not G(c,'yb') or abs(c['yb']-s['yb'])>(50 if wide else 30)): return False
     for n in('q','cd'):
         if G(s,n) and G(c,n) and abs(s[n]-c[n])>(2 if wide and n=='cd' else 1): return False
+    if farmhome(s) and G(s,'lot') and not G(c,'lot'): return False   # a farm needs to know how much land the sale had
     return not(G(s,'lot') and G(c,'lot')) or max(s['lot'],c['lot'])/min(s['lot'],c['lot'])<=4+1e-9
 LX=dict(size=2.6,qual=15,cond=3,age=5,lot=6,site=3.6,far=2,gar=5,bath=2,water=30,view=4,band=5,second=16,units=17)
 def lean(s,c):
-    t=0;n=0;lg=math.log;GG={k:lg(1+v/100) for k,v in {**LX,**(MV if cy(s)==6 else {})}.items()}
+    t=0;n=0;lg=math.log;GG={k:lg(1+v/100) for k,v in {**LX,**(MV if cy(s)==6 else CL.get(cy(s),{}))}.items()}
     if ud(s,c) and units(s)>0 and units(c)>0: t+=GG['units']*lg(units(c)/units(s))/lg(2) if s['use']=='2 to 4 units' else GG['second']*(units(c)-units(s))
     a=s.get('tsf') or s.get('sf') or 0; b=c.get('tsf') or c.get('sf') or 0
     if a>0 and b>0: t+=GG['size']*lg(b/a)/lg(1.1)
@@ -153,10 +165,27 @@ def sides2(s,T,own,order):
             if hit: break
         if hit: T=hit; must.append(f)
     return T
-def top(s,pool):
+def even(L,rank):
+    """among sales within 3 points of the best one left, in the same group, the one closest to January 1 goes first"""
+    L=list(L)
+    for i in range(min(12,len(L))):
+        near=[x for x in L[i:] if rank(x)==rank(L[i]) and abs(L[i][0]-x[0])<=3+1e-9]; b=min(near,key=lambda x:abs(x[1]['sale']['t']-VD)); L.remove(b); L.insert(i,b)
+    return L
+def few(s): return G(s,'wf')==1 or s['use']=='Residential land' or farmhome(s) or (s['use']=='2 to 4 units' and 'ids' not in s and units(s)!=2)
+def top(s,now,back):
+    """a short list takes one step at a time, and keeps a step only if it finds more"""
+    T=top1(s,now)
+    if s['use'] in('Multifamily 5 or more','Commercial','Other'): return T
+    f=farmhome(s)
+    for go,pool in((f,now),(few(s),back)):
+        if go and len(T)<5:
+            N=top1(s,pool,f)
+            if len(N)>len(T): T=N
+    return T
+def top1(s,pool,cuo=False):
     own=[(sc(s,c),c) for c in pool if set(ids(c))==set(ids(s)) and c['sale']['ok']][:1]
-    if s['use']=='Multifamily 5 or more': return [(round(a,6),c['id']) for a,c in own]
-    ps=[(sc(s,c),c) for c in pool if ok(s,c)]; r60=lambda x:math.floor(x[0]+.5)>=60; same=lambda c:bool(G(s,'nb')) and G(c,'nb')==s['nb']
+    if s['use'] in('Multifamily 5 or more','Commercial','Other'): return [(round(a,6),c['id']) for a,c in own]
+    ps=[(sc(s,c),c) for c in pool if ok(s,c,cuo)]; r60=lambda x:math.floor(x[0]+.5)>=60; same=lambda c:bool(G(s,'nb')) and G(c,'nb')==s['nb']
     miles=lambda n:lambda c:same(c) or (G(s,'x') and G(c,'x') and math.hypot(s['x']-c['x'],s['y']-c['y'])<=n*MI)   # widens until five score 60
     for f in(same,miles(3),miles(5),miles(10),lambda c:True):
         L=[x for x in ps if f(x[1])]
@@ -164,7 +193,7 @@ def top(s,pool):
     rank=lambda x:(4 if ud(s,x[1]) else 0)+(2 if far(s,x[1]) else 0)+(0 if same(x[1]) else 1)
     inL={id(x[1]) for x in L}
     L=sorted(filter(r60,L),key=lambda x:(-x[0],-x[1]['sale']['t'],x[1]['id'])); W2=sorted([x for x in ps if id(x[1]) not in inL and r60(x)],key=lambda x:(-x[0],x[1]['id']))
-    W2.sort(key=rank); A=L+W2 if (s['use']=='2 to 4 units' or (G(s,'hm') or 0)>1) and 'ids' not in s else list(L); A.sort(key=rank)
+    W2.sort(key=rank); W2=even(W2,rank); A=L+W2 if (s['use']=='2 to 4 units' or (G(s,'hm') or 0)>1) and 'ids' not in s else list(L); A.sort(key=rank); A=even(A,rank)
     m=5-len(own); T=own+A[:m]; v=G(s,'av'); pr=lambda x:x[1]['sale']['price']
     if T and v:
         want=(lambda x:pr(x)>=v) if max(map(pr,T))<v else (lambda x:pr(x)<=v) if min(map(pr,T))>v else None
@@ -177,11 +206,12 @@ def top(s,pool):
 import sys,json
 PACS='pacs' in sys.argv; NUM=[a for a in sys.argv[1:] if a.isdigit()]; STEP=int(NUM[0]) if NUM else 61
 if PACS: from made_up_pacs import rows; MADE=rows()
-IDJ="__app.S.D.parcels.filter(p=>p.sf>0&&p.av&&p.id.length>2).filter((_,i)=>i%%%d===7).map(p=>p.id)"%STEP
+# homes across the county, then more of the kinds that have rules of their own
+IDJ="(()=>{const P=__app.S.D.parcels.filter(p=>p.av&&p.id.length>2),pk=(f,n)=>{const L=P.filter(f),k=Math.max(1,Math.floor(L.length/n));return L.filter((_,i)=>i%%k===0).slice(0,n)};return [...new Set([...P.filter(p=>p.sf>0).filter((_,i)=>i%%%d===7),...pk(p=>p.wf===1,60),...pk(p=>p.use==='Residential land',60),...pk(p=>p.use==='%s'&&p.sf>0,80),...pk(p=>p.use==='Commercial',30),...pk(p=>p.use==='Single family'&&!p.sf,40),...pk(p=>p.use==='2 to 4 units',40)].map(p=>p.id))]})()"%(STEP,FARM)
 with sync_playwright() as p:
     b=p.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.environ.get("CHROME") else {})); g=b.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:200])); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort()); g.route('**/services.arcgisonline.com/**',lambda r:r.abort()); PACS and g.route('**/PACS_Sales_Data/**',lambda r:r.fulfill(status=200,headers={'access-control-allow-origin':'*'},content_type='application/json',body=json.dumps({'features':MADE}))); g.goto('file://'+os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html')); g.wait_for_function("()=>__app.S.D.parcels.length>5000"); g.wait_for_timeout(1500); PACS and g.wait_for_function('()=>!!__app.PB()')
-    r=g.evaluate("""()=>{const IDS0=IDSX;const A=__app,S=A.S,K=['id','sf','tsf','x','y','nb','reg','q','cd','yb','eyb','style','lot','view','wf','use','hm','av','lb','lm','vt','ls','vg','bk','cy','gar','ba','un','oa'],f=(u,s)=>{const o={};for(const k of K)if(u[k]!==undefined&&u[k]!==null)o[k]=u[k];if(u.pk){o.ids=u.pk.ids;o.homes=u.pk.homes;o.touch=u.pk.touch;}if(s)o.sale={t:s.t,price:s.price,ok:s.ok};return o};
-      const lo=Date.UTC(2025,3,1),hi=Date.UTC(2026,8,30),pool=[],seen=new Set();for(const p of S.D.parcels){const v=p.sales.filter(s=>s.t>=lo&&s.t<=hi);if(!v.length)continue;const s=v.find(x=>x.ok)||v[0];if(s.pk){if(s.pk.ids[0]===p.id)pool.push(f(s.u,s));}else pool.push(f(p,s));}
-      const H=S.D.parcels.filter(p=>p.sf>0&&p.av);let z=99;const R=()=>(z=(z*16807)%2147483647)/2147483647,O=[];const W=H.filter(p=>p.wf||p.view||p.hm>1||p.sf0!==undefined);for(const id of IDS0){const h=S.D.parcels.find(p=>p.id===id);A.setSub(h.id);S.top=true;S.gone.clear();A.retop();O.push([f(h),A.chosen().map(r=>[+r.score.toFixed(6),r.c.id])]);}return {pool,O}}""".replace("IDSX",IDJ))
-    bad=[(s['id'],t,top(s,r['pool'])) for s,t in r['O'] if [y for _,y in top(s,r['pool'])]!=[y[1] for y in t] or any(abs(a[0]-c[0])>1e-4 for a,c in zip(top(s,r['pool']),t))]
+    r=g.evaluate("""()=>{const IDS0=IDSX;const A=__app,S=A.S,K=['id','sf','tsf','x','y','nb','reg','q','cd','yb','eyb','style','lot','view','wf','use','hm','av','lb','lm','vt','ls','vg','bk','cy','gar','ba','un','oa'],f=(u,s)=>{const o={};for(const k of K)if(u[k]!==undefined&&u[k]!==null)o[k]=u[k];if(u.pk){o.ids=u.pk.ids;o.homes=u.pk.homes;o.touch=u.pk.touch;}if(s)o.sale={t:s.t,price:s.price,ok:s.ok,pt:s.pt,dup:!!s.dup};return o};
+      const hi=Date.UTC(2026,8,30),get=lo=>{const pool=[],seen=new Set();for(const p of S.D.parcels){const v=p.sales.filter(s=>s.t>=lo&&s.t<=hi);if(!v.length)continue;const s=v.find(x=>x.ok)||v[0];if(s.pk){if(s.pk.ids[0]===p.id)pool.push(f(s.u,s));}else pool.push(f(p,s));}return pool},pool=get(Date.UTC(2025,3,1)),back=get(Date.UTC(2023,0,1));
+      const H=S.D.parcels.filter(p=>p.sf>0&&p.av);let z=99;const R=()=>(z=(z*16807)%2147483647)/2147483647,O=[];const W=H.filter(p=>p.wf||p.view||p.hm>1||p.sf0!==undefined);for(const id of IDS0){const h=S.D.parcels.find(p=>p.id===id);A.setSub(h.id);S.top=true;S.gone.clear();A.retop();O.push([f(h),A.chosen().map(r=>[+r.score.toFixed(6),r.c.id])]);}return {pool,back,O}}""".replace("IDSX",IDJ))
+    bad=[(s['id'],t,top(s,r['pool'],r['back'])) for s,t in r['O'] if [y for _,y in top(s,r['pool'],r['back'])]!=[y[1] for y in t] or any(abs(a[0]-c[0])>1e-4 for a,c in zip(top(s,r['pool'],r['back']),t))]
     print('sales in the window',len(r['pool']),'properties checked',len(r['O']),'mismatches',len(bad),bad[:2],er)

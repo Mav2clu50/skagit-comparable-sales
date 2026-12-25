@@ -1154,4 +1154,17 @@ shades each lot by price, size, land, or age, and the key says what each color m
 turns the background map on or off.|muestra o quita el mapa de fondo.
 Part of the county|Parte del condado
 Any part of the county|Cualquier parte del condado
+Better|Mejor
+Better:|Mejor:
+Not as good|No tan bueno
+Not as good:|No tan bueno:
+Current use sale|Venta con uso actual del terreno
+The land was in a farm, open space, or timber program when it sold.|El terreno estaba en un programa agrícola, de espacio abierto o forestal cuando se vendió.
+This tool compares homes and residential land, and our records show this property as something else.|Esta herramienta compara casas y terrenos residenciales, y nuestros registros muestran esta propiedad como otra cosa.
+Our office is glad to go over the value with you.|Con gusto revisamos el valor con usted.
+Few properties like this one have sold lately, so this list goes back to January {#}.|Pocas propiedades como esta se han vendido últimamente, así que esta lista llega hasta enero de $1.
+{#} of {#} sold while the land was in a farm, open space, or timber program.|$1 de $2 se vendieron mientras el terreno estaba en un programa agrícola, de espacio abierto o forestal.
+Those sales are used only because few farm homes have sold.|Esas ventas se usan solo porque se han vendido pocas casas en terreno agrícola.
+Homes on farm land and homes on their own land.|Casas en terreno agrícola y casas en su propio terreno.
+Close in size, age, quality, condition, and lot size.|Parecidas en tamaño, antigüedad, calidad, estado y tamaño del lote.
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });
