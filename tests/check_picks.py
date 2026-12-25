@@ -3,6 +3,7 @@
     pip install playwright shapely && playwright install chromium
     python3 tests/check_picks.py          every 61st property
     python3 tests/check_picks.py 20       every 20th property
+    python3 tests/check_picks.py 20 pacs  the same, with a made up list of PACS sale types in place of the county's
 
 The rules here are the standard settings. After a change to src/engine.js or to the defaults, change them here by hand too, never by copying code.
 """
@@ -143,7 +144,8 @@ def top(s,pool):
     own=[(sc(s,c),c) for c in pool if set(ids(c))==set(ids(s)) and c['sale']['ok']][:1]
     if s['use']=='Multifamily 5 or more': return [(round(a,6),c['id']) for a,c in own]
     ps=[(sc(s,c),c) for c in pool if ok(s,c)]; r60=lambda x:math.floor(x[0]+.5)>=60; same=lambda c:bool(G(s,'nb')) and G(c,'nb')==s['nb']
-    for f in(same,lambda c:G(s,'reg') and G(c,'reg')==s['reg'],lambda c:True):
+    miles=lambda n:lambda c:same(c) or (G(s,'x') and G(c,'x') and math.hypot(s['x']-c['x'],s['y']-c['y'])<=n*MI)   # widens until five score 60
+    for f in(same,miles(3),miles(5),miles(10),lambda c:True):
         L=[x for x in ps if f(x[1])]
         if sum(map(r60,L))>=5: break
     rank=lambda x:(4 if ud(s,x[1]) else 0)+(2 if far(s,x[1]) else 0)+(0 if same(x[1]) else 1)
@@ -160,12 +162,13 @@ def top(s,pool):
     T=[x for x in T if own and x is own[0]]+sorted([x for x in T if not(own and x is own[0])],key=lambda x:-x[0]); return [(round(a,6),c['id']) for a,c in T]
 
 import sys,json
-STEP=int(sys.argv[1]) if len(sys.argv)>1 else 61
+PACS='pacs' in sys.argv; NUM=[a for a in sys.argv[1:] if a.isdigit()]; STEP=int(NUM[0]) if NUM else 61
+if PACS: from made_up_pacs import rows; MADE=rows()
 IDJ="__app.S.D.parcels.filter(p=>p.sf>0&&p.av&&p.id.length>2).filter((_,i)=>i%%%d===7).map(p=>p.id)"%STEP
 with sync_playwright() as p:
-    b=p.chromium.launch(); g=b.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:200])); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort()); g.goto('file://'+os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html')); g.wait_for_function("()=>__app.S.D.parcels.length>5000"); g.wait_for_timeout(1500)
+    b=p.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.environ.get("CHROME") else {})); g=b.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:200])); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**',lambda r:r.abort()); g.route('**/services.arcgisonline.com/**',lambda r:r.abort()); PACS and g.route('**/PACS_Sales_Data/**',lambda r:r.fulfill(status=200,headers={'access-control-allow-origin':'*'},content_type='application/json',body=json.dumps({'features':MADE}))); g.goto('file://'+os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html')); g.wait_for_function("()=>__app.S.D.parcels.length>5000"); g.wait_for_timeout(1500); PACS and g.wait_for_function('()=>!!__app.PB()')
     r=g.evaluate("""()=>{const IDS0=IDSX;const A=__app,S=A.S,K=['id','sf','tsf','x','y','nb','reg','q','cd','yb','eyb','style','lot','view','wf','use','hm','av','lb','lm','vt','gar','ba','un','oa'],f=(u,s)=>{const o={};for(const k of K)if(u[k]!==undefined&&u[k]!==null)o[k]=u[k];if(u.pk){o.ids=u.pk.ids;o.homes=u.pk.homes;o.touch=u.pk.touch;}if(s)o.sale={t:s.t,price:s.price,ok:s.ok};return o};
-      const d=new Date(),lo=Date.UTC(d.getUTCFullYear(),d.getMonth()-36,d.getDate()),pool=[],seen=new Set();for(const p of S.D.parcels){const v=p.sales.filter(s=>s.t>=lo);if(!v.length)continue;const s=v.find(x=>x.ok)||v[0];if(s.pk){if(s.pk.ids[0]===p.id)pool.push(f(s.u,s));}else pool.push(f(p,s));}
+      const lo=Date.UTC(2025,3,1),hi=Date.UTC(2026,8,30),pool=[],seen=new Set();for(const p of S.D.parcels){const v=p.sales.filter(s=>s.t>=lo&&s.t<=hi);if(!v.length)continue;const s=v.find(x=>x.ok)||v[0];if(s.pk){if(s.pk.ids[0]===p.id)pool.push(f(s.u,s));}else pool.push(f(p,s));}
       const H=S.D.parcels.filter(p=>p.sf>0&&p.av);let z=99;const R=()=>(z=(z*16807)%2147483647)/2147483647,O=[];const W=H.filter(p=>p.wf||p.view||p.hm>1||p.sf0!==undefined);for(const id of IDS0){const h=S.D.parcels.find(p=>p.id===id);A.setSub(h.id);S.top=true;S.gone.clear();A.retop();O.push([f(h),A.chosen().map(r=>[+r.score.toFixed(6),r.c.id])]);}return {pool,O}}""".replace("IDSX",IDJ))
     bad=[(s['id'],t,top(s,r['pool'])) for s,t in r['O'] if [y for _,y in top(s,r['pool'])]!=[y[1] for y in t] or any(abs(a[0]-c[0])>1e-4 for a,c in zip(top(s,r['pool']),t))]
     print('sales in the window',len(r['pool']),'properties checked',len(r['O']),'mismatches',len(bad),bad[:2],er)

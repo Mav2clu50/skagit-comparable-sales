@@ -13,5 +13,5 @@ JS = """()=>{const A=__app,S=A.S,mid=a=>{a=[...a].sort((x,y)=>x-y);const m=a.len
   const price=mid(c.map(r=>r.c.sale.price)),same=m[1]==='more'?price>S.subj.av:price<S.subj.av,says=!!m[2];says?o.explains++:o.states++;if(says!==same||says!==/may explain/.test(t))o.wrong.push(p.id)}
  return o}"""
 with sync_playwright() as p:
-    g = p.chromium.launch().new_page(); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**', lambda r: r.abort()); g.goto(PAGE)
+    g = p.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.environ.get("CHROME") else {})).new_page(); g.set_default_timeout(200000); g.route('**/*skagitcountywa.gov/**', lambda r: r.abort()); g.goto(PAGE)
     g.wait_for_function('()=>__app.S.D.parcels.length>5000'); r = g.evaluate(JS); print(r); assert not r['wrong']

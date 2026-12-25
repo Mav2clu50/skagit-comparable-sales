@@ -47,7 +47,7 @@ header .t{background:none;border-color:#ffffff55;color:#fff}
 <button class="go" id="bTop">Top 5 comparables</button>
 <button id="bFil">Filters</button>
 <select id="per" aria-label="Sale dates"></select>
-<select id="where" class="off" aria-label="Search area"><option value="auto">Area: closest first</option><option value="nb">Same neighborhood only</option><option value="reg">Same region only</option><option value="all">Whole county</option></select>
+<select id="where" class="off" aria-label="Distance"></select>
 <select id="preset" class="off" aria-label="Preset"></select>
 <button id="bReset">Reset</button><button id="bSet" class="off">Settings</button><button id="bData" class="off">Load county data</button></div></header>
 <div id="stk" class="sk-stick" hidden><img alt="" id="stkS"><button type="button" id="stkT"></button><button type="button" id="stkM">Menu</button></div>
@@ -75,7 +75,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,36vw,500px);mi
 .foot{background:var(--navy);color:#fff;padding:14px 16px;display:grid;gap:2px}.foot a,.foot .txt{color:#fff;text-decoration:underline;justify-self:start}.foot b{color:#cfe6b4}
 #gl{position:fixed;z-index:60;width:min(320px,calc(100vw - 16px));background:var(--navy);color:#fff;border-radius:10px;padding:11px 14px;font-size:15px;box-shadow:0 8px 28px #0007;font-weight:400;white-space:normal}#tour{position:fixed;inset:0;z-index:70}.sp0{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,20,38,.66);border:3px solid var(--sun)}.tb{position:absolute;width:min(340px,calc(100vw - 20px));background:var(--panel);border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0008}.tb p{margin:4px 0 12px}.tb b{font-size:18px}
 </style>
-<main id="main"><section id="mapside" aria-label="Map"><h2 class="sk-bar"><span>Map</span></h2><div id="ml"><button id="bDraw">Draw an area</button><button id="bView" aria-pressed="false">Only what is on the map</button><select id="shade" class="off" aria-label="Color homes by"><option value="">Color homes by</option><option value="yb">Year built</option><option value="q">Quality</option></select><span class="sp"></span><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+<main id="main"><section id="mapside" aria-label="Map"><h2 class="sk-bar"><span>Map</span></h2><div id="ml"><button id="bDraw">Draw an area</button><button id="bView" aria-pressed="false">Only what is on the map</button><select id="shade" aria-label="Color homes by"><option value="">Color by</option><option value="price">Sale price</option><option value="liv">Living area</option><option value="lot">Acreage</option><option value="yb">Year built</option><option value="q">Quality</option><option value="cd">Condition</option><option value="date">Sale date</option></select><button id="bStreet" aria-pressed="true">Street map</button><span class="sp"></span><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
 <p id="mno" class="sk-msg" role="status" hidden></p><div id="mapbox"><canvas id="map" tabindex="0" aria-label="Map of homes and sales. Use arrow keys to move, plus and minus to zoom."></canvas>
 <div id="mc"><button id="zh">Show everything</button></div>
 <div id="key"></div><div id="pop" hidden></div></div></section>
@@ -87,7 +87,7 @@ dialog{border:0;border-radius:14px;padding:0;background:var(--panel);color:var(-
 .dh{position:sticky;top:0;background:var(--blue);color:#fff;display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);z-index:3;flex-wrap:wrap}.dh h2{flex:1}.db{padding:16px 18px;display:grid;gap:18px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{vertical-align:bottom;background:var(--mint)}
 #cmp td,#cmp th{min-width:128px}#cmp .name{position:sticky;left:0;background:var(--panel);min-width:132px;font-weight:600;z-index:1}#cmp th.name,#cmp th.s{background:var(--mint)}#cmp .s{background:var(--soft)}#cmp small{display:block;color:var(--mut);font-size:13px}#cmp .far small{color:var(--b3);font-weight:600}
-.fg{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.fr{display:grid;grid-template-columns:150px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.fr .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kinds{display:grid;gap:2px}.kinds label{display:flex;gap:10px;align-items:center;min-height:38px}.kinds label .mut{margin-left:auto;font-variant-numeric:tabular-nums}.kinds p{margin:4px 0 0}.chk{display:flex;flex-wrap:wrap;gap:8px 16px}.chk label,label.c{display:flex;gap:7px;align-items:center}
+.fg{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.fr{display:grid;grid-template-columns:150px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.fr .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kinds{display:grid;gap:2px}.kinds label{display:flex;gap:10px;align-items:center;min-height:38px}.kinds label .mut{margin-left:auto;font-variant-numeric:tabular-nums}.kinds p{margin:4px 0 0}.nbp{display:grid;gap:6px}.kinds details{border:0;padding:0}.chk{display:flex;flex-wrap:wrap;gap:8px 16px}.chk label,label.c{display:flex;gap:7px;align-items:center}
 .wt{display:grid;grid-template-columns:130px minmax(0,1fr) 46px;gap:10px;align-items:center}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.g2 label{font-size:14px}
 .drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}.drop.o{border-color:var(--link)}
@@ -160,6 +160,7 @@ body.home #bTop,body.home #bReset{display:none}
 /*BASE*/
 /*SAMPLE*/
 /*IO*/
+/*TABLES*/
 /*PACK*/
 /*FIND*/
 /*APP*/

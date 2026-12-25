@@ -16,6 +16,7 @@ sheet = rd("skagit-tool-style.css"); look, fonts = sheet.split("/* Fonts, built 
 t = rd("tpl.html").replace("/*FONTS*/", "/* Fonts, built in" + fonts).replace("/*STYLE*/", look + rd("look.css"))
 for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js"), ("BASE", "base.js"), ("SAMPLE", "sample.js"), ("IO", "io.js"), ("PACK", "pack.js"), ("FIND", "find.js"), ("APP", "app.js")]:
     t = t.replace(f"/*{key}*/", rd(f))
+t = t.replace("/*TABLES*/", rd("landtables.js") + rd("county.js"))
 t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js"))  # appeal packets go inside app.js
 t = t.replace("/*SEAL*/", b64("seal.png"))
 house = "{}"
