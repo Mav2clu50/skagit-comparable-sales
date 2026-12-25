@@ -15,6 +15,8 @@ const pacsFind=(B,ids,s)=>{ for(const i of ids) for(const r of B.M.get(+i.slice(
 /* homes on leased land sell as personal property, so PACS does not list them with the other sales */
 const leased=p=>/^4[0-4]/.test(p.nbc||"")||/leased land/i.test(p.use||"");
 /* s.pt: the PACS sale type. s.pn: PACS lists sales for that time, but not this one */
-function pacsMark(P,B){ const seen=new Set(),G=new Map(); let n=0; for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); delete s.pt; delete s.pn; delete s.dn; if(!B||s.src!=="deed") continue; const r=pacsFind(B,s.pk?s.pk.ids:[p.id],s); if(r){ s.pt=r[3]; n++; } else if(s.t>=B.from&&s.t<=B.to&&!leased(s.pk?s.u:p)) s.pn=1; if(s.dup){ const k=s.t+"|"+s.price+"|"+(s.deed||""),a=G.get(k); a?a.push(s):G.set(k,[s]); } }
+function pacsMark(P,B){ const seen=new Set(),G=new Map(); let n=0,near=0; for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); delete s.pt; delete s.pn; delete s.dn; if(!B||s.src!=="deed") continue; const r=pacsFind(B,s.pk?s.pk.ids:[p.id],s); if(B&&s.t>=B.from&&s.t<=B.to&&!leased(s.pk?s.u:p)) near++; if(r){ s.pt=r[3]; n++; } else if(s.t>=B.from&&s.t<=B.to&&!leased(s.pk?s.u:p)) s.pn=1; if(s.dup){ const k=s.t+"|"+s.price+"|"+(s.deed||""),a=G.get(k); a?a.push(s):G.set(k,[s]); } }
+  /* another county's file, or an old one, will not line up with this list. Then the list is not used at all */
+  if(n<near*.4){ for(const s of seen){ delete s.pt; delete s.pn; } return 0; }
   /* the same price on the same day on several homes is one sale of several, unless PACS has a sale of its own for every one of them */
   for(const a of G.values()) if(a.length>1&&a.every(s=>s.pt)) for(const s of a) s.dn=1; return n; }

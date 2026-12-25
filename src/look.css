@@ -144,3 +144,5 @@
 .pql{display:block;font-weight:600;margin-bottom:6px}.pfnd>div{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #C4C8CC}.pfnd button{min-height:40px;flex:none}.pmap{color:#3c444b}
 #per,#where{max-width:270px}
 @media(max-width:420px){.stp button{font-size:13.5px}.stp button b{display:block}}
+@media(min-width:900px) and (max-width:1330px){.sk #ml{flex-wrap:wrap}.sk #ml button,.sk #ml select{padding:0 10px;flex:0 0 auto}.sk #ml .sp{flex:1 0 0}}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr)}.prow>button{justify-self:start;margin:0 0 14px 54px}}

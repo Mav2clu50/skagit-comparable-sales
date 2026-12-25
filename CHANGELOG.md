@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.20 (not released yet), PACS sale types, a street map, and choosing your own sales
+
+**Which sales count**
+
+- **Sale types come from PACS.** The page asks the county's map server for its list of coded sales and matches them by parcel, price, and date. A Valid Sale counts as reviewed. Estate, Open Space, New Building, and Lease, Leasehold do not count. The office filter uses the same words PACS does. The public view has no filter for it.
+- **A sale PACS does not list does not count,** for the years the list covers (2023 on). Homes on leased land are the exception, because PACS does not list them. Those, older sales, and any time the server cannot be reached still go by the deed and price rules.
+- **Two homes that sold on the same day at the same price** now count when PACS has a separate sale for each one.
+- **Sale dates start at 9 months on each side of January 1.** For 2026 that is April 1, 2025 to September 30, 2026. The other choices are 12 months, 2 years, and custom dates.
+- **Distance replaces region:** closest first, same neighborhood, 1, 3, 5, or 10 miles, or the whole county. Closest first now widens by miles, not by region.
+
+**Land tables and views**
+
+- **Subsets are land tables.** `src/landtables.js` lists 284 of them: the 3 digit code, the table name, and its description, from the office's documents for 2021 to 2026. Tables that were crossed out are retired and left out.
+- **Which table a home is on is worked out, not given.** The public download has no subset code. The match uses the neighborhood, how the site is priced, and the order of the prices, then checks the result against the number of parcels the office lists for each table. Of 72 tables with a count, 68 came within 35% of it. 31,430 of 49,562 homes have a table. The rest say nothing. A subset code in the data always wins.
+- **A view is never read from a comment.** It shows only for a view land table or a view adjustment. With neither, the page says nothing about a view. About 2,500 homes lost a view that came from a note.
+
+**Filters**
+
+- Property group and present use are one list, called property type. Primary use codes show their names. Building styles that mean the same thing are one choice. Neighborhoods are picked in two steps: the part of the county, then the neighborhood, grouped by kind.
+
+**Map**
+
+- **A street map sits under the parcels:** the county's own base map close in, Esri's topographic map farther out. One button turns it off.
+- **Lot lines stay when zoomed out.** Lots too small to see at that distance are left out.
+- **Color by** sale price, living area, acreage, year built, quality, condition, or sale date. Each has its own color, light to dark. Sale date runs two ways from January 1. The sale tags take the color too.
+
+**Appeal packets**
+
+- **A confirmed sale stays confirmed** in every packet. PACS Valid Sales start confirmed. Sales staff confirm by hand are kept in the browser and travel in packet files and the settings file.
+- **The taxpayer's sales go in the grid** beside the Assessor's, marked with their petition letter. When one cannot, the response says why: not found, no sale on record, not a valid sale, more than five years old, a different kind of property, or a full grid.
+- **Stipulations have no sales step.**
+- **Respond or stipulate.** The petition step suggests what to do from the Assessor's lines, which are in Settings: offer when over 100% of market, never below 92%, and accept when the taxpayer asks for 90% or more. It is for the office only and never prints.
+- **Mark as mailed is now Lock the sales,** because a lock is all it ever was. It does not send, file, or track anything.
+
+**Public view**
+
+- **Four steps:** your home, choose sales, compare, report. The page picks five to start. People can remove any, add from a list, from the map, or by address, and start over. A report says when a person chose the sales.
+
+**Other**
+
+- A tri level's finished lower level (BMT) is added to total living area when the county's finished basement column is blank. This takes effect the next time the data is packed.
+
+**What was checked**
+
+- Which sales count, worked out a second way for all 38,804 sales, with and without a PACS list: no differences.
+- Top five picks, worked out a second way for 2,114 properties, with and without a PACS list: no differences.
+- 132 appeal packets, and the made up petition: no problems.
+- With the real PACS list, 420 of 466 single family homes got a full five. With the old three years of dates and deed rules it was 442.
+- With each home's own sale hidden, the middle price missed the real price by a median of 8.3%, and by 7.7% under the old dates and rules. The 95% interval for the difference runs from 0.8 points better to 1.4 points worse, so the test cannot tell them apart.
+
+**Learned.** The office had already coded these sales, and the codes were public on the map server all along. Look for the office's own answer before writing rules that guess at it. And when a page reads another office system, plan for the day that system does not answer.
+
 ## 0.19 (December 24, 2026), better unit counts for 2 to 4 unit homes
 
 - **What was wrong.** 73 properties with a 2 to 4 unit use code showed "1 units". Most are houses turned into a duplex, triplex, or fourplex that kept their one house building style. Counted as one unit, they were matched to each other or to nothing.
