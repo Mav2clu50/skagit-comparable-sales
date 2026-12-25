@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.13 (December 24, 2026), how sales are filtered
+
+- Settings has a new page, **Which sales count**. It shows every rule a sale must pass, how many sales each one takes out, and which ones. The count moves as a rule is changed.
+- Each deed type can be turned on or off, with its middle price against market value next to it.
+- Each rule names the matching sales code in WAC 458-53-080, the sales the Department of Revenue leaves out of its ratio study. One button fills in the state's rules to compare.
+- The rule for one price shared by several homes is now a setting. Before, it ran without being shown.
+- Sales under $1,000 now give that as the reason. Before, they were listed under deed type.
+- How we picked links to the page. It is in the office view only.
+- Filters has a new choice, **Kind of sale**, in the office view: open space, estate, quitclaim and gift, sheriff and trustee, manufactured home, lease, easement, and the kinds the rules set aside. Pick any mix. Market sales stay the starting point.
+- A sale that is not a market sale is labeled with its kind on the card, the map, Compare, the report, and the Excel and CSV files, and the report says so at the top.
+- On a phone, the office view can open Filters before a home is picked.
+- The standard rules did not change, and neither did any pick.
+
+**Learned in review**
+
+- Writing the rules out in one place showed three differences from the state's list that nobody had decided on: which deeds count, how far a price can be from value, and a sale of exactly $1,000.
+
 ## 0.12 (December 24, 2026), a smarter search
 
 - A switch on the search box picks **Address** or **Parcel**. It stays where it was left in that browser.

@@ -977,6 +977,7 @@ parcels in the sale {#}|parcelas en la venta $1
 other living area on the property {#}|otra superficie habitable en la propiedad $1
 {#} properties|$1 propiedades
 {#} properties share this address. Pick one by parcel number, size, or year.|$1 propiedades comparten esta dirección. Elija una por número de parcela, tamaño o año.
+Market value {#}|Valor de mercado $1
 neighborhood {*}|vecindario $1
 property type {*}|tipo de propiedad $1
 building style {*}|estilo de la casa $1
