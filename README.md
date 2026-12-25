@@ -17,8 +17,8 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 ## How the top five are picked
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront.
-2. **Score.** What is left is scored from 0 to 100 on living area, location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Assessed or market value is never part of the score.
-3. **Balance.** The five try to include one sale above and one below the property's market value, and one more desirable and one less desirable home.
+2. **Score.** What is left is scored from 0 to 100 on living area, location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Assessed value is never part of the score.
+3. **Balance.** The five try to include one sale above and one below the property's assessed value, and one more desirable and one less desirable home.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price.
 
 A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units get no comparables. Every number above can be changed in Settings, for the whole county or for one inspection cycle.
@@ -34,7 +34,7 @@ La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own di
 
 ## Data
 
-Everything in the page comes from Skagit County's free public downloads: the December 2026 assessor files and the parcel map. **Owner names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds market values.
+Everything in the page comes from Skagit County's free public downloads: the December 2026 assessor files and the parcel map. **Owner names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds each property's full value, the Total Market Value column. The page calls it the assessed value, which it equals on about nine properties in ten. Farm, open space, and timber land is assessed lower by law, so there the page says full value. A home with a frozen value also has a lower assessed value on its notice. The page does not mark which homes those are, because that would show who has an exemption.
 
 Nothing you type leaves your browser. The one outside request is a house photo, which loads from the county's website when it is shown.
 

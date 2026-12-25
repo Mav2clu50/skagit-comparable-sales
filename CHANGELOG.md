@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.14 (December 24, 2026), a clearer picture
+
+- The picture at the top is now one bar for each home, highest price first, with this home in its place among them. The sale price is written on each bar, the words say more or less desirable, and the color says how similar. Press a bar to open that home.
+- The middle price line is gone from the picture. The report still gives the middle price in words.
+- **Assessed value** replaces market value everywhere. Sales are the market, and an assessment is the office's opinion of it.
+- Farm, open space, and timber land says **full value** instead, with a short reason, because its assessed value is reduced by law and cannot be compared with a sale price.
+- No scores, limits, values, or picks changed.
+
+**Learned in review**
+
+- The old picture used position twice, for price and for desirability, plus color and two lines, and never said what a dot sold for. The person who asked for it could not read it.
+- The county file has two values. They match on 75,627 of 83,671 records. Most of the rest are current use land or frozen values.
+
 ## 0.13 (December 24, 2026), how sales are filtered
 
 - Settings has a new page, **Which sales count**. It shows every rule a sale must pass, how many sales each one takes out, and which ones. The count moves as a rule is changed.

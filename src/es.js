@@ -52,7 +52,7 @@ Nothing close enough has sold in the area you drew.|No se ha vendido nada lo bas
 Nothing close enough has sold on the map right now.|No se ha vendido nada lo bastante parecido en el mapa que ve ahora.
 Only what is on the map|Solo lo que está en el mapa
 Color homes by|Colorear casas por
-Assessed value per sq ft|Valor de mercado por pie²
+Assessed value per sq ft|Valor tasado por pie²
 Zoom in|Acercar
 Zoom out|Alejar
 Show everything|Mostrar todo
@@ -101,7 +101,7 @@ bed|hab.
 bath|baño
 baths|baños
 Built|Construida en
-Assessed at|Valor de mercado:
+Assessed at|Valor tasado:
 assessed|tasada
 Sold|Vendida
 This home is not on the map file.|Esta casa no está en el mapa.
@@ -143,9 +143,17 @@ Less finished basement|Menos sótano terminado
 Has a finished basement|Tiene sótano terminado
 No finished basement|Sin sótano terminado
 Fewer baths|Menos baños
-The market value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor de mercado es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
+The assessed value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor tasado es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
+The full value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor completo es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
 Similar tells you how close a sale is. This tells you which way it leans. We look at size, quality, condition, age, land, home site, and view, and weigh each one by how much it has mattered in Skagit sales. The price a home sold for is not part of this, and nothing here changes a price.|La similitud le dice qué tan parecida es una venta. Esto le dice hacia qué lado se inclina. Miramos el tamaño, la calidad, la condición, la edad, el terreno, el lugar de la casa y la vista, y damos a cada cosa el peso que ha tenido en las ventas de Skagit. El precio de venta no cuenta en esto, y nada de esto cambia un precio.
-The slider runs from the lowest price to the highest. Sales near the top are more desirable than this home, and sales near the bottom are less desirable.|La línea va del precio más bajo al más alto. Las ventas de arriba son más deseables que esta casa, y las de abajo son menos deseables.
+The bars run from the highest price to the lowest. A longer bar is a higher price. The bar with the house is this home. Color shows how similar a sale is, and the words say whether that home is more or less desirable than this one.|Las barras van del precio más alto al más bajo. Una barra más larga es un precio más alto. La barra con la casita es esta casa. El color muestra qué tan parecida es una venta, y las palabras dicen si esa casa es más o menos deseable que esta.
+What each home sold for, highest first|Precio de venta de cada casa, del más alto al más bajo
+What the home sold for|Precio de venta de la casa
+This home's assessed value|Valor tasado de esta casa
+This home's full value|Valor completo de esta casa
+Full value|Valor completo
+This land is in a farm, open space, or timber program. The full value is shown because sale prices do not include that reduction.|Este terreno está en un programa agrícola, de espacio abierto o forestal. Se muestra el valor completo porque los precios de venta no incluyen esa reducción.
+Our opinion of what the property would sell for as of January 1. This page uses the full value, so it can be compared with sale prices. If you have a senior or disability exemption, or farm or open space land, the assessed value on your notice may be lower.|Nuestra opinión del precio al que se vendería la propiedad al 1 de enero. Esta página usa el valor completo, para poder compararlo con los precios de venta. Si tiene una exención para adultos mayores o por discapacidad, o terreno agrícola o de espacio abierto, el valor tasado en su aviso puede ser menor.
 Middle sale price|Precio mediano
 Middle assessment|Valor tasado mediano
 Compare side by side|Comparar lado a lado
@@ -197,7 +205,7 @@ Find comparables for this home|Buscar comparables para esta casa
 Find comparables|Buscar comparables
 Add to the home I picked|Agregar a la casa que elegí
 Close|Cerrar
-No market value on file|Sin valor de mercado registrado
+No assessed value on file|Sin valor tasado registrado
 No street address|Sin dirección
 It may have been fixed up in between.|Es posible que la hayan remodelado entre una venta y otra.
 Same size|Mismo tamaño
@@ -300,10 +308,10 @@ Sale price|Precio de venta
 Sale date|Fecha de venta
 Parcels in the sale|Parcelas en la venta
 Homes on the property|Casas en la propiedad
-Market value|Valor de mercado
-Market value.|Valor de mercado.
-Assessed per sq ft|Valor de mercado por pie²
-Market value to sale price|Valor de mercado entre precio de venta
+Assessed value|Valor tasado
+Assessed value.|Valor tasado.
+Assessed per sq ft|Valor tasado por pie²
+Assessed value to sale price|Valor tasado entre precio de venta
 Distance|Distancia
 City|Ciudad
 Neighborhood|Vecindario
@@ -360,8 +368,8 @@ Bargain And Sale Deed|Escritura de compraventa
 unknown|desconocido
 Same date and price as another home, so it may be one sale of several|Misma fecha y precio que otra casa, así que puede ser una sola venta de varias
 The home was built after this sale|La casa se construyó después de esta venta
-Price is less than half the market value, so the office should confirm it|El precio es menos de la mitad del valor de mercado, así que la oficina debe confirmarlo
-Price is more than double the market value, so the office should confirm it|El precio es más del doble del valor de mercado, así que la oficina debe confirmarlo
+Price is less than half the assessed value, so the office should confirm it|El precio es menos de la mitad del valor tasado, así que la oficina debe confirmarlo
+Price is more than double the assessed value, so the office should confirm it|El precio es más del doble del valor tasado, así que la oficina debe confirmarlo
 Land only|Solo terreno
 n/a|s/d
 Each bar shows how close this home is on that item.|Cada barra muestra qué tan parecida es esta casa en ese aspecto.
@@ -392,15 +400,19 @@ Taken out by the limits, each counted once:|Eliminadas por los límites, cada un
 The number is the weight.|El número es el peso.
 The score is fixed, not graded on a curve.|El puntaje es fijo; no se ajusta según las demás ventas.
 If nothing close has sold, nothing is called similar.|Si no se vendió nada parecido, a nada se le llama parecido.
-Market value is never part of the score.|El valor de mercado nunca es parte del puntaje.
-Market value is not part of the score.|El valor de mercado no es parte del puntaje.
+Assessed value is never part of the score.|El valor tasado nunca es parte del puntaje.
+Assessed value is not part of the score.|El valor tasado no es parte del puntaje.
 It is used only to try to show at least one sale on each side of it.|Solo se usa para tratar de mostrar al menos una venta de cada lado.
-One sale was chosen so there is at least one above and one below this home's market value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor de mercado de esta casa.
-There is at least one sale above and one below this home's market value.|Hay al menos una venta por encima y una por debajo del valor de mercado de esta casa.
-No close match sold for more than this home's market value.|Ninguna casa parecida se vendió por más del valor de mercado de esta casa.
-No close match sold for less than this home's market value.|Ninguna casa parecida se vendió por menos del valor de mercado de esta casa.
-Shown so you can see a sale above this home's market value too.|Se muestra para que también vea una venta por encima del valor de mercado de esta casa.
-Shown so you can see a sale below this home's market value too.|Se muestra para que también vea una venta por debajo del valor de mercado de esta casa.
+One sale was chosen so there is at least one above and one below this home's assessed value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor tasado de esta casa.
+One sale was chosen so there is at least one above and one below this home's full value.|Una venta se eligió para que haya al menos una por encima y una por debajo del valor completo de esta casa.
+There is at least one sale above and one below this home's assessed value.|Hay al menos una venta por encima y una por debajo del valor tasado de esta casa.
+There is at least one sale above and one below this home's full value.|Hay al menos una venta por encima y una por debajo del valor completo de esta casa.
+No close match sold for more than this home's assessed value.|Ninguna casa parecida se vendió por más del valor tasado de esta casa.
+No close match sold for more than this home's full value.|Ninguna casa parecida se vendió por más del valor completo de esta casa.
+No close match sold for less than this home's assessed value.|Ninguna casa parecida se vendió por menos del valor tasado de esta casa.
+No close match sold for less than this home's full value.|Ninguna casa parecida se vendió por menos del valor completo de esta casa.
+Shown so you can see a sale above this home's assessed value too.|Se muestra para que también vea una venta por encima del valor tasado de esta casa.
+Shown so you can see a sale below this home's assessed value too.|Se muestra para que también vea una venta por debajo del valor tasado de esta casa.
 Shown so you can see a higher value too.|Se muestra para que también vea un valor más alto.
 Shown so you can see a lower value too.|Se muestra para que también vea un valor más bajo.
 were not market sales|no eran ventas de mercado
@@ -514,7 +526,7 @@ Use these files|Usar estos archivos
 Use made up sample homes|Usar casas inventadas de muestra
 For office staff: better sales from PACS|Para el personal: mejores ventas desde PACS
 The public file has only the latest transfer for each parcel, and no sales codes.|El archivo público solo tiene el traspaso más reciente de cada parcela, sin códigos de venta.
-So deeds that do not normally carry a market price, and prices under half or over double the market value, are set aside.|Por eso se apartan las escrituras que normalmente no llevan un precio de mercado, y los precios de menos de la mitad o más del doble del valor de mercado.
+So deeds that do not normally carry a market price, and prices under half or over double the assessed value, are set aside.|Por eso se apartan las escrituras que normalmente no llevan un precio de mercado, y los precios de menos de la mitad o más del doble del valor tasado.
 Add a PACS sales export too and it is matched by parcel number.|Agregue también una exportación de ventas de PACS y se une por número de parcela.
 Useful columns are parcel number, sale date, sale price,|Las columnas útiles son número de parcela, fecha de venta, precio de venta,
 , and sl_ratio_type_cd.|y sl_ratio_type_cd.
@@ -539,7 +551,7 @@ Every home and sale in this report is made up.|Todas las casas y ventas de este 
 SAMPLE DATA, made up county.|DATOS DE MUESTRA, condado inventado.
 Several parcels, one sale|Varias parcelas, una venta
 Several parcels, one sale.|Varias parcelas, una venta.
-Land and market value are added together.|El terreno y el valor de mercado se suman.
+Land and assessed value are added together.|El terreno y el valor tasado se suman.
 What the words mean|Qué significan las palabras
 Map of this home and its comparables|Mapa de esta casa y sus comparables
 Prices are the real sale prices.|Los precios son los precios reales de venta.
@@ -548,7 +560,6 @@ A number from 0 to 100 for how alike two homes are.|Un número de 0 a 100 que in
 Size and location count the most.|El tamaño y la ubicación cuentan más.
 85 and up is very similar.|85 o más es muy parecida.
 It is never graded on a curve, so a low score just means nothing closer has sold.|El puntaje es fijo, así que uno bajo solo significa que no se ha vendido nada más parecido.
-Our estimate of what the property would sell for as of January 1. It is the value to compare with sale prices. If you have an exemption, your taxes may be based on a lower number.|Nuestra estimación de por cuánto se vendería la propiedad al 1 de enero. Es el valor que se compara con los precios de venta. Si usted tiene una exención, sus impuestos pueden basarse en un número menor.
 Call (360) 416-1780|Llamar al (360) 416-1780
 5 or more units|5 o más viviendas
 Please call us about this one.|Llámenos sobre esta propiedad.
@@ -561,7 +572,7 @@ Fewer units|Menos viviendas
 Has another home on it|Tiene otra casa en el terreno
 No second unit|Sin segunda vivienda
 Other living area on the property|Otra área habitable en la propiedad
-The Assessor's estimate of market value as of January 1.|La estimación del Evaluador del valor de mercado al 1 de enero.
+The Assessor's estimate of assessed value as of January 1.|La estimación del Evaluador del valor tasado al 1 de enero.
 Finished living space, not counting any basement or garage.|Espacio habitable terminado, sin contar sótano ni garaje.
 Above ground living area plus finished basement.|Área habitable sobre el suelo más el sótano terminado.
 How well the home was built: its design, materials, and workmanship.|Qué tan bien se construyó la casa: su diseño, materiales y mano de obra.
@@ -570,7 +581,7 @@ How well the home has been kept up compared to others its age.|Qué tan bien se 
 The age the home acts like.|La edad que la casa aparenta tener.
 A fully remodeled older home can have a newer effective year.|Una casa antigua totalmente remodelada puede tener un año efectivo más reciente.
 Sometimes one price buys a home and the lot beside it.|A veces un solo precio compra una casa y el terreno de al lado.
-Their land and market values are added together, so the whole price is compared with everything it bought.|Se suman sus terrenos y valores de mercado, para comparar el precio completo con todo lo que se compró.
+Their land and assessed values are added together, so the whole price is compared with everything it bought.|Se suman sus terrenos y valores tasados, para comparar el precio completo con todo lo que se compró.
 A sale on the open market between a willing buyer and seller.|Una venta en el mercado abierto entre un comprador y un vendedor que actúan por voluntad propia.
 Family transfers, foreclosures, and similar sales are left out.|Se dejan fuera los traspasos familiares, las ejecuciones hipotecarias y ventas similares.
 Middle price|Precio mediano
@@ -586,11 +597,11 @@ A sale outside these is never offered, no matter how it scores.|Una venta fuera 
 Time from January 1|Tiempo desde el 1 de enero
 Time from January 1.|Tiempo desde el 1 de enero.
 How long before or after January 1, 2026 the home sold.|Cuánto tiempo antes o después del 1 de enero de 2026 se vendió la casa.
-That is the date the market value is for.|Esa es la fecha a la que corresponde el valor de mercado.
+That is the date the assessed value is for.|Esa es la fecha a la que corresponde el valor tasado.
 Prices here are the real sale prices, with nothing added or taken away.|Los precios aquí son los precios reales de venta, sin sumar ni restar nada.
 One above and one below|Una arriba y una abajo
 One above and one below.|Una arriba y una abajo.
-We try to show at least one sale above and one below this home's market value, so you see both sides.|Tratamos de mostrar al menos una venta por encima y una por debajo del valor de mercado de esta casa, para que vea ambos lados.
+We try to show at least one sale above and one below this home's assessed value, so you see both sides.|Tratamos de mostrar al menos una venta por encima y una por debajo del valor tasado de esta casa, para que vea ambos lados.
 It still has to be a real match.|Aun así, tiene que ser una casa realmente parecida.
 Whether the land record says the property is on the water.|Si el registro del terreno dice que la propiedad está frente al agua.
 Shared means the owner has a share in the waterfront, or the waterfront is across the road.|Compartido significa que el dueño tiene una parte del terreno frente al agua, o que está al otro lado del camino.
@@ -628,7 +639,7 @@ When fewer than five sales are close enough, buttons appear that show exactly wh
 Understand a sale with several parcels|Entender una venta con varias parcelas
 If the parcels are not next to each other, or the sale included a different number of homes, it is left out because the price would not be a fair comparison.|Si las parcelas no están juntas, o la venta incluyó otra cantidad de casas, se deja fuera porque el precio no sería una comparación justa.
 If your own home sits on several parcels, tap the parcel next door on the map and press|Si su casa ocupa varias parcelas, toque la parcela de al lado en el mapa y presione
-Learn how my market value was set|Saber cómo se fijó mi valor de mercado
+Learn how my assessed value was set|Saber cómo se fijó mi valor tasado
 Not from the sales on this page.|No con las ventas de esta página.
 Comparable sales are a good way to check whether the result makes sense for one home.|Las ventas comparables son una buena forma de revisar si el resultado tiene sentido para una casa.
 Looking up a home here never changes its value.|Buscar una casa aquí nunca cambia su valor.
@@ -728,7 +739,7 @@ See all matches|Ver todas
 None on file|No registrado
 What did?|¿Qué lo fijó?
 These sales did not set the value.|Estas ventas no fijaron el valor.
-The market value is about the same as the middle sale price.|El valor de mercado es casi igual al precio de venta mediano.
+The assessed value is about the same as the middle sale price.|El valor tasado es casi igual al precio de venta mediano.
 It is above every sale here.|Está por encima de todas estas ventas.
 There can be good reasons, and we are glad to look at it with you.|Puede haber buenas razones, y con gusto lo revisamos con usted.
 Most of these homes have less land, which may explain part of the difference.|La mayoría de estas casas tienen menos terreno, y eso puede explicar parte de la diferencia.
@@ -744,8 +755,10 @@ No close match is clearly more or less desirable than this home.|Ninguna casa pa
 No close match is clearly more desirable than this home.|Ninguna casa parecida es claramente más deseable que esta casa.
 No close match is clearly less desirable than this home.|Ninguna casa parecida es claramente menos deseable que esta casa.
 There is at least one more desirable sale and one less desirable sale.|Hay al menos una venta más deseable y una menos deseable.
-Added to show a sale above the market value|Agregada para mostrar una venta por encima del valor de mercado
-Added to show a sale below the market value|Agregada para mostrar una venta por debajo del valor de mercado
+Added to show a sale above the assessed value|Agregada para mostrar una venta por encima del valor tasado
+Added to show a sale above the full value|Agregada para mostrar una venta por encima del valor completo
+Added to show a sale below the assessed value|Agregada para mostrar una venta por debajo del valor tasado
+Added to show a sale below the full value|Agregada para mostrar una venta por debajo del valor completo
 Not a market sale|No es venta de mercado
 January 1|del 1 de enero
 This sale|Esta venta
@@ -775,8 +788,8 @@ This home sold inside the sales window, so its own sale comes first.|Esta casa s
 See my own home's sale|Ver la venta de mi propia casa
 If your home sold inside the sales window on the open market, that sale comes first.|Si su casa se vendió en el mercado abierto dentro del período de ventas, esa venta va primero.
 Nothing is more like your home than your home.|Nada se parece más a su casa que su propia casa.
-Market values of other homes are not shown.|No se muestran los valores de mercado de otras casas.
-A market value is compared with sale prices, not with other market values.|Un valor de mercado se compara con precios de venta, no con otros valores de mercado.
+Assessed values of other homes are not shown.|No se muestran los valores tasados de otras casas.
+An assessed value is compared with sale prices, not with other assessed values.|Un valor tasado se compara con precios de venta, no con otros valores tasados.
 Values are updated by neighborhood, so sales from the same one come first.|Los valores se actualizan por vecindario, así que las ventas del mismo vecindario van primero.
 Sales in the same neighborhood come first.|Las ventas del mismo vecindario van primero.
 All of these are in the same neighborhood.|Todas están en el mismo vecindario.
@@ -835,7 +848,7 @@ Sold {#} for {#} with {#} parcels together.|Vendida el $1 por $2 con $3 parcelas
 Transferred {#} for {#} with {#} parcels together.|Traspasada el $1 por $2 con $3 parcelas juntas.
 {#} parcels together|$1 parcelas juntas
 for all {#} parcels|por las $1 parcelas
-Assessed at {#}|Valor de mercado: $1
+Assessed at {#}|Valor tasado: $1
 {#} assessed|$1 tasado
 Assessed {#}|Tasada $1
 {#} month before|$1 mes antes
@@ -862,9 +875,9 @@ January 1, {#}|del 1 de enero de $1
 {#} mi|$1 mi
 {#} close matches so far|$1 casas muy parecidas hasta ahora
 Similar homes sold from {#} to {#}.|Casas parecidas se vendieron entre $1 y $2.
-Similar homes are assessed from {#} to {#}.|Casas parecidas tienen valores de mercado de $1 a $2.
+Similar homes are assessed from {#} to {#}.|Casas parecidas tienen valores tasados de $1 a $2.
 A similar home sold for {#}.|Una casa parecida se vendió por $1.
-A similar home is assessed at {#}.|Una casa parecida tiene un valor de mercado de $1.
+A similar home is assessed at {#}.|Una casa parecida tiene un valor tasado de $1.
 Then the rest are scored on how alike they are, and the {#} highest are shown.|Luego se da un puntaje a las demás según su parecido, y se muestran las $1 más altas.
 {#} units|$1 viviendas
 {#} homes|$1 casas
@@ -875,14 +888,15 @@ under {#} mi|menos de $1 mi
 {#} mi|$1 mi
 The middle price is {#}.|El precio mediano es $1.
 The middle value is {#}.|El valor mediano es $1.
-This home's market value is {#}.|El valor de mercado de esta casa es $1.
-This home is assessed at {#}, about the same as the middle price.|Esta casa tiene un valor de mercado de $1, casi igual al precio mediano.
-This home is assessed at {#}, about the same as the middle value.|Esta casa tiene un valor de mercado de $1, casi igual al valor mediano.
-This home is assessed at {#}, which is {#} above the middle price.|Esta casa tiene un valor de mercado de $1, que está $2 por encima del precio mediano.
-This home is assessed at {#}, which is {#} below the middle price.|Esta casa tiene un valor de mercado de $1, que está $2 por debajo del precio mediano.
-This home is assessed at {#}, which is {#} above the middle value.|Esta casa tiene un valor de mercado de $1, que está $2 por encima del valor mediano.
-This home is assessed at {#}, which is {#} below the middle value.|Esta casa tiene un valor de mercado de $1, que está $2 por debajo del valor mediano.
-This home is assessed at {#} per sq ft|Esta casa tiene un valor de mercado de $1 por pie²
+This home's assessed value is {#}.|El valor tasado de esta casa es $1.
+This home's full value is {#}.|El valor completo de esta casa es $1.
+This home is assessed at {#}, about the same as the middle price.|Esta casa tiene un valor tasado de $1, casi igual al precio mediano.
+This home is assessed at {#}, about the same as the middle value.|Esta casa tiene un valor tasado de $1, casi igual al valor mediano.
+This home is assessed at {#}, which is {#} above the middle price.|Esta casa tiene un valor tasado de $1, que está $2 por encima del precio mediano.
+This home is assessed at {#}, which is {#} below the middle price.|Esta casa tiene un valor tasado de $1, que está $2 por debajo del precio mediano.
+This home is assessed at {#}, which is {#} above the middle value.|Esta casa tiene un valor tasado de $1, que está $2 por encima del valor mediano.
+This home is assessed at {#}, which is {#} below the middle value.|Esta casa tiene un valor tasado de $1, que está $2 por debajo del valor mediano.
+This home is assessed at {#} per sq ft|Esta casa tiene un valor tasado de $1 por pie²
 , {#} per sq ft|, $1 por pie²
 The comparables run from {#} to {#}.|Las comparables van de $1 a $2.
 This home sold together with {#} other parcel.|Esta casa se vendió junto con $1 parcela más.
@@ -948,8 +962,8 @@ Taken out: {*}|Eliminadas: $1
 {#} were more than {#} step apart in condition|$1 tenían más de $2 nivel de diferencia en estado
 {#} were more than {#} steps apart in condition|$1 tenían más de $2 niveles de diferencia en estado
 {#} had a lot more than {#} times larger or smaller|$1 tenían un terreno más de $2 veces mayor o menor
-The public file has no sales codes, so {#} sales from the last three years were set aside for the office to confirm, because the price was far from the market value or the home was built later.|El archivo público no tiene códigos de venta, así que se apartaron $1 ventas de los últimos tres años para que la oficina las confirme, porque el precio estaba lejos del valor de mercado o la casa se construyó después.
-The current county website preset is the exception: it limits sale prices to within {#} of the market value.|La excepción es el ajuste del sitio web actual del condado: limita los precios a dentro del $1 del valor de mercado.
+The public file has no sales codes, so {#} sales from the last three years were set aside for the office to confirm, because the price was far from the assessed value or the home was built later.|El archivo público no tiene códigos de venta, así que se apartaron $1 ventas de los últimos tres años para que la oficina las confirme, porque el precio estaba lejos del valor tasado o la casa se construyó después.
+The current county website preset is the exception: it limits sale prices to within {#} of the assessed value.|La excepción es el ajuste del sitio web actual del condado: limita los precios a dentro del $1 del valor tasado.
 Prices were limited to {*} to {*}.|Los precios se limitaron de $1 a $2.
 Preset: {*}|Ajuste: $1
 Filters ({#})|Filtros ($1)
@@ -972,12 +986,14 @@ Only {#} close enough on the map right now.|Solo $1 lo bastante parecidas en el 
 This home sold {#} for {#}.|Esta casa se vendió el $1 por $2.
 That price also bought {#} other parcel that is not next door, so it is not the price of this home alone.|Ese precio también incluyó $1 parcela más que no está al lado, así que no es el precio de esta casa sola.
 That price also bought {#} other parcels that are not next door, so it is not the price of this home alone.|Ese precio también incluyó $1 parcelas más que no están al lado, así que no es el precio de esta casa sola.
-{#} market value|valor de mercado de $1
+{#} assessed value|valor tasado de $1
+{#} full value|valor completo de $1
 parcels in the sale {#}|parcelas en la venta $1
 other living area on the property {#}|otra superficie habitable en la propiedad $1
 {#} properties|$1 propiedades
 {#} properties share this address. Pick one by parcel number, size, or year.|$1 propiedades comparten esta dirección. Elija una por número de parcela, tamaño o año.
-Market value {#}|Valor de mercado $1
+Assessed value {#}|Valor tasado $1
+Full value {#}|Valor completo $1
 neighborhood {*}|vecindario $1
 property type {*}|tipo de propiedad $1
 building style {*}|estilo de la casa $1
@@ -1016,8 +1032,8 @@ total living area {#}|área habitable total $1
 built {#}|construida en $1
 {#} baths|$1 baños
 {#} bath|$1 baño
-The market value is {#} above the middle sale price.|El valor de mercado está $1 por encima del precio de venta mediano.
-The market value is {#} below the middle sale price.|El valor de mercado está $1 por debajo del precio de venta mediano.
+The assessed value is {#} above the middle sale price.|El valor tasado está $1 por encima del precio de venta mediano.
+The assessed value is {#} below the middle sale price.|El valor tasado está $1 por debajo del precio de venta mediano.
 {#} of {#} are from the same neighborhood.|$1 de $2 son del mismo vecindario.
 Only {#} close enough.|Solo $1 lo bastante parecidas.
 It sold together with {#} other parcel.|Se vendió junto con $1 parcela más.
