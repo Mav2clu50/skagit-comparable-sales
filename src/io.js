@@ -19,7 +19,7 @@ function parseShp(buf){ const d=new DataView(buf),out=[]; if(d.getInt32(0,false)
     out.push(g); o+=8+len; } return out; }
 function parseDbf(buf){ const d=new DataView(buf),n=u32(d,4),hs=u16(d,8),rs=u16(d,10),td=new TextDecoder("windows-1252"),F=[]; let o=32,p=1; while(d.getUint8(o)!==13){ F.push({n:td.decode(new Uint8Array(buf,o,11)).replace(/\0.*$/,""),p,l:d.getUint8(o+16)}); p+=d.getUint8(o+16); o+=32; }
   const val=(i,f)=>td.decode(new Uint8Array(buf,hs+i*rs+f.p,f.l)).trim();
-  let best=null,bs=0; const st=Math.max(1,Math.floor(n/400)); for(const f of F){ let c=0,t=0; const u=new Set(); for(let i=0;i<n;i+=st){ const v=val(i,f); t++; if(/^P?\d{4,7}(\.0*)?$/i.test(v)){ c++; u.add(v); } } const s=(c/t)*(u.size/Math.max(1,c))+(/PNUM|PARCEL|PID|PROP_ID/i.test(f.n)?.5:0); if(c/t>.4&&s>bs){ bs=s; best=f; } }
+  let best=null,bs=0; const st=Math.max(1,Math.floor(n/400)); for(const f of F){ let c=0,t=0; const u=new Set(); for(let i=0;i<n;i+=st){ const v=val(i,f); t++; if(/^P?\d{4,7}(\.0*)?$/i.test(v)){ c++; u.add(v); } } const s=(c/t)*(u.size/Math.max(1,c))+(/PNUM|PARCEL|PID|PROP_ID/i.test(f.n)?.5:0)+(/^P\d/i.test(val(0,f))?1:0); /* the county file also has a row number column named PNUMBERID, so a value that starts with P wins */ if(c/t>.4&&s>bs){ bs=s; best=f; } }
   if(!best) throw Error("No column of parcel numbers was found in the shapefile's table.");
   return {field:best.n,ids:Array.from({length:n},(_,i)=>normId(val(i,best)))}; }
 const normId=v=>{ const m=String(v||"").trim().toUpperCase().match(/^P?0*(\d+)(\.0*)?$/); return m?"P"+m[1]:String(v||"").trim().toUpperCase(); };

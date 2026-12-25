@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.18 (December 24, 2026), condos and manufactured homes on the map
+
+- **Why they were missing.** The map file holds lot shapes. Condo units and manufactured homes on leased land have a parcel number but often no lot, so they had no spot on the map, in reports, or in appeal packets.
+- **Fixed with a second county file,** Assessor Parcel Numbers, which has a point for each account. Homes with living area and no map spot went from 3,567 to 10. The spots for homes already on the map did not change.
+- **Some picks and scores change.** When a location was unknown, the tool scored a sale in the same neighborhood as if it were next door. Now it uses the real distance. Of 2,375 homes checked, 2,230 have the same sales in the same order, 28 have the same sales in a new order, and 117 have at least one sale come or go. Most of those are manufactured homes on leased land and condos.
+- **Pins no longer cover each other.** When a numbered pin would sit on this home or on another pin, it steps aside with a line to its real spot.
+- **Lot lines show when zoomed farther out.**
+- **Load county data** takes both map files, and picks the parcel number column even when the file also has a row number column with a similar name.
+
+**Learned.** A missing location scored as zero distance. An unknown should not count as a perfect match, so check how a blank is scored, not only how it is shown.
+
 ## 0.17 (December 24, 2026), the Skagit look
 
 - **New look** that grows out of the county's levy rate sheet: a blue bar with the seal hanging from it, blue section bars, ruled boxes, square corners, and gray every other row. The rules are in `src/skagit-tool-style.css`, and what belongs to this page alone is in `src/look.css`.

@@ -1,6 +1,6 @@
 """Packs a county's data files for the page, so everyone who opens it gets the new data.
 
-    python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip
+    python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip ParcelNumbers.zip
     python3 src/build.py
 
 Give it the same files you would pick under Load county data. It opens the page in a hidden Chrome,

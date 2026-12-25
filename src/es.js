@@ -518,7 +518,7 @@ and choose|y elija
 Download Assessor Data|Download Assessor Data
 . Get Improvements and Land too.|. Descargue también Improvements y Land.
 They add quality, condition, and style.|Agregan la calidad, el estado y el estilo.
-Get the map file.|Obtenga el mapa.
+Get the two map files.|Obtenga los dos archivos del mapa.
 On the same page, choose|En la misma página, elija
 Assessor Tax Parcels (SHP file)|Assessor Tax Parcels (SHP file)
 . It is about 30 MB.|. Pesa unos 30 MB.
