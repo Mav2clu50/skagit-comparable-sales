@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.23, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** public page 0.23 and office page 0.23, both in testing. Each page has its own number and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -108,11 +108,14 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
 
 Build both every time. What only the public page does, the wider search, the link for each home, and the one page report, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
-To change the starting settings for everyone, save a settings file from the page as `src/house.json` and build again.
+To change the starting settings for everyone, save a settings file from the office page and build again. Name it `src/house.json` for the office page or `src/house-public.json` for the public page. One never changes the other.
 
 | File in `src/` | What it does |
 |---|---|
-| `engine.js` | The limits, the score, and the top five. Every standard setting is at the top, in `DEF` |
+| `versions.json` | The version number of each page |
+| `settings-public.js`, `settings-office.js` | Every standard setting, one file for each page |
+| `engine.js` | The limits, the score, and the top five. Both pages use it |
+| `wider.js` | The wider search, home links, and one page report of the public page |
 | `io.js` | Reads the county's files and Excel exports. Column names it knows are in `ALIAS` |
 | `pack.js`, `pack_data.py` | Pack the homes into the page |
 | `landtables.js` | Land tables, view levels, banks, and this year's modifiers. Made by `make_tables.py`, so do not edit it by hand |
@@ -126,10 +129,18 @@ To change the starting settings for everyone, save a settings file from the page
 | `base.js`, `sample.js` | The map behind the parcels, and made up sample homes |
 | `tpl.html`, `skagit-tool-style.css`, `look.css` | The page and its look |
 
+### Releasing one page without the other
+
+The pages share their data, matching rules, and look, so a fix is made once. Each has its own settings, version number, and change log. Before every release, run `python3 tests/check_split.py`. It looks up about 1,200 properties on each page and compares the sales, scores, and direction with the ones saved at that page's last release.
+
+- **Only the page you meant to change is different.** Give it a new number in `src/versions.json`, add to its file in `changes/`, build both, and save its new picks with `python3 tests/check_split.py --save public` or `--save office`.
+- **The other page changed too.** The check fails and names homes to look at. Either make the change a setting that is on for one page only, or, if both should change, release both with new numbers.
+
 ### Tests
 
 Run these after a change. They need `pip install playwright` and `playwright install chromium`, plus what each file lists at its top.
 
+    python3 tests/check_split.py       checks that a change to one page did not change the other
     python3 tests/check_picks.py       works out the top five a second way
     python3 tests/check_picks.py 61 pacs   the same, with a made up PACS list
     python3 tests/check_sale_types.py  works out which sales count a second way

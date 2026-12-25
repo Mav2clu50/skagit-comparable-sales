@@ -5,7 +5,7 @@
     python3 tests/check_picks.py 20       every 20th property
     python3 tests/check_picks.py 20 pacs  the same, with a made up list of PACS sale types in place of the county's
 
-The rules here are the standard settings. After a change to src/engine.js or to the defaults, change them here by hand too, never by copying code.
+The rules here are the standard settings of the office page. After a change to src/engine.js or src/settings-office.js, change them here by hand too, never by copying code.
 """
 import math,datetime,random,zipfile,io,json,os
 from collections import defaultdict

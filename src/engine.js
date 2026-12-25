@@ -1,16 +1,7 @@
 /* ===== Matching engine: pure functions, no page access ===== */
 const QN=["","Low","Fair","Average","Good","Very good","Excellent"];
 const DAY=864e5, MI=5280;
-const DEF={
-  weights:{size:26,location:20,quality:12,age:10,condition:8,style:8,lot:6,date:6,view:12},
-  limits:{sizePct:25,ageYrs:30,qualSteps:1,condSteps:1,lotX:4,water:true,verified:true,multi:true,sameUse:true,sameHomes:true,after:true,second:true,big:false,far:10},
-  curve:{sizeZero:35,sizeMain:0,mileDrop:30,regTop:60,regMiles:5,outTop:20,qualStep:40,condStep:40,ageZero:40,ageEff:50,storyDrop:45,bsmtDrop:35,lotZero:4,dateZero:36,siteZero:3,viewMiss:30,viewDiff:60,viewStep:15,bankStep:25,unitMiss:10},
-  lean:{size:2.6,qual:15,cond:3,age:5,lot:6,site:3.6,siteFar:2,gar:5,bath:2,water:30,view:4,second:16,units:17,band:5},
-  screen:{pacs:true,minPrice:1000,dup:true,built:true,ratio:true,low:50,high:200,deeds:{}},
-  /*OFFICE*/adv:{floor:null,accept:null,over:null}, /*/OFFICE*/count:5, minScore:60, bands:[85,72], bracket:"av", both:true, giveUp:15, nbFirst:true, ownFirst:true, valueDate:"2026-01-01", per:"v9", where:"auto",
-  /* each inspection cycle starts from the county standard. Only what is listed here is different */
-  cycles:{2:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},5:{limits_sizePct:35,limits_ageYrs:50,limits_condSteps:2},6:{lean_size:2.7,lean_qual:11,lean_cond:4.5,lean_lot:7,lean_site:1.6,lean_siteFar:1.4,lean_gar:1,lean_bath:1,lean_view:5}}
-};
+/*SETTINGS*/
 const CYCLES={1:"Burlington",2:"La Conner and Conway",3:"Anacortes",4:"Sedro Woolley",5:"Concrete and Darrington",6:"Mount Vernon"},CYR={Burlington:1,"La Conner":2,Conway:2,Anacortes:3,"Sedro Woolley":4,Hamilton:4,Lyman:4,Concrete:5,Darrington:5,"Mount Vernon":6},cyOf=p=>p&&(p.cy||CYR[p.reg])||0; /* the neighborhood says which cycle a home is in. The town only stands in when it does not */
 /* the rules for one property: county standard, then its cycle, then anything loosened for this search */
 function eff(cfg,s){ const o=cfg.cycles&&cfg.cycles[cyOf(s)],l=cfg.loose; if(!o&&!l) return cfg; const c={...cfg,weights:{...cfg.weights},limits:{...cfg.limits},curve:{...cfg.curve},lean:{...cfg.lean}}; for(const k in o||{}){ const i=k.indexOf("_"),g=k.slice(0,i); if(c[g]) c[g][k.slice(i+1)]=o[k]; } if(l) Object.assign(c.limits,l); return c; }

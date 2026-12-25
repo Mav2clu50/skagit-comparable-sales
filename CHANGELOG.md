@@ -1,49 +1,11 @@
 # Changelog
 
-## 0.23 (December 25, 2026), the public page stays with the most similar sales
+Since December 25, 2026 each page has its own version number and its own list of changes:
 
-Requested by Danny Hagen. The office page picks the same sales as before.
+- **Public page:** [changes/public.md](changes/public.md)
+- **Office page:** [changes/office.md](changes/office.md)
 
-- **No sale is swapped in just because it is more or less desirable.** The public page used to give up a more similar sale to show one of each. Each row still says whether that home is more or less desirable.
-- **One price above and one below the assessed value stays,** when a real match exists. Tested on 1,249 properties. Without it, 32% of lists of five close matches had every price on one side of the value, up from 3%.
-- **What changed in the lists:** 38% of lists differ by at least one sale, and the least similar sale on the list is now closer. For 1,177 homes with their own recent sale, the middle price of the list missed the real price by 9.6%, against 9.1% before, so this is about sales people recognize as alike, not better accuracy.
-
-
-## 0.22 (December 25, 2026), the public page finds sales for nearly every home
-
-Requested by Danny Hagen after a ten user audit of the public page. All of this is on the public page. The office page picks the same sales as before.
-
-**Who gets comparables**
-
-- **Nearly every home and home site gets five sales.** The page still starts with close matches. When fewer than five sold in the usual dates, it keeps those and fills the rest one step at a time: the last two years, then five years, then more difference in size, age, land, quality, and condition, then a similar kind of property. A waterfront home sees sales off the water only near the end.
-- **Time goes first because it tested best.** For ordinary homes, the closest older sales missed the real price by about 17%. Recent sales of less similar homes missed by 23% to 29%.
-- **Every sale from the wider search says so and why:** older sale, less alike, another kind of property, or not on the water. The page says how many are close matches.
-- **Homes and home sites only.** Commercial, forest, road, and similar parcels used to get sales that made no sense. Now the page shows the record and asks people to call. The same goes for farm, open space, and timber land with no home.
-- **Land is compared with land.** 1,736 parcels coded single family have no home on the roll, and the page was comparing them with house sales. Lots now match lots, whichever residential code they carry. A lot whose price is over twice its own recorded value is left out, because it most likely sold with a home not on the roll yet.
-
-**Plainer**
-
-- One sentence gives the range and the middle price. The list runs from the highest price to the lowest, and its numbers do too.
-- The page no longer says it picked the five closest sales. It says it also tries to include a higher and a lower one, and the note on such a sale shows without opening the row.
-- A sale that sold low or high for what it offers says so, with a likely reason.
-- Homes that share an address, as in a park, show the parcel number, size, and year.
-- "Not an appraisal, and not an official determination of value" is on the page and the reports, with links about appeals and the senior exemption.
-- The page says when the county's sale list could not be reached.
-
-**Links and reports**
-
-- **Each home has its own link,** with the chosen sales and dates. Refresh keeps your place and the back button works. The link holds parcel numbers and dates only, after the # sign, which browsers do not send to the server.
-- **The report is one page.** The full report is a second choice.
-
-**Fixed**
-
-- Custom dates could be chosen on the public page but not typed. They work now, on a phone too.
-- Help and the tour described buttons the public page does not have. After Remove, the keyboard stays in the list.
-- Spanish: "closest" said nearest, condition had the wrong gender, and one word was left in English. New wording was added and still needs a fluent reader.
-
-**What was checked.** `tests/check_wider.py` is new. Across about 1,000 sampled properties, five sales came back for all but one of the homes and home sites. With a made up county list that drops about one in five recent sales, 99% to 100% of each kind still got five. The picks check matched on 797 properties. The one page report fit on one page in both languages, with up to ten sales.
-
-**Learned.** A full list is not the same as a good one. For vacant land, about half of the lists lean on weak matches, so the page has to say that out loud.
+Below is the history they share, up to 0.21.
 
 ## 0.21 (December 25, 2026), two separate pages
 

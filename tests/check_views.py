@@ -33,9 +33,9 @@ with sync_playwright() as p:
     for q in ("?view=office", "#office"):
         u.goto("about:blank"); u.goto("file://" + os.path.join(root, "public.html") + q); u.wait_for_function(READY); ok(f"public page stays public with {q}", u.evaluate("() => __app.S.pub"))
     ok("public page has no office functions to call", not u.evaluate("() => ['pkStart','petStart','advise','openSet','openData','setView'].filter(k => k in __app).length"))
-    # the public page takes the most similar sales. The office page also tries to show one of each, so the more and less desirable part is turned off here to compare the rest of the rules
-    o.evaluate("() => { __app.S.cfg.both = false; }"); a, c = o.evaluate(PICKS, 150), u.evaluate(PICKS, 150); call = u.evaluate("ids => ids.filter(i => __app.noCmp(__app.PARC(i)))", list(a)); a = {k: v for k, v in a.items() if k not in call}; full = [k for k in a if len(a[k]) >= 5]; d = [k for k in full if sorted(a[k]) != sorted(c.get(k))]
-    ok("both pages pick the same sales when five are close and the desirable swap is off", not d and len(full) > 100, f"{len(full)} homes, {len(d)} differ")
+    # each page has its own settings, so the office page borrows the public page's here. With the same settings, the shared rules have to give the same sales
+    o.evaluate("c => { Object.assign(__app.S.cfg, c); }", u.evaluate("() => JSON.parse(JSON.stringify(__app.S.cfg))")); a, c = o.evaluate(PICKS, 150), u.evaluate(PICKS, 150); call = u.evaluate("ids => ids.filter(i => __app.noCmp(__app.PARC(i)))", list(a)); a = {k: v for k, v in a.items() if k not in call}; full = [k for k in a if len(a[k]) >= 5]; d = [k for k in full if sorted(a[k]) != sorted(c.get(k))]
+    ok("with the same settings, both pages pick the same sales when five are close", not d and len(full) > 100, f"{len(full)} homes, {len(d)} differ")
     # the public page looks further when the office page comes up short. It only adds, and never drops a close match
     short = [k for k in a if len(a[k]) < 5]; ok("the wider search keeps every close match", all(set(a[k]) <= set(c[k]) and len(c[k]) >= len(a[k]) for k in short), f"{len(short)} homes")
 
