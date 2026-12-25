@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.17 (not live yet), the Skagit look
+
+- **New look** that grows out of the county's levy rate sheet: a blue bar with the seal hanging from it, blue section bars, ruled boxes, square corners, and gray every other row. The rules are in `src/skagit-tool-style.css`, and what belongs to this page alone is in `src/look.css`.
+- **One list.** Each sale is one row with its price bar, highest price first, with this home in its place. The plus sign opens the rest right there. Before, the bars and the list showed the same sales twice.
+- **Differences in words.** The compare table says 4% larger or 2 years older in place of a plus or minus number. Facts that match say Same in gray.
+- **The map** looks like a parcel map. It now says which homes are not on the parcel map file, instead of leaving a pin out without a word.
+- **Always light,** like paper. The dark screen and its two switches are gone.
+- **On a phone,** the header slides away as you scroll and a short bar takes its place.
+- The printed appeal packets and stipulations did not change.
+- No scores, limits, or picks changed. 400 homes were run through 0.16 and 0.17 and every pick, score, and price matched.
+
 ## 0.16 (December 24, 2026), appeal packets and stipulations
 
 - **Appeal packets**, in the office view. Same order as the office's packets: letter, summary, description, comments, ranked sales, conclusion, grid, map.

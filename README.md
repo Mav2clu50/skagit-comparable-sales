@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.16, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.17, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## What testers should know
 
@@ -44,6 +44,10 @@ What to know:
 A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units get no comparables. Every number above can be changed in Settings, for the whole county or for one inspection cycle.
 
 La Conner/Conway and Concrete use wider limits, and Mount Vernon uses its own direction strengths.
+
+## How it looks
+
+The look is the Skagit Tool Style, which grows out of the county's levy rate sheet. `src/skagit-tool-style.css` is the shared style, the same file other Skagit tools use, with its settings at the top. `src/look.css` holds what belongs to this page alone. The printed appeal packets and stipulations keep the office's own format and do not follow it.
 
 ## What is known about accuracy
 

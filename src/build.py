@@ -12,11 +12,12 @@ here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
 rd = lambda f: open(os.path.join(here, f), encoding="utf-8").read()
 b64 = lambda f: base64.b64encode(open(os.path.join(here, f), "rb").read()).decode()
 view = "public" if "public" in sys.argv[1:] else "office"
-t = rd("tpl.html").replace("/*FONTS*/", rd("fonts.css"))
+sheet = rd("skagit-tool-style.css"); look, fonts = sheet.split("/* Fonts, built in", 1)  # the shared Skagit style, with its fonts at the end
+t = rd("tpl.html").replace("/*FONTS*/", "/* Fonts, built in" + fonts).replace("/*STYLE*/", look + rd("look.css"))
 for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js"), ("BASE", "base.js"), ("SAMPLE", "sample.js"), ("IO", "io.js"), ("PACK", "pack.js"), ("FIND", "find.js"), ("APP", "app.js")]:
     t = t.replace(f"/*{key}*/", rd(f))
 t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js"))  # appeal packets go inside app.js
-t = t.replace("/*SEAL*/", b64("seal.png")).replace("/*HERO*/", b64("hero.jpg"))
+t = t.replace("/*SEAL*/", b64("seal.png"))
 house = "{}"
 if os.path.exists(os.path.join(here, "house.json")):
     h = json.loads(rd("house.json")); house = json.dumps(h.get("cfg", h))
