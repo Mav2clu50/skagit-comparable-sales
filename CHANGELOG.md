@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.19 (not live yet), better unit counts for 2 to 4 unit homes
+## 0.19 (December 24, 2026), better unit counts for 2 to 4 unit homes
 
 - **What was wrong.** 73 properties with a 2 to 4 unit use code showed "1 units". Most are houses turned into a duplex, triplex, or fourplex that kept their one house building style. Counted as one unit, they were matched to each other or to nothing.
 - **Where the count comes from now.** The building style and description first, as before. When those show fewer than 2, the page reads the count from the appraiser's note in Improvements.txt, or counts separate main areas of 300 square feet or more. With none of these, it says "2 to 4 units" and never 1.
