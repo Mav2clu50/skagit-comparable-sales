@@ -38,7 +38,7 @@ header .t{background:none;border-color:#ffffff55;color:#fff}
 .note{background:light-dark(#fff3dc,#3a2c0c);color:light-dark(#4b3200,#ffe2ab);padding:0 16px;font-size:14px;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}.note button{min-height:32px;color:inherit;text-decoration:underline;font-size:14px;padding:2px 0}
 #bar{display:flex;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line);overflow-x:auto;align-items:center}#bar>*{flex:none}#bar select{width:auto;font-weight:600;font-size:15px;max-width:204px;text-overflow:ellipsis}
 </style>
-<header id="hd"><div class="hb"><p class="hl"><span class="hh">Skagit County</span><span class="hn" aria-hidden="true">Comparable Sales</span></p><div class="hr"><div class="seg" id="vw" role="group" aria-label="View"><button data-v="office">Office view</button><button data-v="public">Public view</button></div><div class="seg" id="lng" role="group" aria-label="Language / Idioma" translate="no"><button data-l="en" lang="en">English</button><button data-l="es" lang="es">Español</button></div><button id="bBig" aria-pressed="false">Larger text</button><button id="bHelp">Help</button><button id="bMenu">Menu</button></div></div>
+<header id="hd"><div class="hb"><p class="hl"><span class="hh">Skagit County</span><span class="hn" aria-hidden="true">Comparable Sales</span></p><div class="hr">/*OFFICE*/<a id="vw" class="vwl" target="_blank" rel="noopener">Public page</a>/*/OFFICE*/<div class="seg" id="lng" role="group" aria-label="Language / Idioma" translate="no"><button data-l="en" lang="en">English</button><button data-l="es" lang="es">Español</button></div><button id="bBig" aria-pressed="false">Larger text</button><button id="bHelp">Help</button><button id="bMenu">Menu</button></div></div>
 <img id="seal" class="sk-seal" alt="Skagit County seal" src="data:image/png;base64,/*SEAL*/">
 <div class="ttl"><h1>Comparable Sales</h1><span>Skagit County Assessor</span></div>
 <p id="pitch">What did homes like yours sell for?</p>
@@ -49,7 +49,7 @@ header .t{background:none;border-color:#ffffff55;color:#fff}
 <select id="per" aria-label="Sale dates"></select>
 <select id="where" class="off" aria-label="Distance"></select>
 <select id="preset" class="off" aria-label="Preset"></select>
-<button id="bReset">Reset</button><button id="bSet" class="off">Settings</button><button id="bData" class="off">Load county data</button></div></header>
+<button id="bReset">Reset</button>/*OFFICE*/<button id="bSet" class="off">Settings</button><button id="bData" class="off">Load county data</button>/*/OFFICE*/</div></header>
 <div id="stk" class="sk-stick" hidden><img alt="" id="stkS"><button type="button" id="stkT"></button><button type="button" id="stkM">Menu</button></div>
 <span id="nt" hidden></span>
 <style>

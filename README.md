@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.20, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.21, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -26,7 +26,7 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 - **The sales did not set anyone's value.** Values come from a ratio study, neighborhood by neighborhood.
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
 - **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
-- **Public view** at the top of the page on a computer, or in the menu on a phone, shows what the public would see, including Spanish. A fluent speaker has not checked the Spanish yet.
+- **Public page** at the top of the page on a computer, or in the menu on a phone, opens the separate page the public would use, including Spanish. That page has no link back to this one. A fluent speaker has not checked the Spanish yet.
 
 ## Appeal packets, stipulations, and letters
 
@@ -43,7 +43,7 @@ The menu at the top switches between the **appeal packet**, the **stipulation**,
 What to know:
 
 - **Nothing is sent anywhere.** The petition is read by files in `reader/`, inside the browser. Names, petition numbers, and notes stay in that browser and in the file staff save. The petition's pages are not put in the saved file.
-- **Respond or stipulate** is a suggestion for the office. It never prints. It starts from the middle price of the Assessor's sales, which is rough, so type in your own opinion of market value when you have one. The lines it uses are in Settings.
+- **Respond or stipulate** is a suggestion for the office. It never prints. It starts from the middle price of the Assessor's sales, which is rough, so type in your own opinion of market value when you have one. The lines it uses start empty, because this page and its code are public. Type the office's own in Settings, or load a settings file from someone who has them. Never put them in this repository.
 - **The agreed value on a stipulation is never filled in.** Staff enter it.
 - **Lock the sales** only keeps the sales in a packet from being changed by accident. Keep track of appeals where you do now.
 - **A packet never changes a score, a limit, or a pick.** Corrections in a packet stay in that packet.
@@ -91,9 +91,10 @@ Nothing you type leaves your browser. The page asks other sites for three things
 
        python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip ParcelNumbers.zip
        python3 src/build.py
+       python3 src/build.py public
 
    Use the day the county made the files. The first command prints what it found. Compare its counts with the last update before you build. A big drop means a file or a column has changed.
-4. Run the tests below, look up a few homes you know, and then publish `index.html`. `src/homes.gz` is a working file and does not need to be kept.
+4. Run the tests below, look up a few homes you know, and then publish `index.html` and `public.html`. `src/homes.gz` is a working file and does not need to be kept.
 5. When the valuation year changes, also change **Values are as of January 1** in Settings, and save it for everyone as described under Changing the code.
 6. Each year, when the reval library is updated, set `YEAR` in `src/make_tables.py`, run it with the library file, and read what it prints. When home site prices change, `src/table_matches.json` has to be brought up to date too, because the match goes by price inside each neighborhood. Until then those homes show no table. Then run `tests/check_land.py`. A subset code for each parcel, from PACS, would end that step: add it as a Subset column.
 
@@ -103,6 +104,8 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
 
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html. Build the office view first
+
+Build both every time. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
 To change the starting settings for everyone, save a settings file from the page as `src/house.json` and build again.
 
@@ -131,6 +134,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_sale_types.py  works out which sales count a second way
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
+    python3 tests/check_views.py       checks that the public page has nothing from the office in it
     python3 tests/check_petition.py    checks that a made up petition is read correctly
     node tests/check_units.js          checks how unit counts are read from made up notes
 

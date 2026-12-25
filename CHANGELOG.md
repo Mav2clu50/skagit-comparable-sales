@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.21 (December 25, 2026), two separate pages
+
+- **The public page is its own file.** Before, the public view was a button on the office page. The appeal packets, the petition reader, settings, and the county data loader were hidden there but still inside the page. Now `public.html` is built without them, so there is nothing to find.
+- **The link goes one way.** The office page has a Public page link at the top, and in the menu on a phone. The public page has no link back.
+- **The office's respond or stipulate lines are no longer in the source.** This repository is public. They start empty, and the tool gives no suggestion until someone types them in under Settings or loads a settings file that has them. They stay in that browser. A browser that already saved its settings keeps the lines it had.
+- **The build checks itself.** It takes those lines out of `src/house.json` if they are there, and stops if any office text is left in the public page.
+- No scores, limits, or picks changed.
+
+**What was checked.** `tests/check_views.py` is new: both pages pick the same sales for 150 homes, and the public page ran from search to report in English and Spanish, on a computer and a phone, with no errors. The checks for picks (797 homes), sale types (38,804 sales), appeal packets (132), and petitions all passed again.
+
+**Learned.** Hiding a button does not take the feature out of a web page. Anything in the file can be read by anyone who has the address.
+
 ## 0.20 (December 24, 2026), PACS sale types, a street map, and choosing your own sales
 
 **Which sales count**
@@ -25,7 +37,7 @@
 
 **Needs appraiser judgment**
 
-- The page says this instead of picking a side when a case is in between: a stipulation between 92% and 100%, near a line, or where two lines disagree; a packet rating within one point of the line where it would change; and a land table that is not settled.
+- The page says this instead of picking a side when a case is in between: a stipulation between the lines, near a line, or where two lines disagree; a packet rating within one point of the line where it would change; and a land table that is not settled.
 
 **Condition and effective age**
 
@@ -46,7 +58,7 @@
 - **A confirmed sale stays confirmed** in every packet. PACS Valid Sales start confirmed. Sales staff confirm by hand are kept in the browser and travel in packet files and the settings file.
 - **The taxpayer's sales go in the grid** beside the Assessor's, marked with their petition letter. When one cannot, the response says why: not found, no sale on record, not a valid sale, more than five years old, a different kind of property, or a full grid.
 - **Stipulations have no sales step.**
-- **Respond or stipulate.** The petition step suggests what to do from the Assessor's lines, which are in Settings: offer when over 100% of market, never below 92%, and accept when the taxpayer asks for 90% or more. It is for the office only and never prints.
+- **Respond or stipulate.** The petition step suggests what to do from the Assessor's lines, which are in Settings. It is for the office only and never prints.
 - **Mark as mailed is now Lock the sales,** because a lock is all it ever was. It does not send, file, or track anything.
 
 **Public view**
