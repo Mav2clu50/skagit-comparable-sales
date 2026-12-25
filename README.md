@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** version 0.17, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** version 0.18, in staff testing. It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## What testers should know
 
@@ -68,7 +68,7 @@ Nothing you type leaves your browser. The one request outside this site is a hou
 
 ## Updating the data
 
-1. Download the new assessor files and parcel map from the county.
+1. Download the new assessor files and both map files from the county: Assessor Tax Parcels (lot shapes) and Assessor Parcel Numbers (a spot for each account, which places condos and manufactured homes that have no lot of their own).
 2. Open the page, choose **Load county data**, and pick the files. That updates your own view.
 3. To update it for everyone, the files are packed into the page again. The steps are in `src/pack.js` and `src/io.js`.
 
