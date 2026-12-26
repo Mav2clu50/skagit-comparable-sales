@@ -59,5 +59,7 @@ with sync_playwright() as p:
     o.select_option("#shade", "+"); o.click("[data-d=all]"); o.click("[data-d=ok]"); a = o.evaluate(K); ok("Start everything over puts the standard back", a[0] != .07 and "date" in a[2] and "bd" not in a[2])
     for f in ("public.html", "index.html"):
         m = page(f, 390, 844); m.evaluate("() => { __app.pick('P26520'); document.getElementById('nMap').click(); }"); m.wait_for_timeout(300); m.select_option("#shade", "lot"); m.wait_for_timeout(300); ok(f"Color by works on a phone, {f}", m.locator("#key").is_visible() and m.evaluate("() => document.documentElement.scrollWidth <= innerWidth") and not m.errs)
+    m = page("public.html", 390, 844); m.evaluate("() => { __app.pick('P26520'); document.getElementById('nMap').click(); }"); m.wait_for_timeout(300); m.select_option("#shade", "lot"); m.wait_for_timeout(300); m.click("#zh"); m.wait_for_timeout(500)
+    r = m.evaluate("() => { const A = __app, k = document.getElementById('key').getBoundingClientRect(), b = document.getElementById('mapbox').getBoundingClientRect(); return A.chosen().map(r => b.top + b.height / 2 - (r.c.y - A.V.y) * A.V.s).filter(y => y > k.top - 10 || y < b.top + 40).length; }"); ok("on a phone, Show everything keeps the sales clear of the color key", r == 0, f"{r} covered")
     ok("no errors", not u.errs and not o.errs, "; ".join(u.errs + o.errs)[:200]); b.close()
 print("PASS" if not bad else f"{len(bad)} failed"); sys.exit(bool(bad))

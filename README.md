@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** public page 0.25 and office page 0.25, both in testing. Each page has its own number and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** public page 0.25.1 and office page 0.25.1, both in testing. Each page has its own number and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 

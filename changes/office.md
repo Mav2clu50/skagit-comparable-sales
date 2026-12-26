@@ -2,6 +2,11 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.25.1 (December 25, 2026), map colors over the street map
+
+- Colors over the street map now match the color key. The background was dulling them.
+- On a phone, the map credit moved to the bottom corner, out from under the Color by box, and **Show everything** keeps the numbered sales above the color key.
+
 ## 0.25 (December 25, 2026), map colors staff can edit
 
 Requested by Danny Hagen. The sales picked for each home did not change.
