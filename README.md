@@ -108,7 +108,7 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html. Build the office view first
 
-Build both every time. What only the public page does, the wider search, the link for each home, and the one page report, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
+Build both every time. What only the public page does, the wider search and the link for each home, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
 To change the starting settings for everyone, save a settings file from the office page and build again. Name it `src/house.json` for the office page or `src/house-public.json` for the public page. One never changes the other.
 
@@ -118,7 +118,8 @@ To change the starting settings for everyone, save a settings file from the offi
 | `settings-public.js`, `settings-office.js` | Every standard setting, one file for each page |
 | `engine.js` | The limits, the score, and the top five. Both pages use it |
 | `mapcolor.js` | The Color by box: which facts, the clean numbers a range may start at, the colors, and the office page's editor |
-| `wider.js` | The wider search, home links, and one page report of the public page |
+| `wider.js` | The wider search and home links of the public page |
+| `report.js` | The printed reports: one page, full, work sheet, and handout |
 | `io.js` | Reads the county's files and Excel exports. Column names it knows are in `ALIAS` |
 | `pack.js`, `pack_data.py` | Pack the homes into the page |
 | `landtables.js` | Land tables, view levels, banks, and this year's modifiers. Made by `make_tables.py`, so do not edit it by hand |
@@ -126,7 +127,7 @@ To change the starting settings for everyone, save a settings file from the offi
 | `landvalue.js` | Finds each home's table and view, and explains how its land value was built |
 | `county.js` | The PACS sale types |
 | `find.js` | Search |
-| `app.js` | The screens, the map, settings, and the report |
+| `app.js` | The screens, the map, and settings |
 | `packet.js`, `petition.js` | Appeal packets, stipulations, letters, and reading petitions |
 | `es.js`, `i18n.js` | Spanish |
 | `base.js`, `sample.js` | The map behind the parcels, and made up sample homes |
@@ -151,7 +152,8 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
     python3 tests/check_views.py       checks that the public page has nothing from the office in it
-    python3 tests/check_wider.py       checks the public page's wider search, home links, and one page report
+    python3 tests/check_wider.py       checks the public page's wider search and home links
+    python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 5 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
     node tests/check_units.js          checks how unit counts are read from made up notes
 

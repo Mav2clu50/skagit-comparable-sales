@@ -2,6 +2,20 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.26 (December 25, 2026), a work sheet and a handout
+
+Requested by Danny Hagen. The sales picked for each home did not change. The report used to be a near copy of the public one.
+
+- **Work sheet, for staff.** Page one has each sale's price bar, similarity, and what is better and worse. Page two shows whether the sales surround this home, fact by fact, every fact side by side, and the next five sales with what held each one back.
+- **Handout, for the property owner.** One page with the sales staff picked, numbered from the highest price to the lowest. The search page keeps its own order.
+- **Photos of each home, on by default,** with a switch that turns them off. The choice is remembered on that device. They come from the county website. A saved report file links to them, so it needs the internet to show them. A PDF keeps them.
+- **Maps are cleaner.** Town names stay clear of this home and the numbered sales, and only sales in the report show.
+- **No more old transfers.** A home's own sale from decades ago no longer prints at the top.
+- **More than five sales go on to another sheet** instead of shrinking the type.
+- Quality and condition are always named when they differ, even where a setting gives them no weight. In Concrete and Darrington condition has no weight in the direction, so a sale can be in worse condition and still say "More desirable." The setting did not change.
+
+**Learned.** The county's photo server shows its photos to any page but does not let a page copy them, so the report cannot hold small copies. Each photo is drawn small just before printing instead, which took a test PDF with full size photos from 10 MB to under 2 MB. If Central Services turns on sharing for that folder (a CORS header), saved report files could hold the photos too.
+
 ## 0.25.1 (December 25, 2026), map colors over the street map
 
 - Colors over the street map now match the color key. The background was dulling them.

@@ -85,7 +85,7 @@ Anything missing is left out of the score, and the page says so for the main one
 | Seal | `src/seal.png`, a square PNG, 150 by 150 |
 | Colors | The settings at the top of `src/skagit-tool-style.css` |
 | Phone number | Search for `416-1780` in `src/app.js` and `src/es.js` |
-| House photos | `photoURL` in `src/app.js`. If your county has none online, make `hasPic` always return `false` |
+| House photos | `photoURL` in `src/app.js`. If your county has none online, make `hasPic` there and `canPic` in `src/report.js` always return `false` |
 | Links to the county's property page | Search for `search/Property` in `src/app.js` |
 | Where to download the county's files | `openData` in `src/app.js` |
 | Areas and inspection cycles | `CYCLES` and `CYR` in `src/engine.js`, `cycles` in `src/settings-office.js` and `src/settings-public.js`, and `regOf` in `src/io.js`. An area that is not listed simply uses the countywide rules, so you can empty these at first. The list of six in Settings is in `openSet` in `src/app.js` |

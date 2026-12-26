@@ -2,6 +2,20 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.26 (December 25, 2026), new reports
+
+Requested by Danny Hagen. The sales picked for each home did not change.
+
+- **Both reports print on upright letter paper,** with larger type and much less text.
+- **One page report.** Each sale has a price bar, how it compares, and two short lines: what is better and what is worse. The table of facts moved to the full report.
+- **Photos of each home, on by default,** with a switch that turns them off. The choice is remembered on that device. They come from the county website. A saved report file links to them, so it needs the internet to show them. A PDF keeps them.
+- **Full report is two pages, down from four.** Page one is the one page report. Page two has every fact, how the sales were picked, and what the words mean.
+- **Maps are cleaner.** Town names stay clear of this home and the numbered sales, and only sales in the report show.
+- **No more old transfers.** A home's own sale from decades ago no longer prints at the top.
+- **More than five sales go on to another sheet** instead of shrinking the type.
+- **"Older sale" is only said of older sales.** A sale after the usual dates now says "later sale." It used to say older.
+- Quality and condition are always named when they differ, even where a setting gives them no weight.
+
 ## 0.25.1 (December 25, 2026), map colors over the street map
 
 - Colors over the street map now match the color key. The background was dulling them.
