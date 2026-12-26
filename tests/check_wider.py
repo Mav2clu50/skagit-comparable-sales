@@ -1,4 +1,4 @@
-"""Checks the wider search, home links, and one page report on the public page.
+"""Checks the wider search and home links on the public page. The reports have their own check, check_report.py.
 
     python3 src/build.py && python3 src/build.py public
     python3 tests/check_wider.py
@@ -14,7 +14,7 @@ READY = "() => window.__app && __app.S.D.parcels.length > 5000"
 COVER = """n => { const A = __app, S = A.S, P = S.D.parcels.filter(p => p.av > 0), G = {}, o = {}; for (const p of P) { const k = p.use + (p.sf > 0 ? ', home' : ', no home'); (G[k] = G[k] || []).push(p); }
   let z = 7; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647, W0 = Date.UTC(2025, 3, 1), W1 = Date.UTC(2026, 8, 30), five = Date.now() - 5 * 365.25 * 864e5;
   for (const [k, L] of Object.entries(G)) { const r = o[k] = {all: L.length, n: 0, five: 0, some: 0, call: 0, bad: []}; for (let i = 0; i < Math.min(n, L.length); i++) { const p = L[Math.floor(rnd() * L.length)]; A.pick(p.id, false); const c = A.chosen(), x = S.sx; r.n++; if (A.noCmp(p)) { r.call++; if (c.some(q => !q.own)) r.bad.push(p.id + ' has sales'); continue; } if (c.length === 5) r.five++; if (c.length) r.some++;
-    for (const q of c) { if (q.own) continue; if (((q.c.tsf || q.c.sf) > 0) !== ((p.tsf || p.sf) > 0) && !q.c.pk) r.bad.push(p.id + ' land and home'); if (!q.c.sale.ok || q.c.sale.t < five) r.bad.push(p.id + ' sale'); const old = q.c.sale.t < W0 || q.c.sale.t > W1; if (old && !/older sale/.test(A.sxNote(q.c))) r.bad.push(p.id + ' old sale not marked'); const farm = /^Open space/.test(p.use) && /^(Single family|Manufactured home)$/.test(q.c.use); /* a farm home and a home on its own land are the same kind since 0.24 */ if (q.c.use !== p.use && !farm && p.sf > 0 && !/another kind/.test(A.sxNote(q.c))) r.bad.push(p.id + ' kind not marked'); if (p.wf !== 1 && q.c.wf === 1) r.bad.push(p.id + ' water'); }
+    for (const q of c) { if (q.own) continue; if (((q.c.tsf || q.c.sf) > 0) !== ((p.tsf || p.sf) > 0) && !q.c.pk) r.bad.push(p.id + ' land and home'); if (!q.c.sale.ok || q.c.sale.t < five) r.bad.push(p.id + ' sale'); const off = q.c.sale.t < W0 ? 'older sale' : q.c.sale.t > W1 ? 'later sale' : ''; if (off && !A.sxNote(q.c).includes(off)) r.bad.push(p.id + ' ' + off + ' not marked'); const farm = /^Open space/.test(p.use) && /^(Single family|Manufactured home)$/.test(q.c.use); /* a farm home and a home on its own land are the same kind since 0.24 */ if (q.c.use !== p.use && !farm && p.sf > 0 && !/another kind/.test(A.sxNote(q.c))) r.bad.push(p.id + ' kind not marked'); if (p.wf !== 1 && q.c.wf === 1) r.bad.push(p.id + ' water'); }
     const v = c.map(q => q.c.sale.price); if (v.some((y, j) => j && y > v[j - 1])) r.bad.push(p.id + ' order'); } }
   return o; }"""
 with sync_playwright() as p:
@@ -47,13 +47,6 @@ with sync_playwright() as p:
     k.evaluate("() => __app.tour()"); k.wait_for_timeout(300); z = []
     for _ in range(5): z.append(k.evaluate("() => { const r = document.querySelector('#tour .sp0').getBoundingClientRect(); return r.width > 20 && r.height > 20; }")); k.locator('#tour [data-t="n"]').click(); k.wait_for_timeout(200)
     ok("every step of the tour points at something", all(z), str(z))
-    # one page means one page
-    over = []; T = page()
-    for i in (pid, "P34117", "P25165", "P59606"):
-        for ten in (0, 1):
-            T.evaluate("([i, ten]) => { __app.pick(i, false); if (ten) __app.moreL().slice(0, 10 - __app.chosen().length).forEach(r => __app.tog(r.c.id)); }", [i, ten])
-            for l in ("en", "es"):
-                T.evaluate("l => __app.setLang(l)", l); h = T.evaluate("() => __app.repES(__app.repOne())"); q = b.new_page(); q.set_content(h); q.wait_for_timeout(100); pdf = q.pdf(prefer_css_page_size=True); q.close(); c = len(re.findall(rb"/Type\s*/Page[^s]", pdf)); c == 1 or over.append(f"{i} {l} {ten} {c}")
-    ok("the one page report fits one page", not over, ", ".join(over)); ok("no errors", not (g.errs + k.errs + T.errs), "; ".join(g.errs + k.errs + T.errs)[:200])
+    ok("no errors", not (g.errs + k.errs), "; ".join(g.errs + k.errs)[:200])
     b.close()
 sys.exit(f"{len(bad)} failed" if bad else 0)

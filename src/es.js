@@ -258,7 +258,6 @@ Current use sale|Venta con uso actual del terreno
 The land was in a farm, open space, or timber program when it sold.|El terreno estaba en un programa agrícola, de espacio abierto o forestal cuando se vendió.
 This tool compares homes and residential land, and our records show this property as something else.|Esta herramienta compara casas y terrenos residenciales, y nuestros registros muestran esta propiedad como otra cosa.
 Few properties like this one have sold lately, so this list goes back to January {#}.|Pocas propiedades como esta se han vendido últimamente, así que esta lista llega hasta enero de $1.
-{#} of {#} sold while the land was in a farm, open space, or timber program.|$1 de $2 se vendieron mientras el terreno estaba en un programa agrícola, de espacio abierto o forestal.
 Those sales are used only because few farm homes have sold.|Esas ventas se usan solo porque se han vendido pocas casas en terreno agrícola.
 Homes on farm land and homes on their own land.|Casas en terreno agrícola y casas en su propio terreno.
 Lower|Menor
@@ -842,6 +841,61 @@ miles|millas
 feet|pies
 year|año
 date|fecha
+1 sale|1 venta
+What each home sold for|Precio de venta de cada casa
+Note|Nota
+Worse|Peor
+Nothing that stands out|Nada que se destaque
+less than a month before January 1|menos de un mes antes del 1 de enero
+less than a month after January 1|menos de un mes después del 1 de enero
+It comes from a yearly study of many sales.|Su valor sale de un estudio anual de muchas ventas.
+We try to show one price above and one below the assessed value.|Tratamos de mostrar un precio por encima y uno por debajo del valor tasado.
+We try to show one price above and one below the full value.|Tratamos de mostrar un precio por encima y uno por debajo del valor completo.
+Bold means different from this home|En negrita, lo que es diferente de esta casa
+Most of these homes have less land.|La mayoría de estas casas tiene menos terreno.
+Most of these homes have more land.|La mayoría de estas casas tiene más terreno.
+Full value is used for farm, open space, or timber land.|Se usa el valor completo para terrenos agrícolas, de espacio abierto o forestales.
+Some of these are not valid sales.|Algunas de estas no son ventas válidas.
+No photo|Sin foto
+Photos|Fotos
+On|Sí
+Off|No
+Short report|Informe corto
+Getting the photos ready|Preparando las fotos
+This home, its sales, and what is better and worse about each one.|Esta casa, sus ventas y lo que es mejor y peor de cada una.
+The one page report, then every detail and what the words mean.|El informe de una página, y luego todos los detalles y lo que significan las palabras.
+It prints on letter paper.|Se imprime en papel tamaño carta.
+under 0.1 miles|menos de 0.1 millas
+What each property sold for|Precio de venta de cada propiedad
+This property's assessed value|Valor tasado de esta propiedad
+This property's full value|Valor completo de esta propiedad
+Photos may not show recent changes.|Es posible que las fotos no muestren cambios recientes.
+Disagree with your value, or have a question about an exemption?|¿No está de acuerdo con su valor o tiene una pregunta sobre una exención?
+Call us, or visit|Llámenos o visite
+No assessed value on file for this home.|No hay un valor tasado registrado para esta casa.
+No assessed value on file for this property.|No hay un valor tasado registrado para esta propiedad.
+Call us and we can explain why.|Llámenos y le explicaremos por qué.
+The assessed value is below every sale here.|El valor tasado es menor que todas estas ventas.
+The full value is below every sale here.|El valor completo es menor que todas estas ventas.
+The assessed value is above this sale. There can be good reasons, and we are glad to look at it with you.|El valor tasado es mayor que esta venta. Puede haber buenas razones, y con gusto lo revisamos con usted.
+The full value is above this sale. There can be good reasons, and we are glad to look at it with you.|El valor completo es mayor que esta venta. Puede haber buenas razones, y con gusto lo revisamos con usted.
+The assessed value is below this sale.|El valor tasado es menor que esta venta.
+The full value is below this sale.|El valor completo es menor que esta venta.
+Most of these properties have less land.|La mayoría de estas propiedades tiene menos terreno.
+Most of these properties have more land.|La mayoría de estas propiedades tiene más terreno.
+Both homes have less land.|Las dos casas tienen menos terreno.
+Both homes have more land.|Las dos casas tienen más terreno.
+Both properties have less land.|Las dos propiedades tienen menos terreno.
+Both properties have more land.|Las dos propiedades tienen más terreno.
+That home has less land.|Esa casa tiene menos terreno.
+That home has more land.|Esa casa tiene más terreno.
+That property has less land.|Esa propiedad tiene menos terreno.
+That property has more land.|Esa propiedad tiene más terreno.
+Bold means different from this property|En negrita, lo que es diferente de esta propiedad
+We looked for the sales most like this property.|Buscamos las ventas más parecidas a esta propiedad.
+The same for every property here:|Igual en todas estas propiedades:
+Report language|Idioma del informe
+prints it in English or Spanish. Turn|lo imprime en inglés o en español. Apague
 `.trim().split("\n").map(l=>{ const i=l.indexOf("|"); return [l.slice(0,i),l.slice(i+1)]; }));
 `
 Prototype with real Skagit homes as of {#}.|Prototipo con casas reales de Skagit al $1.
@@ -1177,15 +1231,16 @@ These are the most similar sales.|Estas son las ventas más parecidas.
 We try to include one above and one below the assessed value, so you see both sides.|Tratamos de incluir una por encima y una por debajo del valor tasado, para que vea ambos lados.
 We try to include one above and one below the full value, so you see both sides.|Tratamos de incluir una por encima y una por debajo del valor completo, para que vea ambos lados.
 Nothing close to this has sold lately, so we looked further.|No se ha vendido nada muy parecido últimamente, así que buscamos más allá.
-These sales are older or less alike.|Estas ventas son más antiguas o menos parecidas.
+These sales are from other dates or less alike.|Estas ventas son de otras fechas o menos parecidas.
 They are a starting point, not a close match.|Son un punto de partida, no una comparación cercana.
 {#} of these is a close match.|$1 de estas es muy parecida.
 {#} of these are close matches.|$1 de estas son muy parecidas.
-We looked further to fill the list, so the rest are older or less alike.|Buscamos más allá para completar la lista, así que las demás son más antiguas o menos parecidas.
+We looked further to fill the list, so the rest are from other dates or less alike.|Buscamos más allá para completar la lista, así que las demás son de otras fechas o menos parecidas.
 This sale was {#}.|Esta venta fue de $1.
 Wider search|Búsqueda más amplia
 Wider search: {*}|Búsqueda más amplia: $1
 older sale|venta más antigua
+later sale|venta posterior
 another kind of property|otro tipo de propiedad
 not on the water|no está frente al agua
 less alike|menos parecida
@@ -1212,9 +1267,7 @@ Copy this address to come back to this home, or to send it to someone.|Copie est
 Which report|Qué informe
 One page|Una página
 Full report|Informe completo
-One page with this home, its sales, a map, and the main facts.|Una página con esta casa, sus ventas, un mapa y los datos principales.
 Every detail for these homes, with a map and what the words mean.|Todos los detalles de estas casas, con un mapa y lo que significan las palabras.
-About four pages.|Unas cuatro páginas.
 Bedrooms and baths|Habitaciones y baños
 Sales are listed from the highest price to the lowest.|Las ventas van del precio más alto al más bajo.
 The search goes back up to five years first, because an older sale of a similar home tells you more than a recent sale of a different one.|La búsqueda primero va hasta cinco años atrás, porque una venta más antigua de una casa parecida dice más que una venta reciente de una casa diferente.
@@ -1235,7 +1288,8 @@ Those sales say|Esas ventas dicen
 and why. They are a starting point, not a close match. If it matters to you, call us.|y por qué. Son un punto de partida, no una comparación cercana. Si es importante para usted, llámenos.
 Save my place or send it to someone|Guardar mi lugar o enviárselo a alguien
 under the search box. The link opens the same home with the same sales. It holds only parcel numbers and dates.|debajo del cuadro de búsqueda. El enlace abre la misma casa con las mismas ventas. Solo contiene números de parcela y fechas.
-. The one page report has the prices, a map, and the main facts. The full report adds every detail and what the words mean.|. El informe de una página tiene los precios, un mapa y los datos principales. El informe completo agrega todos los detalles y lo que significan las palabras.
+. The one page report has a photo of each home, a map, the prices, and what is better and worse about each sale. The full report adds every detail and what the words mean.|. El informe de una página tiene una foto de cada casa, un mapa, los precios y lo que es mejor y peor de cada venta. El informe completo agrega todos los detalles y lo que significan las palabras.
+off to leave the pictures out.|para dejar fuera las fotos.
 Anything lower is a weak match, and shows only in a wider search.|Una más baja es una comparación débil y solo aparece en una búsqueda más amplia.
 is somewhat similar. Anything lower is a weak match, and shows only in a wider search.|es algo parecida. Una más baja es una comparación débil y solo aparece en una búsqueda más amplia.
 These sales did not set your value. It comes from a yearly study of many sales, neighborhood by neighborhood.|Estas ventas no fijaron su valor. Su valor sale de un estudio anual de muchas ventas, vecindario por vecindario.
@@ -1250,4 +1304,22 @@ Under {#} acre|Menos de $1 acre
 to|a
 The ranges fit the homes on the map, and change when you move it.|Los rangos se ajustan a las casas que muestra el mapa y cambian cuando lo mueve.
 Sale price and sale date color every open market sale in the dates you picked.|El precio y la fecha de venta colorean todas las ventas del mercado abierto en las fechas que eligió.
+{#} of {#} sold while the land was in a farm, open space, or timber program.|$1 de $2 se vendieron mientras el terreno estaba en un programa agrícola, de espacio abierto o forestal.
+{#} sales|$1 ventas
+{#} larger home|casa $1 más grande
+{#} smaller home|casa $1 más pequeña
+{#} month before January 1|$1 mes antes del 1 de enero
+{#} month after January 1|$1 mes después del 1 de enero
+{#} months before January 1|$1 meses antes del 1 de enero
+{#} months after January 1|$1 meses después del 1 de enero
+{#} year before January 1|$1 año antes del 1 de enero
+{#} year after January 1|$1 año después del 1 de enero
+{#} years before January 1|$1 años antes del 1 de enero
+{#} years after January 1|$1 años después del 1 de enero
+{#} miles|$1 millas
+{#} of these {#} sold for more than the assessed value.|$1 de estas $2 se vendieron por más que el valor tasado.
+{#} of these {#} sold for more than the full value.|$1 de estas $2 se vendieron por más que el valor completo.
+Photo of {*}|Foto de $1
+Assessed value, January 1, {#}|Valor tasado al 1 de enero de $1
+Full value, January 1, {#}|Valor completo al 1 de enero de $1
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });
