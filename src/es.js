@@ -1241,4 +1241,13 @@ is somewhat similar. Anything lower is a weak match, and shows only in a wider s
 These sales did not set your value. It comes from a yearly study of many sales, neighborhood by neighborhood.|Estas ventas no fijaron su valor. Su valor sale de un estudio anual de muchas ventas, vecindario por vecindario.
 The results are not an appraisal or an official determination; the county assessor makes the official determination of assessed value.|Los resultados no son un avalúo ni una determinación oficial; el evaluador del condado hace la determinación oficial del valor tasado.
 Prepared {*}|Preparado el $1
+Ranges fit what is on the map|Los rangos se ajustan a lo que muestra el mapa
+All about the same|Todas más o menos iguales
+Before {#}|Antes de $1
+Under {#} acre|Menos de $1 acre
+{#} acre or larger|$1 acre o más
+{#} acres or larger|$1 acres o más
+to|a
+The ranges fit the homes on the map, and change when you move it.|Los rangos se ajustan a las casas que muestra el mapa y cambian cuando lo mueve.
+Sale price and sale date color every open market sale in the dates you picked.|El precio y la fecha de venta colorean todas las ventas del mercado abierto en las fechas que eligió.
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });

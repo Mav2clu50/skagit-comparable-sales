@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** public page 0.24 and office page 0.24, both in testing. Each page has its own number and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** public page 0.25 and office page 0.25, both in testing. Each page has its own number and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -117,6 +117,7 @@ To change the starting settings for everyone, save a settings file from the offi
 | `versions.json` | The version number of each page |
 | `settings-public.js`, `settings-office.js` | Every standard setting, one file for each page |
 | `engine.js` | The limits, the score, and the top five. Both pages use it |
+| `mapcolor.js` | The Color by box: which facts, the clean numbers a range may start at, the colors, and the office page's editor |
 | `wider.js` | The wider search, home links, and one page report of the public page |
 | `io.js` | Reads the county's files and Excel exports. Column names it knows are in `ALIAS` |
 | `pack.js`, `pack_data.py` | Pack the homes into the page |
@@ -143,6 +144,7 @@ The pages share their data, matching rules, and look, so a fix is made once. Eac
 Run these after a change. They need `pip install playwright` and `playwright install chromium`, plus what each file lists at its top.
 
     python3 tests/check_split.py       checks that a change to one page did not change the other
+    python3 tests/check_colors.py      checks the map colors, their ranges, and the office page's editor
     python3 tests/check_picks.py       works out the top five a second way
     python3 tests/check_picks.py 61 pacs   the same, with a made up PACS list
     python3 tests/check_sale_types.py  works out which sales count a second way

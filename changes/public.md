@@ -2,6 +2,17 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.25 (December 25, 2026), better map colors
+
+Requested by Danny Hagen. The sales picked for each home did not change.
+
+- **The ranges fit the homes on the map.** They come from what is on the screen, rounded to clean numbers, so acreage breaks at 0.12 to 0.3 acres in Mount Vernon and at 10 to 80 acres across the whole county. They change only after the map stops, and only when the ones in use no longer fit. Before, most were the same everywhere.
+- **Sale price and sale date color every open market sale** in the dates chosen, with a small square on each. Before, only the sales in the list got a color, so the map looked blank.
+- **Living area, year built, quality, and condition color homes only.** Stores and schools used to show as very large homes.
+- **Stronger colors.** Each fact has its own family, and each step is clearly darker than the last. Numbered sales get a ring in their color.
+- **Color shows when zoomed far out,** and quality and condition no longer put nearly half of all homes in one range.
+- **Color by is on the phone map.** Phones did not have it.
+
 ## 0.24 (December 25, 2026), new matching rules shared with the office page
 
 These came with the office page's staff audit fixes, before the two pages were separated. On 1,227 properties, 560 lists changed: a different sale, order, score, or direction. How each rule was tested is in [office.md](office.md).

@@ -50,6 +50,7 @@ for key, f in [("I18N", "i18n.js"), ("ESDICT", "es.js"), ("ENGINE", "engine.js")
 # the public page never gets the land tables or the modifiers. Its homes come with the answers already worked out
 stub = "const LYR=0,LTAB={},LMOD={},LTM={},LTS={},LTV={};\n"
 t = t.replace("/*TABLES*/", (rd("landtables.js") if view == "office" else stub) + rd("landvalue.js") + rd("county.js"))
+t = t.replace("/*MAPCOLOR*/", rd("mapcolor.js"))  # the Color by box, with its editor on the office page
 t = t.replace("/*WIDER*/", rd("wider.js"))  # the wider search, links, and one page report of the public page
 t = t.replace("/*PACKET*/", rd("packet.js") + rd("petition.js") if view == "office" else "")  # appeal packets go inside app.js
 OPEN, SHUT = "/*OFFICE*/", "/*/OFFICE*/"
