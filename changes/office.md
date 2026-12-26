@@ -7,8 +7,19 @@ The office page, `index.html`, has its own version number, change log, and stand
 Requested by Danny Hagen. The sales picked for each home did not change. The report used to be a near copy of the public one.
 
 - **Work sheet, for staff.** Page one has each sale's price bar, similarity, and what is better and worse. Page two shows whether the sales surround this home, fact by fact, every fact side by side, and the next five sales with what held each one back.
-- **Handout, for the property owner.** One page with the sales staff picked, numbered from the highest price to the lowest. The search page keeps its own order.
+- **Handout, for the property owner.** One page with the sales staff picked.
 - **Photos of each home, on by default,** with a switch that turns them off. The choice is remembered on that device. They come from the county website. A saved report file links to them, so it needs the internet to show them. A PDF keeps them.
+- **The handout prints in English or Spanish.** The work sheet is for staff and stays in English.
+- **A sale has the same number on the work sheet and the handout,** from the highest price to the lowest. The search page and Excel still number by similarity.
+- **No range from one or two sales.** The work sheet says there are too few. A crowded work sheet goes to a third page instead of shrinking.
+- **Parcel numbers and full sale dates.** Every sale shows its parcel number beside the address, and the table of facts has the full sale date. The first draft had dropped both.
+- **One plain count under the prices,** such as "4 of these 5 sold for more than the assessed value." When the value is above every sale, the report says so, the way the screen does.
+- **The value has its year,** and a property with no assessed value says so in place of a blank.
+- **"One above and one below" prints only when it is true.**
+- **Prices that run against the rating are noted,** "Sold low for what it offers" or "Sold high for what it offers," as on the screen.
+- **No type under 9 point.** Crowded pages get tighter rows first. Lines with nothing to say are left out.
+- **Photos have descriptions** for people who use a screen reader, and a line says they may not show recent changes.
+- **A saved report fits a phone.** Bare land is called a property, not a home.
 - **Maps are cleaner.** Town names stay clear of this home and the numbered sales, and only sales in the report show.
 - **No more old transfers.** A home's own sale from decades ago no longer prints at the top.
 - **More than five sales go on to another sheet** instead of shrinking the type.

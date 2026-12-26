@@ -865,6 +865,37 @@ Getting the photos ready|Preparando las fotos
 This home, its sales, and what is better and worse about each one.|Esta casa, sus ventas y lo que es mejor y peor de cada una.
 The one page report, then every detail and what the words mean.|El informe de una página, y luego todos los detalles y lo que significan las palabras.
 It prints on letter paper.|Se imprime en papel tamaño carta.
+under 0.1 miles|menos de 0.1 millas
+What each property sold for|Precio de venta de cada propiedad
+This property's assessed value|Valor tasado de esta propiedad
+This property's full value|Valor completo de esta propiedad
+Photos may not show recent changes.|Es posible que las fotos no muestren cambios recientes.
+Disagree with your value, or have a question about an exemption?|¿No está de acuerdo con su valor o tiene una pregunta sobre una exención?
+Call us, or visit|Llámenos o visite
+No assessed value on file for this home.|No hay un valor tasado registrado para esta casa.
+No assessed value on file for this property.|No hay un valor tasado registrado para esta propiedad.
+Call us and we can explain why.|Llámenos y le explicaremos por qué.
+The assessed value is below every sale here.|El valor tasado es menor que todas estas ventas.
+The full value is below every sale here.|El valor completo es menor que todas estas ventas.
+The assessed value is above this sale. There can be good reasons, and we are glad to look at it with you.|El valor tasado es mayor que esta venta. Puede haber buenas razones, y con gusto lo revisamos con usted.
+The full value is above this sale. There can be good reasons, and we are glad to look at it with you.|El valor completo es mayor que esta venta. Puede haber buenas razones, y con gusto lo revisamos con usted.
+The assessed value is below this sale.|El valor tasado es menor que esta venta.
+The full value is below this sale.|El valor completo es menor que esta venta.
+Most of these properties have less land.|La mayoría de estas propiedades tiene menos terreno.
+Most of these properties have more land.|La mayoría de estas propiedades tiene más terreno.
+Both homes have less land.|Las dos casas tienen menos terreno.
+Both homes have more land.|Las dos casas tienen más terreno.
+Both properties have less land.|Las dos propiedades tienen menos terreno.
+Both properties have more land.|Las dos propiedades tienen más terreno.
+That home has less land.|Esa casa tiene menos terreno.
+That home has more land.|Esa casa tiene más terreno.
+That property has less land.|Esa propiedad tiene menos terreno.
+That property has more land.|Esa propiedad tiene más terreno.
+Bold means different from this property|En negrita, lo que es diferente de esta propiedad
+We looked for the sales most like this property.|Buscamos las ventas más parecidas a esta propiedad.
+The same for every property here:|Igual en todas estas propiedades:
+Report language|Idioma del informe
+prints it in English or Spanish. Turn|lo imprime en inglés o en español. Apague
 `.trim().split("\n").map(l=>{ const i=l.indexOf("|"); return [l.slice(0,i),l.slice(i+1)]; }));
 `
 Prototype with real Skagit homes as of {#}.|Prototipo con casas reales de Skagit al $1.
@@ -1257,7 +1288,7 @@ Those sales say|Esas ventas dicen
 and why. They are a starting point, not a close match. If it matters to you, call us.|y por qué. Son un punto de partida, no una comparación cercana. Si es importante para usted, llámenos.
 Save my place or send it to someone|Guardar mi lugar o enviárselo a alguien
 under the search box. The link opens the same home with the same sales. It holds only parcel numbers and dates.|debajo del cuadro de búsqueda. El enlace abre la misma casa con las mismas ventas. Solo contiene números de parcela y fechas.
-. The one page report has a photo of each home, a map, the prices, and what is better and worse about each sale. The full report adds every detail and what the words mean. Turn|. El informe de una página tiene una foto de cada casa, un mapa, los precios y lo que es mejor y peor de cada venta. El informe completo agrega todos los detalles y lo que significan las palabras. Apague
+. The one page report has a photo of each home, a map, the prices, and what is better and worse about each sale. The full report adds every detail and what the words mean.|. El informe de una página tiene una foto de cada casa, un mapa, los precios y lo que es mejor y peor de cada venta. El informe completo agrega todos los detalles y lo que significan las palabras.
 off to leave the pictures out.|para dejar fuera las fotos.
 Anything lower is a weak match, and shows only in a wider search.|Una más baja es una comparación débil y solo aparece en una búsqueda más amplia.
 is somewhat similar. Anything lower is a weak match, and shows only in a wider search.|es algo parecida. Una más baja es una comparación débil y solo aparece en una búsqueda más amplia.
@@ -1286,4 +1317,9 @@ Sale price and sale date color every open market sale in the dates you picked.|E
 {#} years before January 1|$1 años antes del 1 de enero
 {#} years after January 1|$1 años después del 1 de enero
 {#} miles|$1 millas
+{#} of these {#} sold for more than the assessed value.|$1 de estas $2 se vendieron por más que el valor tasado.
+{#} of these {#} sold for more than the full value.|$1 de estas $2 se vendieron por más que el valor completo.
+Photo of {*}|Foto de $1
+Assessed value, January 1, {#}|Valor tasado al 1 de enero de $1
+Full value, January 1, {#}|Valor completo al 1 de enero de $1
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });

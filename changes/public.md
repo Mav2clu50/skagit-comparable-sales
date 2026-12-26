@@ -10,6 +10,16 @@ Requested by Danny Hagen. The sales picked for each home did not change.
 - **One page report.** Each sale has a price bar, how it compares, and two short lines: what is better and what is worse. The table of facts moved to the full report.
 - **Photos of each home, on by default,** with a switch that turns them off. The choice is remembered on that device. They come from the county website. A saved report file links to them, so it needs the internet to show them. A PDF keeps them.
 - **Full report is two pages, down from four.** Page one is the one page report. Page two has every fact, how the sales were picked, and what the words mean.
+- **Report language.** English or Español, chosen in the report panel, whatever the page is in.
+- **Next steps for owners:** who to call and where to go to disagree with a value or ask about an exemption.
+- **Parcel numbers and full sale dates.** Every sale shows its parcel number beside the address, and the table of facts has the full sale date. The first draft had dropped both.
+- **One plain count under the prices,** such as "4 of these 5 sold for more than the assessed value." When the value is above every sale, the report says so, the way the screen does.
+- **The value has its year,** and a property with no assessed value says so in place of a blank.
+- **"One above and one below" prints only when it is true.**
+- **Prices that run against the rating are noted,** "Sold low for what it offers" or "Sold high for what it offers," as on the screen.
+- **No type under 9 point.** Crowded pages get tighter rows first. Lines with nothing to say are left out.
+- **Photos have descriptions** for people who use a screen reader, and a line says they may not show recent changes.
+- **A saved report fits a phone.** Bare land is called a property, not a home.
 - **Maps are cleaner.** Town names stay clear of this home and the numbered sales, and only sales in the report show.
 - **No more old transfers.** A home's own sale from decades ago no longer prints at the top.
 - **More than five sales go on to another sheet** instead of shrinking the type.

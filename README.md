@@ -153,7 +153,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
     python3 tests/check_views.py       checks that the public page has nothing from the office in it
     python3 tests/check_wider.py       checks the public page's wider search and home links
-    python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 5 minutes
+    python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
     node tests/check_units.js          checks how unit counts are read from made up notes
 
