@@ -29,15 +29,15 @@ Requested by Danny Hagen, after ten appeals filed this year were run through the
 
 **When a home is opened**
 
-- **Sales like this one** sums up the whole group before the top five: how many are very similar, similar, and somewhat similar, and how many are more, about as, and less desirable, each with its average price, median price, and average price per square foot.
+- **Sales like this one** sums up the whole group before the top five: how many are very similar, similar, and somewhat similar, and how many are more, about as, and less desirable, each with its average and median price.
 - **Press a number to see those sales** in the list and on the map.
-- **More about these sales** has the price range, where the assessed value falls, price per square foot beside the assessed value, the same neighborhood, the median size and year built, distance, sale dates, and the median ratio with the COD once there are ten sales.
+- **More about these sales** has the price range, where the assessed value falls among the prices, the same neighborhood, the median size and year built, distance, and sale dates. It has no price per square foot and no assessed values of the sales, the same as the grids.
 - The group is every sale inside the limits, dates, and filters that scores 60 or more. With Distance on Closest first it covers the whole county, so it is larger than the All button, which stops at the area the top sales came from. The home's own sale is left out. Prices are as paid.
 - It can be hidden, and the page remembers.
 
 **Draw an area**
 
-- **A drawn area now gives its own statistics,** with or without a home picked: average and median price, range, price per square foot, median ratio, COD, PRD, and PRB, the number of properties, median and total assessed value, and the share that sold. A table breaks the sales down by neighborhood and by when they sold.
+- **A drawn area now gives its own statistics,** with or without a home picked: average and median price, range, median ratio, COD, PRD, and PRB, the number of properties, median and total assessed value, and the share that sold. A table breaks the sales down by neighborhood and by when they sold.
 - **One kind of property at a time,** so a commercial sale does not swamp the average. It starts with the kind of the home picked, or the kind with the most sales, and a box switches it.
 - COD and PRD need ten sales. PRB needs twenty and comes with a 95% range from HC3 standard errors. Ratios are this year's assessed value over the price as paid, with no change for time, so this is a quick look and not a ratio study. When PACS sale types cannot be reached, the price screen in Settings has already dropped the farthest ratios, which makes a COD look better than it is.
 

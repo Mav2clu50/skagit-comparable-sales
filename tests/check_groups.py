@@ -33,15 +33,10 @@ with sync_playwright() as p:
         ld=lambda x:'Not enough recorded' if not can(x[1]) else {1:'More desirable',0:'About as desirable',-1:'Less desirable'}[lean(s,x[1])[1]]
         for name in ('Very similar','Similar','Somewhat similar','More desirable','About as desirable','Less desirable','Not enough recorded','All of them'):
             L=[x[1] for x in T if name=='All of them' or name in (lv(x),ld(x))]; v=[c['sale']['price'] for c in L]; w=[str(len(L))]+([money(half(sum(v)/len(v)/100)*100),money(half(statistics.median(v)/100)*100)] if v else ['',''])
-            if total(s): q=[c['sale']['price']/total(c) for c in L if total(c)]; w.append(money(half(sum(q)/len(q))) if q else '')
             if not (name=='Not enough recorded' and not L and name not in page) and page.get(name)!=w: bad.append((s['id'],s['use'],name,page.get(name),w))
         F=dict(facts); v=[x[1]['sale']['price'] for x in T]
         if len(v)>1 and F['Prices']!=f'{money(min(v))} to {money(max(v))}': bad.append((s['id'],'Prices',F['Prices']))
         if s['use']!=FARM and F['Assessed value']!=f"Higher than {sum(x<s['av'] for x in v):,} of the {len(v):,} {'sale' if len(v)==1 else 'sales'}": bad.append((s['id'],F['Assessed value']))
-        q=[x[1]['av']/x[1]['sale']['price'] for x in T if x[1].get('av') and x[1]['use']!=FARM]
-        if len(q)>1:
-            m=statistics.median(q); w=f'Median {half(m*100)}%'+(f', COD {100*sum(abs(a-m) for a in q)/len(q)/m:.1f}' if len(q)>=10 else '')
-            if F.get('Assessed value to sale price')!=w: bad.append((s['id'],'ratio',F.get('Assessed value to sale price'),w))
     # pressing a number shows exactly that many sales
     n=0
     for i in range(0,len(r['O']),max(1,len(r['O'])//25)):
