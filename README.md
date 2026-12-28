@@ -148,6 +148,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_split.py       checks that a change to one page did not change the other
     python3 tests/check_colors.py      checks the map colors, their ranges, and the office page's editor
     python3 tests/check_picks.py       works out the top five a second way
+    python3 tests/check_groups.py      works out the office page's sales summary a second way
     python3 tests/check_picks.py 61 pacs   the same, with a made up PACS list
     python3 tests/check_sale_types.py  works out which sales count a second way
     python3 tests/check_land_note.py   checks that the note about land is true
