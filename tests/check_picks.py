@@ -11,7 +11,7 @@ import math,datetime,random,zipfile,io,json,os
 from collections import defaultdict
 from shapely.geometry import Polygon,Point
 from playwright.sync_api import sync_playwright
-W=dict(size=26,location=20,quality=12,age=10,condition=8,style=8,lot=6,date=6,view=12);MI=5280;DAY=864e5
+W=dict(size=26,distance=14,location=6,quality=12,age=10,condition=8,style=8,lot=6,date=6,view=12);MI=5280;DAY=864e5
 cl=lambda v:max(0,min(1,v))
 # what is different in each inspection cycle, typed from the changelog
 CW={3:dict(size=13),4:dict(size=13),5:dict(size=13,quality=17)}
@@ -82,7 +82,8 @@ def sc0(s,c):
     pc=lambda a,b:cl(1-abs(b-a)/a/.35)
     if total(s) and total(c): f['size']=pc(total(s),total(c))
     d=math.hypot(s['x']-c['x'],s['y']-c['y']) if G(s,'x') and G(c,'x') else None
-    f['location']=1-.3*cl((d or 0)/MI) if G(s,'nb') and s['nb']==G(c,'nb') else .6-.4*cl((2*MI if d is None else d)/(5*MI)) if G(s,'reg') and s['reg']==G(c,'reg') else .2-.2*cl((10*MI if d is None else d)/(10*MI))
+    if d is not None: f['distance']=cl(1-math.log(1+d/MI/.25)/math.log(1+10/.25))   # 100 next door, 0 at ten miles, dropping fastest close in
+    f['location']=1 if G(s,'nb') and s['nb']==G(c,'nb') else .6 if G(s,'reg') and s['reg']==G(c,'reg') else .2
     for k,n in(('quality','q'),('condition','cd')):
         if G(s,n) and G(c,n): f[k]=cl(1-.4*abs(s[n]-c[n]))
     ag=lambda p:(p['yb']+p['eyb'])/2 if G(p,'yb') and G(p,'eyb') else G(p,'yb') or G(p,'eyb')

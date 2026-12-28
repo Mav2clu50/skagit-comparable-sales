@@ -53,8 +53,8 @@ with sync_playwright() as p:
     g = page("index.html"); A0 = "() => { __app.pkForget(); for (const p of __app.S.D.parcels) { if (!p.av || !p.sf || p.use !== 'Single family') continue; __app.pick(p.id, false); if (__app.chosen().length === 5) break; } __app.pkStart(); if (MKT) { const k = __app.pk(); k.mkt = String(Math.round(k.subj.av / MKT)); } const r = __app.advise(); return {unset: !!r.unset, do: r.do || ''}; }"
     A = A0.replace("MKT", "0"); r = g.evaluate(A); ok("no suggestion until the office sets its lines", r["unset"] and not r["do"], str(r))
     def setl(vals):
-        g.evaluate("() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); __app.openSet(); }")
-        for k, v in vals.items(): e = g.locator(f"#s-adv_{k}"); e.evaluate("(x, v) => { x.closest('details').open = true; x.value = v; x.dispatchEvent(new Event('input', {bubbles: true})); x.dispatchEvent(new Event('change', {bubbles: true})); }", v)
+        g.evaluate("() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); __app.openSet('adv'); }")
+        for k, v in vals.items(): e = g.locator(f"#s-adv_{k}"); e.evaluate("(x, v) => { x.value = v; x.dispatchEvent(new Event('input', {bubbles: true})); x.dispatchEvent(new Event('change', {bubbles: true})); }", v)
         g.evaluate("() => document.querySelector('#dlg [data-d=ok]').click()"); g.wait_for_timeout(200); return g.evaluate("() => __app.HOUSE().adv")
     # made up numbers, not the office's
     s = setl({"over": "110", "floor": "80", "accept": "70"}); ok("typed lines are saved", s == {"over": 110, "floor": 80, "accept": 70}, str(s))

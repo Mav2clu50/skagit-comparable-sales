@@ -25,13 +25,13 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 - **Land tables are worked out, not given.** Confirm the 3 digit code in PACS before you rely on it. One that is not settled says it needs appraiser judgment.
 - **The sales did not set anyone's value.** Values come from a ratio study, neighborhood by neighborhood.
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
-- **Settings stay in your browser.** To share yours, save a settings file from the last section of Settings and send it to another tester.
+- **Settings stay in your browser.** To share yours, save a settings file from **Copy, load, or start over** in Settings and send it to another tester.
 - **Public page** at the top of the page on a computer, or in the menu on a phone, opens the separate page the public would use, including Spanish. That page has no link back to this one. A fluent speaker has not checked the Spanish yet.
 - **The public page looks further than this one.** When fewer than five close matches have sold, it fills the list with older or less alike sales and marks each one. So a taxpayer may bring in a sale the office page did not pick.
 
 ## Appeal packets, stipulations, and letters
 
-Office view only, in English. Press **Appeal packets** at the top, then **Start from a petition**. Or pick a home first and press **Appeal packet or stipulation**.
+Office view only, in English. Press **Appeal packets** at the top, then **Add an appeal PDF**, or drop the PDF anywhere on the page. Or pick a home first and press **Appeal packet or stipulation**.
 
 1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075 and the county's online petition. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
 2. **Sales.** Start from the tool's picks, with the taxpayer's own sales beside them. A sale confirmed once stays confirmed for every packet. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
@@ -51,12 +51,13 @@ What to know:
 - **Ratings come from the direction strengths.** Within 5 percent is comparable, up to 15 percent is slightly superior or inferior, and past that is superior or inferior. Staff can change any of them.
 - **The send by date** counts back 21 business days from the hearing without legal holidays (RCW 84.48.150, RCW 1.16.050). Staff should check it.
 - Words in [brackets] in a drafted response are questions for staff. The packet stays a draft until they are gone.
+- **Scanned appeals work.** Typed forms, the Notice of Value, county printouts, an agent's list of sales, and appraisals read well. Handwriting mostly does not, and is left blank for staff.
 - Reading a petition works from the web address, not from a copy of the page opened from a folder.
 
 ## How the top five are picked
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront. Property with no living area on record is compared only with other property that has none, and a home site can match any other home site.
-2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), location, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
+2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), distance, neighborhood, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Distance scores 100 next door, 57 at one mile, and 0 at ten. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
 3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. On the office page they also try to include one more desirable and one less desirable home. The public page does not, so it stays with the most similar sales. An appeal packet leaves out the first half of that, because its conclusion says where the value falls among the sales. **Settings, Appeal packets** turns it back on.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price. The page lists what is better and what is not as good, both, for every sale.
 
@@ -72,9 +73,9 @@ The look is the Skagit Tool Style, which grows out of the county's levy rate she
 
 ## What is known about accuracy
 
-- Separate code in `tests/check_picks.py` works out the same picks from the written rules. For version 0.24 it matched on 1,817 properties, with and without a list of PACS sale types. `tests/check_sale_types.py` does the same for which sales count, on all 38,804.
+- Separate code in `tests/check_picks.py` works out the same picks from the written rules. For version 0.27 it matched on 1,120 properties. `tests/check_sale_types.py` does the same for which sales count, on all 38,804.
 - Separate code in `tests/check_packet.py` checks every number and claim on packets for real parcels, with made up names. It also checks that every rating in a packet matches the search page.
-- `tests/check_petition.py` makes up a petition like the county's online form, saves it as pictures, and checks what the page reads from it.
+- `tests/check_petition.py` makes up an appeal packet like the ones the office gets, saves it as pictures, and checks what the page reads from it.
 - In 466 single family homes with the real PACS list, 90% got a full five from the 9 months on each side of January 1.
 - Version 0.16, which used three years of sales, was tested on 600 residential properties, 100 from each inspection cycle, and 73% got a full five. Typical single family homes did best (93%). Duplexes to fourplexes (50%), waterfront (43%), and vacant land (17%) did worst. Harder types were sampled heavily on purpose.
 - Version 0.24 on the live PACS list: with a home's own sale hidden, the middle price of its comparables landed a median of about 7% from the real price, on 1,403 sold houses. Manufactured homes on leased land missed by about 22%.

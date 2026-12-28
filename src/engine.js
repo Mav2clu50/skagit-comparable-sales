@@ -18,7 +18,7 @@ const FARM="Open space, farm or timber",farmHome=s=>s.use===FARM&&liv(s)>0,sameK
 const cuSale=c=>!!c.sale&&!c.sale.ok&&c.sale.pt==="OPEN SPACE"&&!c.sale.dup&&c.sale.price>=1000;
 /* the kinds of property with few sales. When one comes up short, its dates reach back on their own */
 const thin3=s=>s.wf===1||s.use==="Residential land"||farmHome(s)||s.use===DUO&&!s.pk&&unitsOf(s)!==2;
-const FACT=[["size","Total living area"],["location","Location"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
+const FACT=[["size","Total living area"],["distance","Distance"],["location","Neighborhood"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
 const clamp=v=>Math.max(0,Math.min(1,v));
 const has=v=>v!==null&&v!==undefined&&v!=="";
 const dist=(a,b)=>has(a.x)&&has(b.x)?Math.hypot(a.x-b.x,a.y-b.y):null;
@@ -47,6 +47,7 @@ const near2=(a,b,K)=>clamp(1-Math.log(Math.max(a,b)/Math.min(a,b))/Math.log(K.si
 function simGrade(s,c,K){ const a=s.vg,b=c.vg; if(!has(a)||!has(b)) return null; if(!a!==!b) return K.viewMiss/100; if(a===b) return 1; return a===9||b===9?K.viewDiff/100:clamp(1-K.viewStep/100*Math.abs(a-b)); }
 const simBank=(s,c,K)=>s.wf===1&&c.wf===1&&s.bk&&c.bk?clamp(1-K.bankStep/100*Math.abs(s.bk-c.bk)):null;
 function simSite(s,c,K=DEF.curve){ const same=!!s.nb&&s.nb===c.nb,t=s.ls&&c.ls?near2(s.ls,c.ls,K):same&&s.lb&&c.lb&&s.lm===c.lm?near2(s.lb,c.lb,K):null; if(same&&t!==null&&(s.vt||c.vt||has(s.vg)&&has(c.vg))) return t; const v=[simGrade(s,c,K)??simView(s.view,c.view,K),simBank(s,c,K)].filter(x=>x!==null),m=v.length?v.reduce((x,y)=>x+y,0)/v.length:null; return t===null?m:m===null?t:.6*t+.4*m; }
+const simDist=(d,K=DEF.curve)=>d===null?null:clamp(1-Math.log1p(d/MI/.25)/Math.log1p(K.distZero/.25));
 const onWater=p=>p.wf===1;
 function ageOf(p,m=.5){ if(has(p.yb)&&has(p.eyb)) return p.yb*(1-m)+p.eyb*m; return has(p.yb)?p.yb:(has(p.eyb)?p.eyb:null); }
 /* each factor returns 0 to 1, or null when either side is missing */
@@ -54,10 +55,9 @@ function factors(s,c,cfg){
   const f={},K=cfg.curve||DEF.curve,pm=(K.sizeMain||0)/100,A=liv(s),B=liv(c);
   const pc=(a,b)=>clamp(1-Math.abs(b-a)/a/(K.sizeZero/100));
   f.size=A&&B?(pm&&s.sf>0&&c.sf>0?(1-pm)*pc(A,B)+pm*pc(s.sf,c.sf):pc(A,B)):null;
-  const d=dist(s,c),rt=K.regTop/100,ot=K.outTop/100;
-  if(s.nb&&s.nb===c.nb) f.location=1-K.mileDrop/100*clamp((d===null?0:d)/MI);
-  else if(s.reg&&s.reg===c.reg) f.location=rt-(rt-Math.min(rt,ot))*clamp((d===null?MI*2:d)/(K.regMiles*MI));
-  else f.location=ot-ot*clamp((d===null?MI*10:d)/(2*K.regMiles*MI));
+  /* distance is its own item. It drops fastest close in, where a few blocks matter, and reaches 0 at K.distZero miles. The neighborhood is scored beside it, because two homes can be close and still be in different markets */
+  f.distance=simDist(dist(s,c),K);
+  f.location=s.nb&&s.nb===c.nb?1:s.reg&&s.reg===c.reg?K.regTop/100:Math.min(K.regTop,K.outTop)/100;
   f.quality=has(s.q)&&has(c.q)?clamp(1-K.qualStep/100*Math.abs(s.q-c.q)):null;
   f.condition=has(s.cd)&&has(c.cd)?clamp(1-K.condStep/100*Math.abs(s.cd-c.cd)):null;
   const a=ageOf(s,K.ageEff/100),b=ageOf(c,K.ageEff/100);
