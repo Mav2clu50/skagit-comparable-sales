@@ -204,7 +204,7 @@ def top1(s,pool,cuo=False):
             c=[x for x in A[m:]+W2 if want(x)]
             if c: T=T[:max(len(own),min(len(T),4))]+[c[0]]
     if T: T=sides2(s,T,own,A+W2)
-    T=[x for x in T if own and x is own[0]]+sorted([x for x in T if not(own and x is own[0])],key=lambda x:-x[0]); return [(round(a,6),c['id']) for a,c in T]
+    T=sorted(T,key=lambda x:(-pr(x),-x[0])); return [(round(a,6),c['id']) for a,c in T]
 
 import sys,json
 PACS='pacs' in sys.argv; NUM=[a for a in sys.argv[1:] if a.isdigit()]; STEP=int(NUM[0]) if NUM else 61

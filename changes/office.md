@@ -2,12 +2,22 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
-## 0.29 (draft), the online estimate answer rests on state law
+## 0.29 (draft), calmer top, one set of numbers, and the owner's view
 
-Requested by Danny Hagen.
+Requested by Danny Hagen after a part by part audit against Zillow and Redfin. The sales picked for each property did not change.
 
-- **When a petition relies on an online estimate, such as Zillow's,** the drafted answer now points to RCW 84.40.030(3), which says real property value must be based on sales of the property or similar properties within the past five years, with cost and income considered in addition. It no longer says what the Board "has recognized," which rested on one 2025 order.
-- It no longer says an estimate is weak because a computer model made it. The statute does not say that, and mass appraisal uses models too.
+- **One number for each sale.** The list, the map, side by side, Excel, and the reports all run from the highest price to the lowest. The list and map used to number sales by score. Appeal packets keep the order staff put them in.
+- **Beds, baths, size, and sale date on every row.**
+- **The home's own recent sale shows under its assessed value,** and its record shows its last recorded sale. The county file holds only the most recent sale of each property, and the page now says so and how far the sales run.
+- **Owner's view.** One press shows the sales the public page picks for this property, and how many are also in ours. **Show these on our map** puts them in the list. A link an owner shared can be pasted in the search box.
+- **Market change section for packets.** One press drafts it from the county file: sales and median ratio by quarter, and the change in price a month. The method is a sales ratio trend: a straight line through the log of assessed value over price by month of sale, with HC3 standard errors and a 95% range. Ratios more than three interquartile ranges past the quartiles are left out. It uses the subject's inspection cycle, or the county when the cycle has too few sales. When prices were moving, it leaves words in brackets for the appraiser and Check will not pass until they are filled in.
+- **A calmer top.** Load county data moved into Settings. The sales summary starts as one line. The public page's welcome lines are gone.
+- **The Board's email is BOEhearings@skagitcountywa.gov,** including in browsers that had saved the old one. Lot size is labeled in the packet's sale lists.
+- **Wording that was not true is fixed.** The page said a home's own sale comes first and that the closest matches come first. The list runs by price.
+- **The owner handout gives the appeal deadline:** July 1 or 30 days after the date on the value notice, whichever is later (RCW 84.40.038).
+- **When a petition relies on an online estimate, such as Zillow's,** the drafted answer now points to RCW 84.40.030(3), which says real property value must be based on sales of the property or similar properties within the past five years, with cost and income considered in addition. It no longer says what the Board "has recognized," which rested on one 2025 order, or that an estimate is weak because a computer model made it.
+
+**What was checked.** `tests/check_owner_view.py` compares the owner's view with the public page on over 400 properties and 40 shared links, and works out the market change figures a second way. In the December 2026 file, prices of single family homes show no measurable change across the county or in the four cycles with enough sales to tell. Condos fell about a third of a percent a month across the county.
 
 ## 0.28 (December 28, 2026), the office's own voice and the Board's 2025 orders
 

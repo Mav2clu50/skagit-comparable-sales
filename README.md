@@ -25,7 +25,7 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 - **Land tables are worked out, not given.** Confirm the 3 digit code in PACS before you rely on it. One that is not settled says it needs appraiser judgment.
 - **The sales did not set anyone's value.** Values come from a ratio study, neighborhood by neighborhood.
 - **Prices are never adjusted.** The page shows how far each sale is from January 1 instead.
-- **Settings stay in your browser.** To share yours, save a settings file from **Copy, load, or start over** in Settings and send it to another tester.
+- **Settings stay in your browser.** To share yours, save a settings file from **County data, backup, or start over** in Settings and send it to another tester.
 - **Public page** at the top of the page on a computer, or in the menu on a phone, opens the separate page the public would use, including Spanish. That page has no link back to this one. A fluent speaker has not checked the Spanish yet.
 - **The public page looks further than this one.** When fewer than five close matches have sold, it fills the list with older or less alike sales and marks each one. So a taxpayer may bring in a sale the office page did not pick.
 
@@ -63,7 +63,7 @@ What to know:
 
 **When a list comes up short.** A home on farm, open space, or timber land is compared with homes on their own land as well. If that finds fewer than five, it also takes sales PACS codes Open Space, and labels each one a current use sale. Waterfront, land, farm homes, and triplexes and larger then look back three years before January 1. Each step is kept only if it finds more, the page says when it was used, and none of it happens when someone has set filters.
 
-A home's own sale is shown first when it sold inside the sales window. Properties with 5 or more units, and commercial and other property that is neither a home nor residential land, get no comparables. The page gives the office's phone number instead. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
+A home's own sale is in the list when it sold inside the sales window. Every list runs from the highest price to the lowest, so a sale has the same number on the screen, on the map, and in a report. Appeal packets keep the order staff put them in. Properties with 5 or more units, and commercial and other property that is neither a home nor residential land, get no comparables. The page gives the office's phone number instead. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
 
 La Conner/Conway and Concrete use wider limits. Anacortes, Sedro Woolley, Concrete, and Mount Vernon use their own direction strengths. Anacortes, Sedro Woolley, and Concrete give living area half its usual weight, and Concrete gives quality more. Burlington follows the county standard.
 
@@ -90,7 +90,7 @@ Nothing you type leaves your browser. The page asks other sites for three things
 ## Updating the data
 
 1. Download the new assessor files and both map files from the county: Assessor Tax Parcels (lot shapes) and Assessor Parcel Numbers (a spot for each account, which places condos and manufactured homes that have no lot of their own).
-2. Open the page, choose **Load county data**, and pick the files. That updates your own view.
+2. Open the office page, go to **Settings**, then **County data, backup, or start over**, choose **Load county data**, and pick the files. That updates your own view.
 3. To update it for everyone, pack the same files into the page and build it again. This needs Python 3 and the one time setup at the top of `src/pack_data.py`.
 
        python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip ParcelNumbers.zip
@@ -157,6 +157,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_wider.py       checks the public page's wider search and home links
     python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
+    python3 tests/check_owner_view.py  checks the owner's view, shared links, and the market change section
     node tests/check_units.js          checks how unit counts are read from made up notes
 
 `tests/check_search.js` tests search against a list of addresses you give it.

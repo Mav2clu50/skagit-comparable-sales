@@ -385,7 +385,7 @@ If none of them has a view or waterfront, you will not see those rows.|Si ningun
 Details they all share are listed once above the table.|Los detalles que todas comparten aparecen una sola vez arriba de la tabla.
 The same for every home here:|Igual en todas estas casas:
 How these were picked|Cómo se eligieron
-This home sold recently, so its own sale comes first.|Esta casa se vendió hace poco, así que su propia venta va primero.
+This home sold recently, so its own sale is in the list.|Esta casa se vendió hace poco, así que su propia venta está en la lista.
 We look for the sales most like this home:|Buscamos las ventas más parecidas a esta casa:
 We looked for the sales most like this home.|Buscamos las ventas más parecidas a esta casa.
 The same kind of property.|El mismo tipo de propiedad.
@@ -393,7 +393,6 @@ Close in size, age, quality, condition, and lot size.|Parecidas en tamaño, anti
 Nearby.|Cercanas.
 The same neighborhood comes first.|El mismo vecindario va primero.
 Sold on the open market.|Vendidas en el mercado abierto.
-The closest matches are shown first.|Las más parecidas se muestran primero.
 How they were picked|Cómo se eligieron
 Taken out by the limits, each counted once:|Eliminadas por los límites, cada una contada una vez:
 The number is the weight.|El número es el peso.
@@ -661,7 +660,24 @@ There can be good reasons, such as condition, a view, or an extra building.|Pued
 The best first step is to talk with us at|El mejor primer paso es hablar con nosotros al
 . A saved report from this page is a great thing to have in hand.|. Es muy útil tener a la mano un informe guardado de esta página.
 You also have the right to appeal.|También tiene derecho a apelar.
-Your value notice explains how, and the deadline.|Su aviso de cambio de valor explica cómo hacerlo y la fecha límite.
+The deadline is July 1 or 30 days after the date on your value notice, whichever is later.|La fecha límite es el 1 de julio o 30 días después de la fecha de su aviso de valor, lo que sea más tarde.
+You can also appeal.|También puede apelar.
+Appeal to the Board of Equalization|Apelar ante la Junta de Equiparación (Board of Equalization)
+Why Zillow or Redfin shows a different number|Por qué Zillow o Redfin muestra una cifra distinta
+See why Zillow or Redfin shows a different number|Ver por qué Zillow o Redfin muestra una cifra distinta
+They answer a different question.|Responden a una pregunta distinta.
+Zillow and Redfin use a computer model to guess what a home would sell for today.|Zillow y Redfin usan un modelo de computadora para estimar en cuánto se vendería una casa hoy.
+Your assessed value is what your home was worth on January 1.|Su valor tasado es lo que valía su casa el 1 de enero.
+They may use listing photos and asking prices that we do not have.|Pueden usar fotos de anuncios y precios de oferta que nosotros no tenemos.
+We use county records, such as measured size, quality, and condition, that they may not have.|Nosotros usamos registros del condado, como el tamaño medido, la calidad y la condición, que ellos quizás no tengan.
+So the two numbers rarely match, and either one can be higher.|Por eso las dos cifras rara vez coinciden, y cualquiera de las dos puede ser mayor.
+An online estimate is not on that list.|Una estimación de internet no está en esa lista.
+State law lists what a value can rest on: real sales of your property and others like it in the past five years, along with cost and income.|La ley estatal indica en qué se puede basar un valor: ventas reales de su propiedad y de otras parecidas en los últimos cinco años, junto con el costo y los ingresos.
+If you think your value is wrong, sales like the ones on this page are the best thing to bring us.|Si cree que su valor está mal, lo mejor que puede traernos son ventas como las de esta página.
+Why Zillow or Redfin may differ:|Por qué Zillow o Redfin puede ser distinto:
+They estimate what a home would sell for today.|Estiman en cuánto se vendería una casa hoy.
+Your assessed value is as of January 1 and comes from county records and real sales.|Su valor tasado es al 1 de enero y viene de registros del condado y ventas reales.
+State law lists what a value can rest on, and an online estimate is not on that list.|La ley estatal indica en qué se puede basar un valor, y una estimación de internet no está en esa lista.
 Save or print a report|Guardar o imprimir un informe
 After the top 5 appear, press|Cuando aparezcan las 5 mejores, presione
 . It shows only the details that matter for those homes. Save it, then print it or save it as a PDF.|. Muestra solo los detalles que importan para esas casas. Guárdelo y luego imprímalo o guárdelo como PDF.
@@ -793,9 +809,8 @@ Home site and view|Terreno y vista
 Their land is added together, so the whole price is compared with everything it bought.|Se suman sus terrenos, para comparar el precio completo con todo lo que se compró.
 Their land is added together.|Se suman sus terrenos.
 All of the comparables are in the same neighborhood.|Todas las comparables están en el mismo vecindario.
-This home sold inside the sales window, so its own sale comes first.|Esta casa se vendió dentro del período de ventas, así que su propia venta va primero.
 See my own home's sale|Ver la venta de mi propia casa
-If your home sold inside the sales window on the open market, that sale comes first.|Si su casa se vendió en el mercado abierto dentro del período de ventas, esa venta va primero.
+If your home sold inside the sales window on the open market, that sale is in the list.|Si su casa se vendió en el mercado abierto dentro del período de ventas, esa venta está en la lista.
 Nothing is more like your home than your home.|Nada se parece más a su casa que su propia casa.
 Assessed values of other homes are not shown.|No se muestran los valores tasados de otras casas.
 An assessed value is compared with sale prices, not with other assessed values.|Un valor tasado se compara con precios de venta, no con otros valores tasados.
@@ -1156,7 +1171,11 @@ More than 6 months before|Más de 6 meses antes
 Within 2 months of January 1|A menos de 2 meses del 1 de enero
 Next: compare them|Siguiente: compárelas
 No other sales fit the choices you made. Press Filters to look at more dates or a wider area.|Ninguna otra venta cumple con lo que eligió. Presione Filtros para ver más fechas o un área más amplia.
-No sale on record|No hay ventas registradas
+No sale found|No se encontró ninguna venta
+No sale found.|No se encontró ninguna venta.
+Our file holds only the most recent sale of each property.|Nuestro archivo solo tiene la venta más reciente de cada propiedad.
+Our sales run through {#}|Nuestras ventas llegan hasta el $1
+Our sales run through {#}.|Nuestras ventas llegan hasta el $1.
 None yet.|Ninguna todavía.
 Not sold on the open market|No se vendió en el mercado abierto
 Sold more than five years ago|Se vendió hace más de cinco años
@@ -1177,6 +1196,14 @@ View adjustment|Ajuste por vista
 Same neighborhood|El mismo vecindario
 Within 1 mile|A menos de 1 milla
 Within {#} miles|A menos de $1 millas
+The middle price here is {#} below the assessed value.|El precio medio aquí es $1 menor que el valor tasado.
+The middle price here is {#} below the full value.|El precio medio aquí es $1 menor que el valor completo.
+Within 9 months of Jan 1, {#}|A menos de 9 meses del 1 de enero de $1
+Last 12 months|Últimos 12 meses
+Last 2 years|Últimos 2 años
+Last 3 years|Últimos 3 años
+Last 5 years|Últimos 5 años
+Call us at|Llámenos al
 Within 9 months of January 1, {#}|A menos de 9 meses del 1 de enero de $1
 the area within 1 mile|el área a menos de 1 milla
 the area within {#} miles|el área a menos de $1 millas

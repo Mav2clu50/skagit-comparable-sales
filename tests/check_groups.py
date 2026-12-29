@@ -19,6 +19,7 @@ JS="""([K,ST])=>{const A=__app,S=A.S,f=(u,s)=>{const o={};for(const k of K)if(u[
 half=lambda v:math.floor(v+.5); money=lambda v:'${:,}'.format(int(v))
 with sync_playwright() as p:
     b=p.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.environ.get("CHROME") else {})); g=b.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:200])); g.set_default_timeout(300000); g.route(re.compile('^https?://'),lambda r:r.abort())
+    g.add_init_script('localStorage.setItem("skcomps.grp","1")') # the summary starts closed, as one line. This opens it
     g.goto('file://'+os.path.join(os.path.dirname(HERE),'index.html')); g.wait_for_function('()=>window.__app&&__app.S.D.parcels.length>5000'); g.wait_for_timeout(1500)
     r=g.evaluate(JS,[KEYS,STEP]); bad=[]; sizes=[]
     for s,page,rx,facts in r['O']:

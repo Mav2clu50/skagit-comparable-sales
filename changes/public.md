@@ -2,6 +2,20 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.29 (draft), what people expect from a home site
+
+Requested by Danny Hagen after a part by part audit against Zillow and Redfin. The sales picked for each home did not change.
+
+- **Beds, baths, size, and sale date on every row.**
+- **The home's own recent sale shows under its assessed value,** and its record shows its last recorded sale.
+- **The page says how far its sales run.** Someone who bought last week used to read "No sale on record."
+- **Filters for bedrooms, bathrooms, and property type.** Property type shows before a home is picked. After that, a home is compared with its own kind.
+- **An offer of help when the middle price is more than 10% below the assessed value.** It used to speak up only when the value was above every sale. It now sits right under the sales.
+- **Why Zillow or Redfin shows a different number,** in plain words, under Next steps, in Help, and in the full report.
+- **The appeal deadline:** July 1 or 30 days after the date on the value notice, whichever is later (RCW 84.40.038), with a link to the Board of Equalization. It is under Next steps, in Help, and on the report.
+- **Wording that was not true is fixed.** The page said a home's own sale comes first. The list runs by price.
+- **Fixed:** the sale date choices stayed in English on the Spanish page.
+
 ## 0.28 (December 28, 2026)
 
 - **The sale date choice shows in full on the opening screen too.** It lost its last letters there in 0.27.
