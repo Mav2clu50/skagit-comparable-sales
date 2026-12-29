@@ -2,7 +2,7 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
-## 0.30 (December 28, 2026), phones
+## 0.30 (December 29, 2026), phones
 
 Requested by Danny Hagen after a deep dive into using this page on a phone. The sales picked for each home did not change. On a computer the page works as before, except that it also loads in order and can be searched sooner.
 
