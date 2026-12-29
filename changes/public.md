@@ -2,6 +2,18 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.27 (December 28, 2026), distance
+
+Requested by Danny Hagen. The sales picked for some homes changed.
+
+- **Distance is its own part of the similarity score.** It was folded into Location, where it stopped counting after one mile in the same neighborhood. The old 20 points are now 14 for distance and 6 for neighborhood. Distance scores 100 next door, 70 at a half mile, 57 at one mile, 31 at three, and 0 at ten. The same neighborhood still comes first.
+- **Distance is in every grid.** The full report's side by side table had left it out.
+- **Heat and fireplace are gone from every grid, report, and Excel file.** They were never part of the score.
+- **The sale date choice shows in full,** with its name above it. It was cut off on most screens.
+- **Reset clears the home too,** and goes back to the opening screen.
+
+**What was checked.** Each of 1,500 sold houses was hidden and its price estimated from the middle price of its picks, before and after. The typical miss went from 9.1% to 8.9%, too small a gap to call a gain, and 95.9% got a full five, up from 95.3%. Heavier distance weights came a little closer in price but left more homes with a short list. `tests/check_picks.py` works out the new score separately and matched on 1,120 properties.
+
 ## 0.26 (December 25, 2026), new reports
 
 Requested by Danny Hagen. The sales picked for each home did not change.

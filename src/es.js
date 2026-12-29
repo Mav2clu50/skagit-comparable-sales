@@ -293,17 +293,6 @@ Duplex|Dúplex
 Triplex|Tríplex
 Fourplex|Cuádruplex
 Park model|Modelo de parque
-Forced air|Aire forzado
-Forced air, air conditioning|Aire forzado y aire acondicionado
-Heat pump|Bomba de calor
-Baseboard|Zócalo eléctrico
-Electric wall|Calefactor eléctrico de pared
-Electric - Radiant|Eléctrica radiante
-Hot Water - Radiant|Agua caliente radiante
-Hot water baseboard|Zócalo de agua caliente
-Space heater|Calentador portátil
-Space Heater|Calentador portátil
-Wall or floor|De pared o de piso
 Similarity|Parecido
 Similarity score|Puntaje de parecido
 Similarity score.|Puntaje de parecido.
@@ -338,8 +327,6 @@ Bedrooms|Habitaciones
 Bathrooms|Baños
 Garage sq ft|Garaje, pies²
 Porch sq ft|Porche, pies²
-Heat|Calefacción
-Fireplace|Chimenea
 Lot size|Tamaño del terreno
 Waterfront|Frente al agua
 Waterfront.|Frente al agua.
@@ -570,7 +557,7 @@ Map of this home and its comparables|Mapa de esta casa y sus comparables
 Prices are the real sale prices.|Los precios son los precios reales de venta.
 Nothing was added or taken away.|No se les sumó ni se les restó nada.
 A number from 0 to 100 for how alike two homes are.|Un número de 0 a 100 que indica qué tan parecidas son dos casas.
-Size and location count the most.|El tamaño y la ubicación cuentan más.
+Size and distance count the most.|El tamaño y la distancia cuentan más.
 85 and up is very similar.|85 o más es muy parecida.
 It is never graded on a curve, so a low score just means nothing closer has sold.|El puntaje es fijo, así que uno bajo solo significa que no se ha vendido nada más parecido.
 Call (360) 416-1780|Llamar al (360) 416-1780
@@ -1031,7 +1018,8 @@ The rest are scored 0 to 100 on {*}.|A las demás se les da un puntaje de 0 a 10
 living area ({#})|área habitable ($1)
 total living area ({#})|área habitable total ($1)
 above ground living area {#}|área habitable sobre el suelo $1
-location ({#})|ubicación ($1)
+distance ({#})|distancia ($1)
+neighborhood ({#})|vecindario ($1)
 quality ({#})|calidad ($1)
 age ({#})|antigüedad ($1)
 condition ({#})|condición ($1)
@@ -1091,8 +1079,6 @@ property type {*}|tipo de propiedad $1
 building style {*}|estilo de la casa $1
 quality {*}|calidad $1
 condition {*}|condición $1
-heat {*}|calefacción $1
-fireplace {*}|chimenea $1
 view {*}|vista $1
 waterfront {*}|frente al agua: $1
 homes on the property {#}|casas en la propiedad $1

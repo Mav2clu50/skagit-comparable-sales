@@ -2,6 +2,66 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.27 (December 28, 2026), real appeal packets, distance, and calmer settings
+
+Requested by Danny Hagen, after ten appeals filed this year were run through the page. Before this version three of the ten opened. The other seven stopped at "The parcel number could not be read." Now all ten open to the right property.
+
+**Reading an appeal**
+
+- **Shaded rows are read.** The county's form prints the owner's sales on gray bands, and the scan reader skipped the darker ones without saying so. Four of the ten had sales on rows that did not read.
+- **The parcel number is found** even when the box on the form runs through the words beside it, or the owner left off the P.
+- **The Notice of Value is read,** with last year's figures, this year's, and the year. Most owners had typed last year's value on the petition. The page now says so and uses the notice. A figure from the notice counts only when the amounts add up, the total is printed twice, or it matches the county file.
+- **The parcel number has to agree with the address.** If they do not, the page asks which home it is. One digit read wrong can be someone else's property.
+- **It knows what else comes with an appeal:** the checklist cover sheet, the back of the notice, a letter of authorization, a reason that runs over to the next page, county parcel printouts, an agent's list of sales, real estate websites, market reports, and full appraisals. Sales in any of them join the owner's list once, with the price and date.
+- **An appraisal is one piece of evidence,** however many pages, with its value, date, and sales filled in.
+- **When the owner mixed up digits,** and one sale on record has that price that week, the page offers it as the one they may have meant.
+- **Add more evidence** takes files that come in later and keeps everything staff have written.
+- **Drop a PDF anywhere on the page,** or pick several at once. An appeal dropped on Load county data goes to the right place.
+- **Handwriting is left blank** where the reader is not sure, with a note to fill it in from the page.
+- The petition number comes from the file name when it has one, such as 26-001.
+- Each of the owner's sales shows how far it is from the home, on screen and in the printed response.
+
+**Sales**
+
+- **Distance is its own part of the similarity score.** It was folded into Location, where it stopped counting after one mile in the same neighborhood. The old 20 points are now 14 for distance and 6 for neighborhood. Distance scores 100 next door, 70 at a half mile, 57 at one mile, 31 at three, and 0 at ten. The same neighborhood still comes first.
+- **Distance is in every grid.** The full report's side by side table had left it out.
+- **Heat and fireplace are gone from every grid, report, and Excel file.** They were never part of the score.
+
+**When a home is opened**
+
+- **Sales like this one** sums up the whole group before the top five: how many are very similar, similar, and somewhat similar, and how many are more, about as, and less desirable, each with its average and median price.
+- **Press a number to see those sales** in the list and on the map.
+- **More about these sales** has the price range, where the assessed value falls among the prices, the same neighborhood, the median size and year built, distance, and sale dates. It has no price per square foot and no assessed values of the sales, the same as the grids.
+- The group is every sale inside the limits, dates, and filters that scores 60 or more. With Distance on Closest first it covers the whole county, so it is larger than the All button, which stops at the area the top sales came from. The home's own sale is left out. Prices are as paid.
+- It can be hidden, and the page remembers.
+
+**Draw an area**
+
+- **A drawn area now gives its own statistics,** with or without a home picked: average and median price, range, median ratio, COD, PRD, and PRB, the number of properties, median and total assessed value, and the share that sold. A table breaks the sales down by neighborhood and by when they sold.
+- **One kind of property at a time,** so a commercial sale does not swamp the average. It starts with the kind of the home picked, or the kind with the most sales, and a box switches it.
+- COD and PRD need ten sales. PRB needs twenty and comes with a 95% range from HC3 standard errors. Ratios are this year's assessed value over the price as paid, with no change for time, so this is a quick look and not a ratio study. When PACS sale types cannot be reached, the price screen in Settings has already dropped the farthest ratios, which makes a COD look better than it is.
+
+**The top bar**
+
+- **Sold, Distance, and Preset show their whole choice.** Each has its name above it, and the three sit on a row of their own. Before, every one of them was cut off, even on a wide screen.
+
+**Appeal packets**
+
+- **Oral testimony only** is a new choice beside First letter: the one page notice to the Board for a petition with no sales to answer. The wording follows the office's own notice and can be edited. If the petition does list sales, the page says so.
+- **The drafted comments say how many sales the petition listed** and which ones are in the grid, by their petition number, the way the office's 2025 responses do.
+
+**Settings**
+
+- **Settings opens on a short list.** Each line says what that group is set to now and opens its own page. Every setting is still there. The two fine tuning groups, presets, and files are under one line at the bottom.
+- Long groups have short headings. The Save buttons show only when there is something to save.
+- Settings saved before this version move over on their own. A saved Location weight is split between distance and neighborhood the same way.
+
+**What was checked.** Each of 1,500 sold houses was hidden and its price estimated from the middle price of its picks, before and after. The typical miss went from 9.1% to 8.9%, too small a gap to call a gain, and 95.9% got a full five, up from 95.3%. Heavier distance weights came a little closer in price but left more homes with a short list. `tests/check_picks.py` works out the new score separately and matched on 1,120 properties.
+`tests/check_groups.py` works out every count, average, and median in the new summary a second time and compares it with the screen, and does the same for the ratios, COD, PRD, and PRB of areas drawn at random.
+`tests/check_petition.py` now makes up a packet with every pattern above.
+
+**Learned.** A reader that skips a row says nothing. Compare what was read with the page before trusting it. Cleaning up a scan can also make a good page worse, so only the shaded bands are touched.
+
 ## 0.26 (December 25, 2026), a work sheet and a handout
 
 Requested by Danny Hagen. The sales picked for each home did not change. The report used to be a near copy of the public one.
