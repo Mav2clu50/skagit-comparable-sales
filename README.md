@@ -11,10 +11,10 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 You are welcome to use this. It is free, and it can read another county's data.
 
 - **See it work.** Open the link above and search for an address.
-- **Try it with your own homes in about ten minutes.** One spreadsheet of properties and sales is enough. The page reads it on your own computer and does not send it anywhere.
-- **Publish your own version** with your county's name, data, and letters.
+- **Make your own.** Open the [maker](https://mav2clu50.github.io/skagit-comparable-sales/make/), type your office's name, choose a file of properties and sales, and download a finished page with your name, seal, and homes in it. No code, no account, and nothing to install. Your file never leaves your computer.
+- **Read how it works first,** in plain words, in the [guide](https://mav2clu50.github.io/WSACA/skagit/comparable-sales/).
 
-[ADOPTING.md](ADOPTING.md) has the steps, the columns to include, everything that is specific to Skagit, and what to check before you rely on it. `examples/made-up-county.csv` is a small made up county to practice with.
+[ADOPTING.md](ADOPTING.md) is for an office that also wants the office page with appeal packets, which still takes someone comfortable editing files. `examples/made-up-county.csv` is a small made up county to practice with.
 
 It is a tool to help an appraiser choose and explain sales. It does not set values or adjust prices.
 
@@ -113,6 +113,13 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
     python3 src/build.py public     the public view, public.html. Build the office view first
 
 Build both every time. What only the public page does, the wider search and the link for each home, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
+
+**The maker** is `make/index.html`, built from `src/make/`. Build it after the public page, and any time the public page changes:
+
+    python3 src/make/build_make.py
+    CHROME=/path/to/chrome python3 tests/check_make.py
+
+It starts from the finished `public.html` and takes out everything that is only true in Skagit. It stops, and says which line, when a change to the public page no longer fits, or when anything of Skagit's would be left in another county's copy. Until it is built again, it goes on making the version named at the bottom of the maker. Its changes are in [changes/maker.md](changes/maker.md).
 
 To change the starting settings for everyone, save a settings file from the office page and build again. Name it `src/house.json` for the office page or `src/house-public.json` for the public page. One never changes the other.
 
