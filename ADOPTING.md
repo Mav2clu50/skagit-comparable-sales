@@ -2,13 +2,16 @@
 
 This tool was built for the Skagit County Assessor's Office. It is free, the code is open, and any assessor's office may copy it, change it, and publish its own version. This page says what works right away, what has to change, and what to watch for.
 
-There are three ways in. Start with the first. It takes about ten minutes and needs nothing but a spreadsheet.
+**Most offices should start with the [maker](https://mav2clu50.github.io/skagit-comparable-sales/make/).** Type your office's name, choose a file, and download a finished public page with your name, seal, and homes in it. It takes any parcel number, any property codes, Excel or CSV, and a map in any common projection. There is no code to edit, and none of the rest of this page is needed. The [guide](https://mav2clu50.github.io/WSACA/skagit/comparable-sales/) explains it in plain words.
+
+The rest of this page is for an office that also wants the **office page**, with settings, appeal packets, stipulations, and letters. That takes changes to the code.
 
 | Way in | What you need | What you get |
 |---|---|---|
+| [The maker](https://mav2clu50.github.io/skagit-comparable-sales/make/) | One spreadsheet from your property system | Your own public page, ready to post |
 | [1. Look around](#1-look-around) | A web browser | The Skagit version, with real Skagit homes |
-| [2. Try it with your own homes](#2-try-it-with-your-own-homes) | One spreadsheet from your property system | Your homes and sales in the tool, on your own computer only |
-| [3. Publish your own version](#3-publish-your-own-version) | Someone comfortable editing files, or an AI assistant your county has approved | Your county's name, data, areas, and letters, at your own web address |
+| [2. Try the office page with your own homes](#2-try-it-with-your-own-homes) | One spreadsheet in the layout below | Your homes in the office page, on your own computer only |
+| [3. Publish your own office page](#3-publish-your-own-version) | Someone comfortable editing files, or an AI assistant your county has approved | The office page with your county's name, data, areas, and letters |
 
 ## 1. Look around
 

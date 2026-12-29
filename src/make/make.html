@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make your own Comparable Sales page</title>
+<meta name="description" content="Fill in your office's name, choose a file of properties and sales, and download your own comparable sales page. Free, with nothing to install and nothing sent anywhere.">
+<style>
+/*FONTS*/
+</style>
+<style>
+/*STYLE*/
+</style>
+<style>
+.sk .top{display:flex}.sk .top a{color:#fff;display:flex;align-items:center;padding:0 var(--edge);font-weight:700}
+/* only what belongs to this page. Colors and sizes come from the shared style above */
+.sk main,.sk .foot-in{max-width:860px;margin:0 auto;width:100%}
+.sk .steps-in{padding:0 var(--edge) var(--gap)}
+.sk-steps button[disabled]{color:var(--quiet);cursor:default}
+.sk h3{font-size:var(--size-row);line-height:1.35;margin:22px 0 4px}
+.sk .p{padding:14px var(--edge) 4px}
+.sk .p>p,.sk .p>ul{margin:0 0 12px}
+.sk .p ul{padding-left:22px}.sk .p li{margin:0 0 6px}
+.sk .f{display:block;margin:0 0 16px}
+.sk .f>span,.sk legend{display:block;font-weight:700}
+.sk .f small,.sk .hint{display:block;font-size:var(--size-small);color:var(--quiet);margin:1px 0 5px}
+.sk .f input:not([type=checkbox]):not([type=color]),.sk .f select,.sk .f textarea,.sk table select{width:100%;min-height:var(--tap);font:400 var(--size-row)/1.4 var(--font);color:var(--ink);background:var(--paper);border:var(--heavy) solid var(--ink);border-radius:0;padding:9px 12px}
+.sk table select{min-height:44px;padding:6px 8px;font-size:var(--size-text)}
+.sk .f input[type=file]{padding:10px}
+.sk .f input[type=color]{width:96px;height:var(--tap);border:var(--heavy) solid var(--ink);border-radius:0;background:var(--paper);padding:4px;display:block}
+.sk .ck{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;min-height:44px}.sk .ck input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.sk fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.sk .two{display:grid;gap:0 20px}
+.sk .bad{display:block;color:var(--drygrass);font-weight:700;font-size:var(--size-small);margin-top:4px}
+.sk .go{display:flex;flex-wrap:wrap;gap:12px;padding:12px var(--edge) 26px}
+.sk .drop{border:var(--heavy) dashed var(--ink);padding:20px var(--edge);margin:0 0 14px}
+.sk .drop.over{background:var(--river)}
+.sk table{border-collapse:collapse;width:100%;font-size:var(--size-text)}
+.sk th{text-align:left;font-size:var(--size-small);border-bottom:var(--heavy) solid var(--ink);padding:6px 8px 6px 0;vertical-align:bottom}
+.sk td{border-bottom:1px solid var(--rule);padding:8px 8px 8px 0;vertical-align:middle}
+.sk td.n,.sk th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk tbody tr:nth-child(even){background:var(--zebra)}
+.sk td b{display:block}.sk td small{font-size:var(--size-small);color:var(--quiet);display:block;overflow-wrap:anywhere}
+.sk .m td:nth-child(1){width:46%}
+.sk details.more{margin:0 0 16px}.sk details.more>summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0;color:var(--sheet-blue);text-decoration:underline;text-underline-offset:3px}
+.sk .seal0{width:88px;height:88px;border:1px solid var(--rule);display:block;margin:0 0 8px}
+.sk .bar{height:14px;border:var(--heavy) solid var(--ink);margin:10px 0}.sk .bar i{display:block;height:100%;background:var(--sheet-blue);width:0}
+.sk .files{list-style:none;padding:0!important;border-top:var(--heavy) solid var(--ink)}.sk .files li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding:8px 0;margin:0}
+.sk .lnk{font:400 var(--size-text)/1.4 var(--font);color:var(--sheet-blue);background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;cursor:pointer}
+@media(min-width:700px){.sk .two{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sk-steps button{font-size:var(--size-text)}.sk .stp{display:none}}
+</style>
+</head>
+<body class="sk">
+<a class="sk-skip" href="#main">Skip to the form</a>
+<header class="sk-head sk-head-open"><div class="sk-head-bar"><p>Skagit County</p><div class="top"><a href="https://mav2clu50.github.io/WSACA/skagit/comparable-sales/">How it works</a></div></div>
+<img class="sk-seal" src="data:image/png;base64,[[SEAL64]]" alt="Skagit County seal"><div class="sk-head-room"></div>
+<div class="sk-head-title"><h1>Make your own Comparable Sales page</h1><p>For any assessor's office. Free, with nothing to install.</p></div></header>
+<div class="foot-in steps-in"><ol class="sk-steps" id="steps" aria-label="Steps"></ol><p class="sk-steps-name" id="sname" aria-live="polite"></p></div>
+<main id="main" tabindex="-1"></main>
+<div class="foot-in"><div class="p"><p class="hint">Your files are read on this computer. This page has no way to send them anywhere, and forgets them when you close it. AI helped write the code. The results are not an official determination.</p></div>
+<div class="sk-foot"><div><b>Skagit County Assessor</b>(360) 416-1780</div><div><b>Comparable Sales maker</b>Version [[MVER]], makes page [[PVER]]</div></div></div>
+<script type="text/plain" id="kit">[[KIT]]</script>
+<script>
+const DAY=864e5,has=v=>v!==null&&v!==undefined&&v!=="",LTAB={};
+/*IO*/
+/*PACK*/
+const TRY=[[TRY]];
+/*MAKE*/
+</script>
+</body></html>
