@@ -2,13 +2,26 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
-## 0.28 (draft), the office's own voice
+## 0.28 (draft), the office's own voice and the Board's 2025 orders
 
 Requested by Danny Hagen, who wants the drafts to keep the voice of the office's responses.
 
 - **The drafted comments open the way the office's 2025 responses do:** why the search was made, how many sales it found, how many the appellant supplied, and which of those are in the response. The facts that follow now cover every sale in the grid, the petition's included.
 - **The drafted conclusion closes the same way,** with "the best available market evidence" and a recommendation to sustain the value. It says the value has good support only when it falls within the range of the sales.
 - The town comes from the county file, so it cannot be left over from another packet.
+
+**Learned from 35 petitions and 40 orders of the Board, all from 2025.** None of them is in this repository.
+
+- **The county printout settles the parcel number.** The Board's office puts one at the back of most packets. When the form's number is unreadable, a printout for the address on the petition is used, and one that matches nothing else is offered as the answer. It also gives this year's value when there is no notice.
+- **The state's form reads now.** Each amount sits in its own ruled, shaded box, which hid it from the reader. The boxes are read one at a time and count only when they add up.
+- **A table of sales the owner typed up is read,** row by row, by address or parcel number. Two petitions had 18 sales in tables that were missed.
+- **More of what owners argue gets a drafted answer:** the size of the increase, online estimates, asking prices, price per square foot, other people's assessed values, no recent inspection, a softening market, and taxes. The answers follow what the office told the Board and what the orders said. What only an appraiser knows is still left in brackets.
+- **A petition with no sales, appraisal, or reports** brings up the Oral testimony only notice, one press away.
+- **No more than three of the owner's sales go in the grid on their own,** the most similar first. No 2025 response used more than three. Staff can still add any of them.
+- **A warning about unfinished basements.** The one value the Board overturned turned on a sale with a large basement that was unfinished in our records and finished in its listing. Check and print now names any sale with 500 square feet or more. That is 95 of 2,747 recent home sales.
+- An appraisal's value is no longer taken from the county page behind it.
+
+**What was checked.** Each of the 35 petitions was read before and after, and compared with the Board's order and with the page by eye. Opened straight to the right home: 31, now 34, and the last one asks with the right home filled in. This year's value: 27, now 34. The value the owner asks for: 26, now 30, and the five left blank are all in handwriting. Nothing was read wrong before or after. `tests/check_petition.py` has a made up state form packet with each of these in it.
 
 ## 0.27 (December 28, 2026), real appeal packets, distance, and calmer settings
 

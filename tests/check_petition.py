@@ -57,6 +57,23 @@ def appraisal(D,tmp):
     for i,a in enumerate([D['addr']]+[r[0] for r in D['appr']]): T(130+i*120,80,a)
     for i,r in enumerate(D['appr']): T(270+i*120,100,f'$ {r[1]:,}'); T(255+i*120,140,r[2])
     T(60,700,'my opinion of the market value of the real property that is the subject of this report is'); T(60,714,'$ 333,000 , as of 05/30/2026 , which is the effective date'); c.showPage(); T(60,60,'Photo page with a few words'); c.showPage(); c.save(); return tmp+'/appraisal.pdf'
+def state(D,tmp):
+    """the state's own form, with each amount in a ruled and shaded box, no parcel number anyone could use, the county's printout at the back, and a typed table of sales"""
+    c=canvas.Canvas(tmp+'/s.pdf',pagesize=(612,792))
+    def T(x,y,s,b=0,z=10): c.setFont('Helvetica-Bold' if b else 'Helvetica',z); c.drawString(x,H-y,str(s))
+    T(200,50,'Taxpayer Petition to the SKAGIT County',1,13); T(200,68,'Board of Equalization for Review of Real Property Valuation Determination',1,10); T(40,90,'Form 64 0075'); T(40,150,'Owner information',1); T(40,180,'Account/Parcel: Lot 5 Made Up Beach'); T(40,205,'Owner: '+D['name']); T(40,230,'Street address: PO Box 55'); T(40,255,'City: Mount Vernon  State: WA  Zip: 98273'); T(57,526,'True & fair value',1,12)
+    for x,l,k,d in ((38,"A - Assessor's",'A',115.5),(331,'B -    Your','B',398)):
+        T(x+4,553,l,1,9); T(d,553,'determination' if k=='A' else 'estimate',1,9); T(d+(66 if k=='A' else 42),553,'of true & fair value:',1,9); c.setLineWidth(1); c.rect(x,H-660,256,122); xv=165 if k=='A' else 449; c.line(xv-7,H-660,xv-7,H-565)
+        for i,(n,q) in enumerate((('Land:','land'),('Improvement/Bldgs:','imp'),('TOTAL:','tot'))):
+            y=H-(549+31.5*(i+1)); c.line(x,y+15.5,x+256,y+15.5); T(xv-14-c.stringWidth(n,'Helvetica',9),549+31.5*(i+1)+3,n,0,9); c.setFillGray(.82); c.rect(xv+6,y-7,115,14,fill=1,stroke=0); c.setFillGray(0); T(xv-4,549+31.5*(i+1)+4,'$'); T(xv+7,549+31.5*(i+1)+4,D[k][q],0,9)
+    T(40,690,'Date the assessor\u2019s "Change of Value Notice" or other determination notice was mailed: 6/12/2026'); T(40,760,'REV 64 0075 (7/26/23) Page 1',0,8); c.showPage()
+    T(40,50,'3  Specific reasons why you believe the assessor\u2019s value does not reflect the true & fair market value.',1); y=80
+    for l in ('Zillow shows a much lower number for my home. No improvements were made to the house this year.','My neighbor has a bigger house that is valued lower. Nobody has ever come to inspect it.','Property taxes are too high. The home has a new kitchen.'): T(40,y,l); y+=18
+    T(40,160,'Note: Under Washington law, you must prove that the value is not the true and fair market value'); T(40,190,'4  Power of attorney',1); T(40,230,'Signature of taxpayer or agent:                       Date: 6/20/2026'); c.showPage()
+    T(40,50,'My list of sales that are like my home, made up for this test',1); y=90
+    for a,pid,pr,d in D['tab']: T(40,y,pid[1:]); T(110,y,a.upper()); T(300,y,f'${pr:,}'); T(390,y,d); T(470,y,'0.18'); c.line(36,H-y-6,560,H-y-6); y+=24
+    c.showPage(); T(60,60,'Details for Parcel: '+D['parcel'],1); T(60,90,'Owner Information'); T(60,200,'2026 Values for 2027 Taxes'); T(60,220,'Building Market Value'); T(200,220,f"${D['N']['imp']:,}.00"); T(60,236,'Land Market Value'); T(200,236,f"+${D['N']['land']:,}.00"); T(60,252,'Total Market Value'); T(200,252,f"${D['N']['tot']:,}.00"); T(60,300,'Assessment data for improvements is based on exterior inspections and more words'); c.showPage(); c.save()
+    subprocess.run(['pdftoppm','-r','200','-png',tmp+'/s.pdf',tmp+'/s'],check=True); L=[Image.open(f).convert('RGB') for f in sorted(glob.glob(tmp+'/s-*.png'))]; L[0].save(tmp+'/state.pdf',save_all=True,append_images=L[1:],resolution=200); return tmp+'/state.pdf'
 # the page may ask for map pictures, house photos, and the county's whole sales list. Nothing from the petition may be in any address it asks for
 MAP=re.compile(r'^https://(services\.arcgisonline\.com/ArcGIS/rest/services/World_Topo_Map|geo\.skagitcountywa\.gov/server/rest/services/Basemaps/SkagitBasemap)/MapServer/tile/\d+/\d+/\d+$'); PIC=re.compile(r'^https://classic\.skagitcountywa\.gov/Assessor/Images/PublicImages/\d\d/P\d+\.jpg$')
 PACS=re.compile(r'PACS_Sales_Data/MapServer/0/query\?where=1%3D1&outFields=SaleDate,SaleType,SalePrice,maxPNumber&orderByFields=OBJECTID&returnGeometry=false&f=json&resultOffset=\d+&resultRecordCount=2000$')
@@ -81,5 +98,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     c=canvas.Canvas(tmp+'/odd.pdf',pagesize=(612,792)); L=['Taxpayer Petition to the Skagit County Board of Equalization','1. Account / Parcel Number: '+n[7][0],'2. Owner: Jane Q. Sample','Street Address: PO Box 55','City, State, Zip Code: Mount Vernon WA 98273 United States','a. Address / location: '+n[6][1],'b. Lot size (acres): 0.25']
     for i,t in enumerate(L): c.drawString(60,700-i*24,t)
     c.save(); g.evaluate("()=>__app.pkForget()"); g.set_input_files('#zz',tmp+'/odd.pdf'); g.evaluate("()=>{__app.petStart([document.getElementById('zz').files[0]])}"); g.wait_for_selector('#dlg [data-d=b]',timeout=60000); t=g.inner_text('#dlg'); ck('asks when the parcel and the address disagree',[n[7][0] in t,n[6][0] in t,g.evaluate('()=>!__app.pk()')],[True]*3)
+    # the state's form, with nothing on it that gives the parcel number
+    SF=g.evaluate("()=>__app.S.D.parcels.filter((q,i)=>i>3000&&q.use==='Single family'&&q.sf&&q.av>3e5&&/^[1-9]\\d+ [A-Z][a-z]+ [A-Z][a-z]+$/.test(q.addr)&&q.sales.length).slice(20,26).map(q=>[q.id,q.addr,q.sales[0].price,new Date(q.sales[0].t).toISOString().slice(0,10)])"); us=lambda v:f'{int(v[5:7])}/{int(v[8:10])}/{v[:4]}'
+    D2={**D,'B':dict(land=125500,imp=161200,tot=286700),'A':D['N'],'tab':[(q[1],q[0],401000+i*1000,us('2025-0%d-11'%(i+3))) for i,q in enumerate(SF)]}
+    g.evaluate("()=>{const d=document.getElementById('dlg');d.close()}"); g.set_input_files('#zz',state(D2,tmp)); g.evaluate("()=>{__app.petStart([document.getElementById('zz').files[0]])}"); g.wait_for_selector('#ptid',timeout=90000); ck('suggests the home on the county printout',g.input_value('#ptid'),D['parcel']); g.click('#dlg [data-d=y]'); g.wait_for_function('()=>__app.pk()&&__app.pk().pet')
+    q=g.evaluate("()=>{const p=__app.pk();return {est:p.pet.est,th:p.pet.theirs,now:p.pet.now,ps:p.psales.map(x=>[x.parcel,x.price,x.date]),tx:p.comps.filter(e=>e.tx).length,ev:p.ev.map(e=>e.k),r:p.ev.map(e=>[e.k,__app.evResp(e)])}}")
+    ck('amounts in the ruled boxes',[q['est'],q['th']],[D2['B'],D['N']]); ck('value on the county printout',q['now'],D['N']); ck('every row of the typed table',q['ps'],[[r[1],r[2],'2025-0%d-11'%(i+3)] for i,r in enumerate(D2['tab'])]); ck('no more than three of theirs go in the grid on their own',q['tx']<=3,True)
+    ck('the points they made',sorted(q['ev']),sorted(['list','model','change','assess','visit','tax'])); ck('each point has an answer, and only the inspection date is left to fill in',[k for k,v in q['r'] if '[' in v],['visit'])
     ck('nothing sent out',[u for u in out if not(MAP.match(u) or PACS.search(u) or PIC.match(u))],[]); ck('page errors',er,[]); b.close()
 assert not bad
