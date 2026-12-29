@@ -31,7 +31,10 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 
 ## Appeal packets, stipulations, and letters
 
-Office view only, in English. Press **Appeal packets** at the top, then **Add an appeal PDF**, or drop the PDF anywhere on the page. Or pick a home first and press **Appeal packet or stipulation**.
+Office view only, in English. There are two ways to start, and neither one closes off the other.
+
+- **From a property.** You do not need the appeal. Pick a home and press **Appeal packet**, or press **Appeal packets** at the top and type a parcel number or address. The packet opens on its sales. It can be worked on, saved, and printed as a draft. When the petition comes in, add it on step 1 or drop it on the page. It joins the packet you started and keeps what you did.
+- **From an appeal.** Press **Appeal packets**, then **Add an appeal PDF**, or drop the PDF anywhere on the page.
 
 1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075 and the county's online petition. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
 2. **Sales.** Start from the tool's picks, with the taxpayer's own sales beside them. A sale confirmed once stays confirmed for every packet. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
@@ -157,6 +160,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_wider.py       checks the public page's wider search and home links
     python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
+    python3 tests/check_start.py       starts packets from a parcel alone, then adds a made up petition
     python3 tests/check_owner_view.py  checks the owner's view, shared links, and the market change section
     node tests/check_units.js          checks how unit counts are read from made up notes
 
