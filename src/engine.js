@@ -135,6 +135,8 @@ const median=a=>{ if(!a.length) return null; const b=[...a].sort((x,y)=>x-y),m=b
 /* ===== Sales of several parcels ===== */
 function gapAt(a,b){ if(!a.poly||!b.poly) return null; let m=1/0,at=null; for(const [P,Q] of [[a.poly,b.poly],[b.poly,a.poly]]) for(const p of P) for(let i=0;i<Q.length;i++){ const A=Q[i],B=Q[(i+1)%Q.length],x=B[0]-A[0],y=B[1]-A[1],l=x*x+y*y,t=l?clamp(((p[0]-A[0])*x+(p[1]-A[1])*y)/l):0,qx=A[0]+t*x,qy=A[1]+t*y,d=Math.hypot(p[0]-qx,p[1]-qy); if(d<m){ m=d; at=[(p[0]+qx)/2,(p[1]+qy)/2]; } } return {d:m,at}; }
 const inside=(x,y,P)=>{ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [a,b]=P[i],[d,e]=P[j]; if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a) c=!c; } return c; };
+/* the public page brings the answer for every recorded sale of several parcels, because the outlines arrive last */
+let NEAR=null,LOTSIN=true;
 let LAND=[],LG=null; /* every parcel, to see whether someone else's land sits in between */
 function landAt(x,y,skip){ if(!LG){ LG=new Map(); LAND.forEach(p=>{ if(!p.poly) return; let a=1/0,b=1/0,c=-1/0,d=-1/0; for(const z of p.poly){ if(z[0]<a) a=z[0]; if(z[0]>c) c=z[0]; if(z[1]<b) b=z[1]; if(z[1]>d) d=z[1]; } for(let i=Math.floor(a/1000);i<=Math.floor(c/1000);i++) for(let j=Math.floor(b/1000);j<=Math.floor(d/1000);j++){ const k=i*100000+j,g=LG.get(k); if(g) g.push(p); else LG.set(k,[p]); } }); } const g=LG.get(Math.floor(x/1000)*100000+Math.floor(y/1000)); return !!g&&g.some(p=>!skip.includes(p.id)&&inside(x,y,p.poly)); }
 /* next door: touching, or up to 80 feet apart with no other parcel in between, such as straight across a street */
@@ -145,7 +147,7 @@ function combine(ps,sale){
   const m=[...ps].sort((a,b)=>(b.tsf||0)-(a.tsf||0)||(b.av||0)-(a.av||0)||(b.lot||0)-(a.lot||0)||(a.id<b.id?-1:1))[0],o=[m,...ps.filter(p=>p!==m)],sum=k=>{ const v=o.map(p=>p[k]).filter(has); return v.length?v.reduce((a,b)=>a+b,0):null; },homes=o.reduce((n,p)=>n+own(p),0),u={...m,lot:sum("lot"),av:sum("av")};
   if(o.filter(p=>p.sf>0).length>1) for(const k of ["sf","tsf","bsf","ubs","bd","ba","gar","porch"]) u[k]=sum(k);
   let tv; const calc=()=>{ if(o.some(p=>!p.poly)) return null; const seen=[o[0]],left=o.slice(1); let go=true; while(go&&left.length){ go=false; for(let i=left.length-1;i>=0;i--) if(seen.some(s=>nextDoor(s,left[i]))){ seen.push(...left.splice(i,1)); go=true; } } return !left.length; };
-  u.pk={ids:o.map(p=>p.id),n:o.length,homes,parts:o,get touch(){ return tv===undefined?tv=calc():tv; }}; if(sale) u.sale=sale; return u; }
+  u.pk={ids:o.map(p=>p.id),n:o.length,homes,parts:o,get touch(){ if(tv!==undefined) return tv; if(NEAR){ const k=o.map(p=>p.id).sort().join(); if(NEAR.has(k)) return tv=NEAR.get(k); } return LOTSIN?tv=calc():null; }}; if(sale) u.sale=sale; return u; }
 /* finds sales recorded on more than one parcel. Excise number first; without one, same date, price and deed */
 function linkSales(P){ LAND=P; LG=null; const G=new Map(),st={packs:0,parcels:0,guess:0,odd:0}; for(const p of P){ p.sales=(p.sales||[]).filter(Boolean).sort((a,b)=>b.t-a.t); for(const s of p.sales){ const k=s.exc?"e"+s.exc:"g"+s.t+"|"+s.price+"|"+(s.deed||""); let g=G.get(k); if(!g) G.set(k,g=[]); if(!g.some(x=>x[0]===p)) g.push([p,s]); } }
   for(const [k,g] of G){ if(g.length<2) continue; const guess=k[0]==="g",ps=g.map(x=>x[0]);

@@ -2,6 +2,24 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.30 (December 28, 2026), phones
+
+Requested by Danny Hagen after a deep dive into using this page on a phone. The sales picked for each home did not change. On a computer the page works as before, except that it also loads in order and can be searched sooner.
+
+- **Search works before everything has loaded.** The homes now arrive in three parts: addresses, then sales, then lot lines. On a weak signal a person can search after about 4 seconds. It was about 24, and the screen was blank until then. If the connection drops, the page says so and offers to try again.
+- **Back closes the open window or the map and keeps the home.** It used to leave the page.
+- **More sales fit on the screen.** Remove moved inside the opened sale, and Add sits at the end of its row.
+- **Plus and minus on the map,** and the box for a home sits at the bottom with a full size close button.
+- **The four step bar is gone on phones.** Computers still have it.
+- **One search box** finds an address or a parcel number on phones.
+- **The report shows on the phone** in a layout that fits, with Save as PDF or print, and Share. The printed page is the same one page letter size report.
+- **Compare:** the sale tabs stay in view, Next goes to the next sale, and this home's column shows its assessed value.
+- **Large text and zoom** no longer cover or cut off words, at up to 200 percent.
+- **Every link and button is at least 44 pixels tall.**
+- **A texted link shows a title, a line, and a picture,** and the page has an icon for a home screen.
+- **Use my location** finds the lot a person is standing on. The location is used once and not saved.
+- **A phone held sideways** has one short bar on top.
+
 ## 0.29 (December 28, 2026), what people expect from a home site
 
 Requested by Danny Hagen after a part by part audit against Zillow and Redfin. The sales picked for each home did not change.

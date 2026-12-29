@@ -2,6 +2,10 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.30 (December 28, 2026), shared phone fixes
+
+Nothing changes on a computer. On a phone, the page picks up the map buttons, larger targets, large text, and report preview made for the public page.
+
 ## 0.29 (December 28, 2026), calmer top, one set of numbers, and the owner's view
 
 Requested by Danny Hagen after a part by part audit against Zillow and Redfin. The sales picked for each property did not change.
