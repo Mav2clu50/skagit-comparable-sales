@@ -10,8 +10,8 @@ src/settings-public.js. A settings file saved from the office page can stand in 
 src/house-public.json for the public page. Neither one reaches the other page.
 The respond or stipulate lines are taken out of that file on the way in, because anything built here is public.
 
-The two pages are separate files. Office only code sits between /*OFFICE*/ and /*/OFFICE*/ in src, or in group.js, packet.js
-and petition.js, and is cut out of the public page. The build stops if any of it is left.
+The two pages are separate files. Office only code sits between /*OFFICE*/ and /*/OFFICE*/ in src, or in group.js, ownerview.js,
+packet.js and petition.js, and is cut out of the public page. The build stops if any of it is left.
 """
 import base64, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
@@ -42,6 +42,11 @@ def public_data(d):
     j = json.dumps(J, separators=(",", ":"), ensure_ascii=False).encode()
     return base64.b64encode(gzip.compress(struct.pack("<I", len(j)) + j + raw[4 + n:], 9, mtime=0)).decode()
 
+def public_rule():
+    """The public page's standard settings, under other names, so the office page can show what an owner sees."""
+    f = os.path.join(here, "house-public.json"); h = json.loads(rd("house-public.json")) if os.path.exists(f) else {}
+    return rd("settings-public.js").replace("const DEF=", "const DEFP=") + "const BAKEDP=" + json.dumps(h.get("cfg", h)) + ";\n"
+
 view = "public" if "public" in sys.argv[1:] else "office"
 sheet = rd("skagit-tool-style.css"); look, fonts = sheet.split("/* Fonts, built in", 1)  # the shared Skagit style, with its fonts at the end
 t = rd("tpl.html").replace("/*FONTS*/", "/* Fonts, built in" + fonts).replace("/*STYLE*/", look + rd("look.css"))
@@ -53,7 +58,7 @@ t = t.replace("/*TABLES*/", (rd("landtables.js") if view == "office" else stub) 
 t = t.replace("/*MAPCOLOR*/", rd("mapcolor.js"))  # the Color by box, with its editor on the office page
 t = t.replace("/*REPORT*/", rd("report.js"))  # the reports
 t = t.replace("/*WIDER*/", rd("wider.js"))  # the wider search, and links, of the public page
-t = t.replace("/*PACKET*/", rd("group.js") + rd("packet.js") + rd("petition.js") if view == "office" else "")  # the sales summary and appeal packets go inside app.js
+t = t.replace("/*PACKET*/", rd("group.js") + rd("ownerview.js") + public_rule() + rd("packet.js") + rd("petition.js") if view == "office" else "")  # the sales summary and appeal packets go inside app.js
 OPEN, SHUT = "/*OFFICE*/", "/*/OFFICE*/"
 def cut(t, keep):
     """Keeps or removes everything between the office marks. The marks themselves never reach the page."""
