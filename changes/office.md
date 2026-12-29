@@ -2,7 +2,7 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
-## 0.28 (draft), the office's own voice and the Board's 2025 orders
+## 0.28 (December 28, 2026), the office's own voice and the Board's 2025 orders
 
 Requested by Danny Hagen, who wants the drafts to keep the voice of the office's responses.
 
