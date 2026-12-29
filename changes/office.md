@@ -2,6 +2,20 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.32 (December 29, 2026), the same sales as the public page
+
+Requested by Danny Hagen, who found different sales for one home on the two pages.
+
+- **The list shows the most similar sales.** This page also tried to show one more desirable and one less desirable sale. That swapped in sales that were farther away or less alike. The public page stopped doing it in 0.23.
+- **Appeal packets follow the same rule,** so an owner who looks up the home is less likely to see sales that are not in the packet.
+- **The rule is still in Settings,** under Choosing the top sales. Settings already saved in a browser, saved presets, and settings files from before 0.32 turn it off once.
+
+**What still differs.** When fewer than five close sales exist, the public page looks further to fill its list. A packet still does not look for one sale above and one below the assessed value, because its conclusion says where the value falls. The lists try to.
+
+**What was learned.** Tried on 605 single family homes, about half had a different sale on the two pages. The sales swapped in were a median of 0.8 miles away against 0.5, scored 77 against 81, and 55 percent were in the same neighborhood against 75. With the rule off, 14 percent differ, nearly all because the list was short.
+
+**What was checked.** `tests/check_picks.py` works out the picks a second way, with the rule off and with it on.
+
 ## 0.31 (December 29, 2026), start an appeal packet from a parcel
 
 Requested by Danny Hagen. The number 0.30 is taken by the phone work waiting for review.
