@@ -28,12 +28,18 @@ def rex(pat, new, n=1):
 # ---- the homes
 rex(r'(<script[^>]* id="dat">)[^<]*(?=</script>)', '<script type="text/plain" id="dat">@@DATA@@')
 
+# Skagit's homes land in three parts so a phone can search early. A made page holds its homes in one part, which the same code also reads
+rex(r'\n<script type="text/plain" id="d\d">[^<]*</script>\s*<script>window\.part_&&part_\(\d\)</script>', "", 3)
+sub("const d=await unpackHomes(dat);", 'const d=await unpackHomes(dat); document.body.classList.remove("wait");'); sub("}catch(e){ boot(S.D); toast(", '}catch(e){ document.body.classList.remove("wait"); toast(')
+
 # ---- comments that only describe Skagit
 t = re.sub(r"/\*(?:(?!\*/).)*?(?:[Ss]kagit|PACS)(?:(?!\*/).)*\*/", "", t, flags=re.S)
 
 # ---- the top of the page. Marks like @@OFFICE@@ are filled in by the maker, already safe for HTML
-rex(r"<title>Skagit[^<]*</title>", "<title>Comparable sales, @@PLACE@@</title>")
+rex(r"<title>Comparable Sales, Skagit[^<]*</title>", "<title>Comparable sales, @@PLACE@@</title>")
 rex(r'<meta name="claude:search"[^>]*>', "")
+sub("sold for in Skagit County, Washington. Looking", "sold for in @@PLACE@@. Looking"); sub('og:site_name" content="Skagit County Assessor"', 'og:site_name" content="@@OFFICE@@"')
+sub("Comparable sales from the Skagit County Assessor. Looking", "Comparable sales from @@OFFICE@@. Looking"); rex(r'<meta property="og:image".*?<meta name="twitter:card"[^>]*>', "")   # the picture a texted link shows is Skagit's
 sub('<span class="hh">Skagit County</span>', '<span class="hh">@@PLACE@@</span>')
 rex(r'alt="Skagit County seal" src="data:image/png;base64,[^"]*"', 'alt="@@SEALALT@@" src="@@SEAL@@"')
 sub("<h1>Comparable Sales</h1><span>Skagit County Assessor</span>", "<h1>Comparable Sales</h1><span>@@OFFICE@@</span>")
@@ -60,9 +66,9 @@ sub("version ${VER}, prototype".replace("version", "Version"), "Version ${VER}${
 sub("`Tool version ${VER}, prototype`", "`Tool version ${VER}${O.test?\", in testing\":\"\"}`")
 rex(r"`Prototype with real Skagit homes\$\{d\.asof\?` as of (.*?)`:\"\"\}\. \$\{S\.pub\?\"Looking here never changes your value\.\":.*?\}`; \}",
     '`${O.test?"In testing. ":""}Homes and sales as of ${O.asof}. Looking here never changes your value.`; }')
-sub("Loading Skagit homes", "Loading homes", 2)
+sub("Loading Skagit homes", "Loading homes", 3)
 sub("80,000 properties are opening. This takes a few seconds.", "${O.n} properties are opening. This takes a few seconds.")
-sub('name:"Skagit County data"', 'name:"Homes"')
+sub('name:"Skagit County data"', 'name:"Homes"', 2)
 sub("the county assessor makes the official determination of assessed value", "the assessor's office makes the official determination of assessed value", 4)
 sub('NOTAP="From county records.', 'NOTAP="From our office\'s records.')
 sub("comes from county records and real sales.", "comes from our records and real sales.", 2)
@@ -103,20 +109,27 @@ sub('if(S.pub&&(new URLSearchParams', 'if(O.es&&S.pub&&(new URLSearchParams')
 
 # ---- parcel numbers: any letters, digits, dashes, dots, or spaces, shown just as the office writes them
 sub("id:P.map(p=>+p.id.slice(1))", "id:P.map(p=>p.id)"); sub('id:"P"+J.id[i]', "id:J.id[i]")
-rex(r'why:ok\?"":"Deed type: "\+\(J\.d\[d\]\?nice\(J\.d\[d\]\):"unknown"\),src:"deed"', 'no:!ok,why:ok?"":J.d[d]?"Kind of sale: "+nice(J.d[d]):"Not marked as a market sale",src:J.rt?"office":"deed"')
+rex(r'why:ok\?"":"Deed type: "\+\(J\.d\[d\]\?nice\(J\.d\[d\]\):"unknown"\),src:"deed"', 'no:!ok,why:ok?"":J.d[d]?"Kind of sale: "+nice(J.d[d]):"Not marked as a market sale",src:J.rt?"office":"deed"', 2)
 sub('if(!deedOn(s.deed,Q)) return "deed"', 'if(s.no) return "deed"')
-sub('unver:true,asof:d.asof', 'unver:!O.coded,asof:d.asof'); sub(" pacsStart(); fromLink();", " fromLink();")
+sub('unver:true,asof:d.asof', 'unver:!O.coded,asof:d.asof'); sub('unver:true,asof:WAIT.asof', 'unver:!O.coded,asof:WAIT.asof'); sub(" pacsStart();", "", 2)
 rex(r"  function parcel\(v\)\{.*?\n(?=  function address)", '''  let NK=null; const nk=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,"");
   function parcel(v){ const t=nk(v); if(t.length<2||!/\\d/.test(t)) return null; if(!NK) NK=parcels.map(p=>[nk(p.id),p]); const z=t.replace(/^0+/,""),r=NK.filter(k=>k[0].startsWith(t)||(z&&k[0].replace(/^0+/,"").startsWith(z))); r.sort((a,b)=>(b[0]===t)-(a[0]===t)||a[0].length-b[0].length||(a[0]<b[0]?-1:1)); return {how:"",rows:r.slice(0,12).map(([k,p])=>({k:"i",p,ct:town(p)||""}))}; }
 ''')
 sub('const p=IDS.get("P"+W[0]); if(p)', 'const p=((parcel(W[0])||{rows:[]}).rows[0]||{}).p; if(p&&nk(p.id)===nk(W[0]))')
 sub("Parcel number, P is optional", "Parcel number", 2); sub("Número de parcela, la P es opcional", "Número de parcela")
-sub('q.inputMode=pc?"numeric":"text"', 'q.inputMode="text"')
+sub('q.inputMode=pc&&!one_()?"numeric":"text"', 'q.inputMode="text"')
 sub(r"const m=/^#(P\d+)(?:&(.*))?$/.exec(location.hash||\"\")".replace('\\"', '"'), 'const m=/^#([^&]+)(?:&(.*))?$/.exec(location.hash||""); if(m) try{ m[1]=decodeURIComponent(m[1]); }catch(e){}')
 sub(r'ids=v=>String(v||"").split(",").filter(i=>/^P\d+$/.test(i)&&PARC(i))', 'ids=v=>String(v||"").split(",").map(i=>{ try{ return decodeURIComponent(i); }catch(e){ return i; } }).filter(i=>PARC(i))')
 sub('"#"+[S.base,S.withs.length&&"with="+S.withs.join(","),', '"#"+[encodeURIComponent(S.base),S.withs.length&&"with="+S.withs.map(encodeURIComponent).join(","),')
 sub('"sales="+[...S.sel].join(",")', '"sales="+[...S.sel].map(encodeURIComponent).join(",")')
 sub(r"const pc=/^p?\s*\d{4,}$/i.test(v)", r"const pc=/\d/.test(v)&&!/[a-z]{3}/i.test(v)")
+
+# ---- "Use my location" works when the office's map came in degrees, because then the page knows where on earth it is
+sub("const [x,y]=SP(e.coords.latitude,e.coords.longitude);", "const x=(e.coords.longitude-O.geo[0])*365221.4*Math.cos(O.geo[1]*Math.PI/180),y=(e.coords.latitude-O.geo[1])*364500;")
+sub("S.pub&&navigator.geolocation?`", "S.pub&&O.geo&&navigator.geolocation?`"); sub('$("zme").onclick=locate;', '$("zme").onclick=locate; $("zme").hidden=!O.geo;')
+sub(" If you are at home, <b>Use my location</b> finds the lot you are on. We do not save where you are.", '${O.geo?" If you are at home, <b>Use my location</b> finds the lot you are on. We do not save where you are.":""}')
+sub("if(!B||x<B[0]||x>B[2]||y<B[1]||y>B[3]){", "if(!B||x<B[0]-600||x>B[2]+600||y<B[1]-600||y>B[3]+600){")   # the edges are the middles of the outside lots
+sub("You are not in Skagit County right now.", "You are not in the area this page covers right now.", 2); sub("no está en el condado de Skagit.", "no está en el área que cubre esta página.")
 
 # ---- areas, maps, and lists that are only Skagit's
 rex(r"const CYCLES=\{.*?\},CYR=\{.*?\},cyOf=p=>p&&\(p\.cy\|\|CYR\[p\.reg\]\)\|\|0;", "const CYCLES={},CYR={},cyOf=()=>0;")
