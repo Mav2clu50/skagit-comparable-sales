@@ -111,6 +111,7 @@ The page is one file, `index.html`, built from the parts in `src/`. Appeal packe
 
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html. Build the office view first
+    python3 src/social.py           the picture a texted link shows, social.png. Only needed when the seal or its words change
 
 Build both every time. What only the public page does, the wider search and the link for each home, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
@@ -156,6 +157,7 @@ The pages share their data, matching rules, and look, so a fix is made once. Eac
 Run these after a change. They need `pip install playwright` and `playwright install chromium`, plus what each file lists at its top.
 
     python3 tests/check_split.py       checks that a change to one page did not change the other
+    python3 tests/check_phone.py       checks the public page on phones: loading, Back, fit, target size, the report, and my location
     python3 tests/check_colors.py      checks the map colors, their ranges, and the office page's editor
     python3 tests/check_picks.py       works out the top five a second way
     python3 tests/check_groups.py      works out the office page's sales summary a second way

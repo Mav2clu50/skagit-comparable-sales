@@ -46,7 +46,13 @@ const plainW=h=>S.pub&&S.subj&&bare(S.subj)&&LANG==="en"?h.replace(/This home/g,
 /* ----- a link for each home. It rides after the # sign, which the browser keeps to itself and never sends to a server ----- */
 let LINKED=null,LNKON=false;
 const linkOf=()=>!S.subj?"":"#"+[S.base,S.withs.length&&"with="+S.withs.join(","),S.perSet&&"dates="+(S.per==="custom"?`${S.F.from||""}_${S.F.to||""}`:S.per),S.mine&&"sales="+[...S.sel].join(",")].filter(Boolean).join("&");
-function toLink(){ if(!S.pub||!LNKON) return; const h=linkOf(); if(h===(location.hash||"")) return; try{ const go=S.base&&S.base!==LINKED?"pushState":"replaceState"; LINKED=S.base; history[go](null,"",h||location.pathname+location.search); }catch(e){ LNKON=false; } }
+/* ----- the Back button on a phone. An open window, and the map, each take one step in the history, so Back closes them and keeps the home -----
+   OV holds what is open. When a person closes it with a button instead, its step is taken back out, and SKIP says that step was ours */
+const OV=[]; let SKIP=0;
+function ovOpen(k){ if(!S.pub||!phone()||OV.includes(k)) return; try{ history.pushState({ov:k},"",location.href); OV.push(k); }catch(e){} }
+function ovClose(k){ const i=OV.indexOf(k); if(i<0) return; OV.splice(i,1); SKIP++; history.back(); }
+function onBack(){ if(!S.pub) return; if(SKIP){ SKIP--; toLink(); return; } const k=OV.pop(); if(k){ k==="dlg"?dlg.close():mapv(false); toLink(); return; } if(LNKON){ if(dlg.open) dlg.close(); fromLink(); } }
+function toLink(){ if(!S.pub||!LNKON||SKIP) return; const h=linkOf(); if(h===(location.hash||"")) return; try{ let go=S.base&&S.base!==LINKED?"pushState":"replaceState"; if(go==="pushState"&&OV.length){ go="replaceState"; OV.length=0; } LINKED=S.base; history[go](null,"",h||location.pathname+location.search); }catch(e){ LNKON=false; } }
 function fromLink(){ if(!S.pub) return false; const m=/^#(P\d+)(?:&(.*))?$/.exec(location.hash||""); LNKON=false; try{ if(!m||!PARC(m[1])){ if(S.subj) clearHome(); return false; }
   const o=Object.fromEntries((m[2]||"").split("&").map(x=>x.split("="))),ids=v=>String(v||"").split(",").filter(i=>/^P\d+$/.test(i)&&PARC(i)).slice(0,20),d=o.dates||""; S.perSet=false; S.per=pubPer(HOUSE.per); delete S.F.from; delete S.F.to;
   if(["v9","12","24"].includes(d)){ S.per=d; S.perSet=true; } else if(/^(\d{4}-\d\d-\d\d)?_(\d{4}-\d\d-\d\d)?$/.test(d)&&d!=="_"){ const [a,b]=d.split("_"); S.per="custom"; S.perSet=true; if(a) S.F.from=a; if(b) S.F.to=b; }

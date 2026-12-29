@@ -11,7 +11,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); bad = []
 def ok(name, v, note=""):
     print(("ok    " if v else "FAIL  ") + name + (f"  {note}" if note else "")); v or bad.append(name)
 
-txt = {v: re.sub(r'<script[^>]* id="dat">[^<]*</script>', "", open(os.path.join(root, f), encoding="utf-8").read()) for v, f in (("office", "index.html"), ("public", "public.html"))}
+txt = {v: re.sub(r'<script[^>]* id="d(?:at|[0-2])">[^<]*</script>|content="https://[^"]*/social\.png"', "", open(os.path.join(root, f), encoding="utf-8").read()) for v, f in (("office", "index.html"), ("public", "public.html"))}
 for w in ("stipulat", "petition", "appeal packet", "PKSTD", "openSet", "openData", "saveHouse", "adv:", "index.html", "github", "office view"):
     ok(f"public file has no '{w}'", w.lower() not in txt["public"].lower())
 m = re.search(r"adv:\{[^}]*\}", txt["office"]).group(0)

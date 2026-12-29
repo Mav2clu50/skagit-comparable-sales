@@ -38,6 +38,44 @@
 /* menu bar of filters */
 .sk #bar{border:0;padding:0;gap:0;overflow:visible}
 
+/* ===== Phones =====
+   Loading, one row for each sale, thumb sized targets, a docked map box, large text, and a phone held sideways */
+.sk .ldg.pad,.sk.home .ldg.pad{display:grid!important;gap:8px}.sk.home.wait .ldg h2{font-size:var(--size-price)}.sk .ldg p{margin:0}.ldb{display:block;height:6px;border:1px solid var(--ink);background:linear-gradient(90deg,var(--sheet-blue) 0 35%,#fff 35%) 0 0/300% 100%;animation:ldb 1.6s linear infinite}@keyframes ldb{from{background-position:120% 0}to{background-position:-20% 0}}
+.wait #nav,.wait #bar,.wait #mc,.wait #ml{visibility:hidden}.sk .rm2{display:none}.sk #mc .pz{display:none}
+#prt{display:none}@media print{body.prt{display:block!important;height:auto!important;overflow:visible!important;background:#fff}body.prt>*{display:none!important}body.prt>#prt{display:block!important}}
+@media print{html:has(body.prt){height:auto!important}}
+@media(max-width:899px){
+ /* 44 pixel targets. The extra room reaches past the words without pushing them apart */
+ .sk .tx,.sk .plinks a,.sk .foot a,.sk #dlg p>a,.sk a[href^="tel:"]{display:inline-block;padding:11px 4px;margin:-11px -4px;min-height:44px}.sk .plinks .tx{padding:11px 4px;margin:0 -4px}.sk .plinks a{margin:0 -4px}.sk .plinks li>.su{margin-top:-8px!important}.tx2{gap:22px}
+ .sk details>summary{min-height:44px}.sk #ml select{max-width:46vw}.sk .menu button,.sk #ac button{min-height:52px}
+ .sk #mc{display:grid;justify-items:end;gap:10px;pointer-events:none}.sk #mc>*{pointer-events:auto}.sk #mc .pz{display:grid;place-items:center;width:48px;height:48px;padding:0;font-size:1.5rem;font-weight:700;background:#fff;border:2px solid var(--ink)}.sk #mc #zo2{margin-top:-12px}.sk:not(.pub) #mc #zme{display:none}
+ .sk #pop{left:0!important;right:0;top:auto!important;bottom:0;width:auto;border-width:2px 0 0;padding:12px var(--edge) 16px;z-index:6}.sk #pop .px{width:48px;height:48px;min-height:48px;margin:-10px -12px -8px 0;padding:0;font-size:1.25rem;color:var(--ink);text-decoration:none}.sk #pop .row button{min-height:48px;flex:1 1 auto}.sk #pop .row .px{flex:none}
+ body.sk.mapv #toast{top:118px;bottom:auto;right:76px;left:10px;margin:0;transform:none;width:auto;max-width:none}
+ .sk .ctop{position:sticky;top:50px;z-index:2;background:#fff;display:grid;gap:10px;margin:-16px calc(-1*var(--edge)) 0;padding:12px var(--edge) 10px;border-bottom:1px solid var(--line)}.sk .ctop h3{font-size:var(--size-row)}
+ .sk .wb{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}.sk .rpv{padding:0!important;border-top:2px solid var(--ink)}
+}
+@media(max-width:899px){
+ .sk.pub .stp{display:none}
+ /* one box finds an address or a parcel, so the switch is not needed, and the results sit higher than the keyboard */
+ .sk.pub #by,.sk.pub.home:not(.mapv) #by,.sk.pub #find:focus-within #by,.sk.pub.typing #by{display:none}
+ .sk.pub.home.typing:not(.mapv) .ttl,.sk.pub.home.typing:not(.mapv) #pitch{display:none}.sk.pub.home.typing:not(.mapv) #seal{width:44px;height:44px;margin-left:-22px;top:3px;border-width:0}.sk.pub.home.typing:not(.mapv) #find{margin-top:10px}
+ .sk.pub #ac{max-height:min(440px,calc(100dvh - 130px))}
+ .sk.pub .prow{display:grid;grid-template-columns:minmax(0,1fr)}.sk.pub .prow.in>button{display:none}.sk.pub .prow .rm2{display:block;min-height:44px;margin-top:4px;justify-self:start}
+ .sk.pub .prow.ad>*{grid-area:1/1}.sk.pub .prow.ad>button{align-self:start;justify-self:end;margin:calc(12px + 3.05rem) var(--edge) 0 0;min-height:44px;min-width:64px;z-index:1}.sk.pub .prow.ad summary{min-height:calc(20px + 3.05rem + 44px)}.sk.pub .prow.ad .sk-row-full{padding-right:80px}
+ /* very large text, or a page zoomed far in: under 20 letters across */
+ .sk.narrow .hl,.sk.narrow #lng{display:none!important}.sk.narrow .hr{margin-left:auto}.sk.narrow #seal.sk-seal,.sk.narrow.home:not(.mapv) #seal{left:var(--edge)!important;margin-left:0!important;width:44px!important;height:44px!important;top:3px;border-width:0}.sk.narrow.home:not(.mapv) .ttl{margin-top:16px}.sk.narrow #find{margin-top:10px}.sk.narrow #stkT{min-width:0}.sk.narrow #stkM{padding:0 4px}.sk.narrow #mc{margin-top:54px}
+ .sk.narrow #dlg table:not(.duo) td,.sk.narrow #dlg table:not(.duo) th{display:block;text-align:left;padding:2px 0;border:0;width:auto!important;white-space:normal}.sk.narrow #dlg table:not(.duo) tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.sk.narrow #hd h1{font-size:min(1.375rem,11vw)!important}
+ .sk.narrow #nav button{font-size:min(1rem,6.2vw);padding:6px 2px}.sk.narrow #q{font-size:min(1.125rem,7.4vw)!important;text-overflow:ellipsis}.sk.narrow #stkT{font-size:min(1rem,7vw)}.sk.narrow #stkM,.sk.narrow #bMenu,.sk.narrow #lng button{font-size:min(1rem,7vw)!important}.sk.narrow .dh h2{font-size:min(1rem,7vw)}
+ .sk.narrow .sk-row>summary,.sk.narrow .sk-row-flat{grid-template-columns:auto minmax(0,1fr) auto}.sk.narrow .sk-row-right{grid-column:2;text-align:left;justify-items:start}.sk.narrow .sk-row .sk-plus{grid-column:3;grid-row:1}.sk.narrow .sk-num{font-size:min(1.375rem,9vw)}.sk.pub.narrow .prow.ad>button{position:static;grid-area:auto;margin:0 var(--edge) 14px 40px;justify-self:start}.sk.pub.narrow .prow.ad .sk-row-full{padding-right:0}
+ .sk.narrow .duo thead{display:none}.sk.narrow .duo tr{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:8px 0;border-bottom:1px solid var(--line)}.sk.narrow .duo td{font-size:min(1rem,7.4vw);letter-spacing:0;border:0;padding:2px 0;width:auto!important;overflow-wrap:anywhere}.sk.narrow .duo td:first-child{grid-column:1/-1;font-weight:700!important}.sk.narrow .duo td[colspan]{grid-column:1/-1}.sk.narrow .duo td:nth-child(2){text-align:left}
+ .sk.narrow .tabs5 button{font-size:min(1.0625rem,7vw)}.sk.narrow .pair{grid-template-columns:1fr}.sk.narrow dl>div,.sk.narrow .sk-key{flex-wrap:wrap}.sk.narrow button{white-space:normal}.sk.narrow .seg{flex-wrap:wrap}.sk.narrow .seg button{font-size:min(1rem,8vw);padding-left:10px;padding-right:10px}.sk.narrow .prow.ad>button{font-size:1rem}
+}
+/* held sideways: one short bar on top, and a slim one below */
+@media(min-width:500px) and (max-width:899px) and (max-height:480px){
+ .sk #nav button{min-height:44px}.sk:not(.home) #seal{display:none}.sk:not(.home) #find{position:absolute;top:3px;left:190px;right:88px;margin:0;z-index:4}.sk:not(.home) #q{min-height:44px}.sk:not(.home) #qx{min-height:44px}.sk:not(.home) #find~*{margin-top:0}
+ .sk.home:not(.mapv) #seal{width:44px!important;height:44px!important;margin-left:-22px!important;top:3px!important;border-width:0!important}.sk.home:not(.mapv) .ttl span{display:none}.sk.home:not(.mapv) .ttl{margin-top:12px!important}.sk.home:not(.mapv) #pitch{margin:4px var(--edge) 8px}
+}
+
 /* the list */
 .sk .rfx{color:#3A4046;grid-column:2/-1}.sk .rfx .nw{white-space:nowrap}.sk .ownl{padding-top:8px;padding-bottom:0}.sk .plinks .su{margin:0}.sk .plinks .tx{padding:4px 0;text-align:left;white-space:normal;font-weight:400}.sk .plinks li>*{vertical-align:top}
 /*OFFICE*/.sk .ovl{margin:0;padding-left:26px;display:grid;gap:10px}.sk .ovl li::marker{font-weight:700}.sk .ovl li>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}.sk .ovl .su{display:block}.sk .grp1{padding:9px var(--edge);border-bottom:1px solid var(--line)}.sk:not(.pub) #pitch{display:none!important}.sk.home:not(.pub) .ttl{padding-bottom:12px}/*/OFFICE*/

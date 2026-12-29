@@ -29,7 +29,7 @@ def public_data(d):
         except Exception: b = p.chromium.launch(channel="chrome")
         g = b.new_page(); g.set_default_timeout(300000); g.route(re.compile(r"^https?://"), lambda r: r.abort())
         g.goto("file://" + os.path.join(root, "index.html")); g.wait_for_function("() => window.__app && !document.getElementById('dat').textContent && __app.S.D.parcels.length > 5000")
-        r = g.evaluate("() => { const o = {id: []}, K = ['ls', 'vg', 'bk', 'cy', 'vt', 'view']; for (const k of K) o[k] = []; for (const p of __app.S.D.parcels) { o.id.push(+p.id.slice(1)); for (const k of K) o[k].push(p[k] || p[k] === 0 ? p[k] : null); } return o; }"); b.close()
+        r = g.evaluate("() => { const o = {id: []}, K = ['ls', 'vg', 'bk', 'cy', 'vt', 'view']; for (const k of K) o[k] = []; for (const p of __app.S.D.parcels) { o.id.push(+p.id.slice(1)); for (const k of K) o[k].push(p[k] || p[k] === 0 ? p[k] : null); } /* sales of several parcels, and whether the parcels sit side by side */ const at = new Map(__app.S.D.parcels.map((p, i) => [p.id, i])), seen = new Set(); o.near = []; for (const p of __app.S.D.parcels) for (const s of p.sales) if (s.pk && !seen.has(s)) { seen.add(s); const t = s.pk.touch; o.near.push([t === true ? 1 : t === false ? 0 : 2, ...s.pk.ids.map(i => at.get(i))]); } return o; }"); b.close()
     raw = gzip.decompress(base64.b64decode(d)); n = struct.unpack("<I", raw[:4])[0]; J = json.loads(raw[4:4 + n])
     if J["id"] != r["id"]: sys.exit("The office page holds different homes. Run python3 src/build.py first.")
     for k in ("lf", "lh", "bv"): J["c"].pop(k, None)
@@ -40,7 +40,44 @@ def public_data(d):
         if v not in at: at[v] = len(W); W.append(v)
     J["w"]["view"] = [[at[v] for v in r["view"]], W]; J["pub"] = 1
     j = json.dumps(J, separators=(",", ":"), ensure_ascii=False).encode()
-    return base64.b64encode(gzip.compress(struct.pack("<I", len(j)) + j + raw[4 + n:], 9, mtime=0)).decode()
+    return base64.b64encode(gzip.compress(struct.pack("<I", len(j)) + j + raw[4 + n:], 9, mtime=0)).decode(), r["near"]
+
+def in_parts(d, near):
+    """Splits the public homes in three, so a phone can search before everything has arrived: addresses first, then the homes and sales,
+    then the outlines of the lots. near says which sales of several parcels sit side by side, which the page would otherwise need the outlines for."""
+    import gzip, struct
+    raw = gzip.decompress(base64.b64decode(d)); n = struct.unpack("<I", raw[:4])[0]; J = json.loads(raw[4:4 + n]); B = raw[4 + n:]; o = 0
+    def vi():
+        nonlocal o
+        v = 0; s = 0
+        while True:
+            c = B[o]; o += 1; v |= (c & 127) << s; s += 7
+            if c < 128: break
+        return -((v + 1) >> 1) if v & 1 else v >> 1
+    def put(b, v):
+        v = -v * 2 - 1 if v < 0 else v * 2
+        while v > 127: b.append(v & 127 | 128); v >>= 7
+        b.append(v)
+    pos, lots = bytearray(), bytearray()
+    for _ in range(J["n"]):
+        m = vi(); put(pos, 1 if m else 0)
+        if not m: continue
+        put(pos, vi()); put(pos, vi()); put(lots, max(m, 0))
+        for _ in range(2 * max(m, 0)): put(lots, vi())
+    if o != len(B): sys.exit("The lot outlines did not unpack cleanly.")
+    first = {"n": J["n"], "asof": J["asof"], "id": [b - a for a, b in zip([0] + J["id"], J["id"])], "addr": J["addr"], "c": {k: J["c"].pop(k) for k in ("sf", "tsf")}, "w": {k: J["w"].pop(k) for k in ("city", "reg", "use")}}
+    for k in ("n", "asof", "id", "addr"): J.pop(k)
+    J["near"] = near
+    def blob(j, b=b""):
+        j = json.dumps(j, separators=(",", ":"), ensure_ascii=False).encode()
+        return base64.b64encode(gzip.compress(struct.pack("<I", len(j)) + j + bytes(b), 9, mtime=0)).decode()
+    return [blob(first), blob(J, pos), blob({}, lots)]
+
+SOCIAL = "https://mav2clu50.github.io/skagit-comparable-sales/social.png"  # the picture a texted link shows. It has to be a full address
+HEAD = f'''<meta name="description" content="See what homes like yours sold for in Skagit County, Washington. Looking here never changes your value.">
+<meta name="theme-color" content="#1D4F7A"><meta property="og:type" content="website"><meta property="og:site_name" content="Skagit County Assessor">
+<meta property="og:title" content="What did homes like yours sell for?"><meta property="og:description" content="Comparable sales from the Skagit County Assessor. Looking here never changes your value.">
+<meta property="og:image" content="{SOCIAL}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Skagit County seal, and the words What did homes like yours sell for?"><meta name="twitter:card" content="summary_large_image">'''
 
 def public_rule():
     """The public page's standard settings, under other names, so the office page can show what an owner sees."""
@@ -79,11 +116,16 @@ else:
     old = open(os.path.join(root, "index.html"), encoding="utf-8").read()
     data = re.search(r'<script[^>]* id="dat">([^<]*)</script>', old).group(1).strip()
 if view == "public":
-    data = public_data(data)
-t = t.replace("/*VIEW*/", view).replace("/*DATA*/", data)
-t = t.replace("<title>Skagit comparable sales</title>", f"<title>Skagit comparable sales, {view} view</title>\n<meta name=\"robots\" content=\"noindex\">")
+    # the page itself comes first, then its homes in three parts. A small script after each part hands it over as soon as it lands
+    parts = in_parts(*public_data(data))
+    after = "".join(f'<script type="text/plain" id="d{i}">{p}</script>\n<script>window.part_&&part_({i})</script>\n' for i, p in enumerate(parts))
+    data = "loading"; print("parts, in MB:", [round(len(p) * .75 / 1e6, 2) for p in parts])
+else: after = ""
+t = t.replace("/*VIEW*/", view).replace("/*DATA*/", data).replace("<!--PARTS-->", after)
+t = t.replace("<title>Skagit comparable sales</title>", ("<title>Skagit comparable sales, office view</title>" if view == "office" else "<title>Comparable Sales, Skagit County Assessor</title>\n" + HEAD) + "\n<meta name=\"robots\" content=\"noindex\">")
+if view == "public": t = t.replace('<body class="sk">', '<body class="sk pub home wait">')
 if view == "public":
-    seen = re.sub(r'<script[^>]* id="dat">[^<]*</script>', "", t)
+    seen = re.sub(r'<script[^>]* id="d(?:at|\d)">[^<]*</script>', "", t).replace(SOCIAL, "")
     left = [w for w in ("stipulat", "appeal packet", "petition", "packet", "adv.", "openSet", "openData", "index.html", "github", "office view") if w in seen.lower() or w in seen]
     if left: sys.exit("Office only text is still in the public page: " + ", ".join(left))
 out = os.path.join(root, "index.html" if view == "office" else "public.html")

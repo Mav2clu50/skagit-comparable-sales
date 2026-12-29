@@ -1335,4 +1335,33 @@ Sale price and sale date color every open market sale in the dates you picked.|E
 Photo of {*}|Foto de $1
 Assessed value, January 1, {#}|Valor tasado al 1 de enero de $1
 Full value, January 1, {#}|Valor completo al 1 de enero de $1
+This takes a few seconds on a weak signal.|Tarda unos segundos si la señal es débil.
+You can type your address now.|Ya puede escribir su dirección.
+The sales are still on the way.|Las ventas todavía se están cargando.
+Getting the sales for {*}|Buscando las ventas para $1
+The page did not finish loading|La página no terminó de cargar
+Your connection may have dropped.|Es posible que se haya perdido su conexión.
+Try again|Intentar de nuevo
+Use my location|Usar mi ubicación
+Finding where you are.|Buscando dónde está.
+Your phone did not give a location.|Su teléfono no dio una ubicación.
+Type an address instead.|Escriba una dirección.
+You are not in Skagit County right now.|En este momento no está en el condado de Skagit.
+This is the closest lot to you.|Este es el lote más cercano a usted.
+Tap another one if it is not yours.|Toque otro si no es el suyo.
+No lot is close by.|No hay ningún lote cerca.
+Tap the map to pick one.|Toque el mapa para elegir uno.
+Remove from my sales|Quitar de mis ventas
+Next sale|Siguiente venta
+Save as PDF or print|Guardar como PDF o imprimir
+To keep a copy, press Save as PDF or print.|Para guardar una copia, presione Guardar como PDF o imprimir.
+Your phone then lets you save a PDF or pick a printer.|Su teléfono le deja guardar un PDF o elegir una impresora.
+Getting the map ready for the report.|Preparando el mapa para el informe.
+Getting the photos ready|Preparando las fotos
+Type an address or a parcel number in the search box, then pick from the list.|Escriba una dirección o un número de parcela en el cuadro de búsqueda y elija de la lista.
+. If you are at home,|. Si está en su casa,
+finds the lot you are on.|encuentra el lote donde está.
+We do not save where you are.|No guardamos dónde está.
+Drag to move.|Arrastre para moverse.
+Pinch, scroll, or press plus and minus to zoom.|Pellizque, use la rueda o presione más y menos para acercar.
 `.trim().split("\n").forEach(l=>{ const i=l.indexOf("|"); if(l.includes("{")) rule(l.slice(0,i),l.slice(i+1)); else ES[l.slice(0,i)]=l.slice(i+1); });
