@@ -4,7 +4,7 @@ Finds recent sales like a Skagit County property and shows them on a map, side b
 
 **Open the tool:** https://mav2clu50.github.io/skagit-comparable-sales/
 
-**Status:** public page 0.25.1 and office page 0.25.1, both in testing. Each page has its own number and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
+**Status:** both pages are in testing. Each page has its own version number, at the bottom of the page, and its own changes: [public](changes/public.md), [office](changes/office.md). It is not a public service yet, and its results are not an official determination. AI helped write the code. The scores and figures come from fixed formulas, not from AI.
 
 ## For other counties
 
@@ -31,7 +31,10 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 
 ## Appeal packets, stipulations, and letters
 
-Office view only, in English. Press **Appeal packets** at the top, then **Add an appeal PDF**, or drop the PDF anywhere on the page. Or pick a home first and press **Appeal packet or stipulation**.
+Office view only, in English. There are two ways to start, and neither one closes off the other.
+
+- **From a property.** You do not need the appeal. Pick a home and press **Appeal packet**, or press **Appeal packets** at the top and type a parcel number or address. The packet opens on its sales. It can be worked on, saved, and printed as a draft. When the petition comes in, add it on step 1 or drop it on the page. It joins the packet you started and keeps what you did.
+- **From an appeal.** Press **Appeal packets**, then **Add an appeal PDF**, or drop the PDF anywhere on the page.
 
 1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075 and the county's online petition. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
 2. **Sales.** Start from the tool's picks, with the taxpayer's own sales beside them. A sale confirmed once stays confirmed for every packet. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
@@ -58,7 +61,7 @@ What to know:
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront. Property with no living area on record is compared only with other property that has none, and a home site can match any other home site.
 2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), distance, neighborhood, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Distance scores 100 next door, 57 at one mile, and 0 at ten. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
-3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. On the office page they also try to include one more desirable and one less desirable home. The public page does not, so it stays with the most similar sales. An appeal packet leaves out the first half of that, because its conclusion says where the value falls among the sales. **Settings, Appeal packets** turns it back on.
+3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. The rest are the most similar sales, the same on both pages. The office page can also try to include one more desirable and one less desirable home. That is a setting, off since office page 0.32. An appeal packet leaves out the first half of that, because its conclusion says where the value falls among the sales. **Settings, Appeal packets** turns it back on.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price. The page lists what is better and what is not as good, both, for every sale.
 
 **When a list comes up short.** A home on farm, open space, or timber land is compared with homes on their own land as well. If that finds fewer than five, it also takes sales PACS codes Open Space, and labels each one a current use sale. Waterfront, land, farm homes, and triplexes and larger then look back three years before January 1. Each step is kept only if it finds more, the page says when it was used, and none of it happens when someone has set filters.
@@ -152,6 +155,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_picks.py       works out the top five a second way
     python3 tests/check_groups.py      works out the office page's sales summary a second way
     python3 tests/check_picks.py 61 pacs   the same, with a made up PACS list
+    python3 tests/check_picks.py 61 sides  the same, with one more and one less desirable turned on
     python3 tests/check_sale_types.py  works out which sales count a second way
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
@@ -159,6 +163,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_wider.py       checks the public page's wider search and home links
     python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
+    python3 tests/check_start.py       starts packets from a parcel alone, then adds a made up petition
     python3 tests/check_owner_view.py  checks the owner's view, shared links, and the market change section
     node tests/check_units.js          checks how unit counts are read from made up notes
 

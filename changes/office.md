@@ -2,9 +2,41 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
-## 0.30 (December 29, 2026), shared phone fixes
+## 0.33 (December 29, 2026), shared phone fixes
 
 Nothing changes on a computer. On a phone, the page picks up the map buttons, larger targets, large text, and report preview made for the public page.
+
+The number 0.30 was held for this work and never went live on this page.
+
+## 0.32 (December 29, 2026), the same sales as the public page
+
+Requested by Danny Hagen, who found different sales for one home on the two pages.
+
+- **The list shows the most similar sales.** This page also tried to show one more desirable and one less desirable sale. That swapped in sales that were farther away or less alike. The public page stopped doing it in 0.23.
+- **Appeal packets follow the same rule,** so an owner who looks up the home is less likely to see sales that are not in the packet.
+- **The rule is still in Settings,** under Choosing the top sales. Settings already saved in a browser, saved presets, and settings files from before 0.32 turn it off once.
+
+**What still differs.** When fewer than five close sales exist, the public page looks further to fill its list. A packet still does not look for one sale above and one below the assessed value, because its conclusion says where the value falls. The lists try to.
+
+**What was learned.** Tried on 605 single family homes, about half had a different sale on the two pages. The sales swapped in were a median of 0.8 miles away against 0.5, scored 77 against 81, and 55 percent were in the same neighborhood against 75. With the rule off, 14 percent differ, nearly all because the list was short.
+
+**What was checked.** `tests/check_picks.py` works out the picks a second way, with the rule off and with it on.
+
+## 0.31 (December 29, 2026), start an appeal packet from a parcel
+
+Requested by Danny Hagen. The number 0.30 is taken by the phone work waiting for review.
+
+- **A packet starts from any property, with no appeal in hand.** Press **Appeal packet** beside Details and Owner's view, or press **Appeal packets** at the top and type a parcel number or address.
+- **It opens on the sales.** It used to open on a page that asked for the petition. That step now says none yet and can be passed over.
+- **A petition that comes in later joins the packet already started for that home.** It fills in what is blank and adds the owner's sales. The sales staff chose, their locks, and what they typed all stay. Dropping the PDF on the page used to start a new packet.
+- **Check and print has one line for what only the appeal can answer:** the taxpayer's name, mailing address, and BOE number. Pages still print with the word Draft until those are filled in.
+- **A warning before a packet is replaced.** This browser holds one packet at a time. After a refresh, starting another used to take its place without saying so.
+
+The sales picked for each property, the scores, and the printed pages did not change.
+
+**What was learned.** All of this could be done before, but the button was under the sales list and everything else asked for a PDF first. A step that is optional has to say so.
+
+**What was checked.** `tests/check_start.py` presses the real buttons on a computer and a phone, and adds a made up petition after a refresh.
 
 ## 0.29 (December 28, 2026), calmer top, one set of numbers, and the owner's view
 
