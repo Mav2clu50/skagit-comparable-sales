@@ -2743,7 +2743,7 @@ function makeFind(parcels,town){
 
 /* ===== Page ===== */
 {
-const VER="0.28",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VER="0.29",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const usd=n=>n==null?"":"$"+Math.round(n).toLocaleString("en-US"),kfmt=n=>n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?1:2)+"M":"$"+Math.round(n/1000)+"K",int=n=>n==null?"":Math.round(n).toLocaleString("en-US");
 const fdate=t=>new Date(t).toLocaleDateString(LANG==="es"?"es-US":"en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}),iso=t=>new Date(t).toISOString().slice(0,10),lotf=n=>n==null?"":n>=21780?(n/43560).toFixed(2)+" acres":int(n)+" sq ft";
 const today=()=>{ const d=new Date(); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); },gradeN=v=>v==null?"":QN[Math.floor(v)]+(v%1?" plus":"");
@@ -4024,7 +4024,7 @@ function psResp(q){ const f=psFind(q),i=psIn(q),o=[]; if(!f.p) return "We could 
 const evT=e=>`${cap1((EVK[e.k]||EVK.letter)[1])}${e.a?` (petition ${e.a===e.b?"page "+e.a:`pages ${e.a} to ${e.b}`})`:e.said?" (raised in the petition)":""}`;
 /* the answers below follow what the office told the Board in its 2025 hearings, and what the Board's orders said */
 function evResp(e){ const o=[],y=PK.year,sub=PK.subj,G=PK.comps.length>0; if((e.k==="cma"||e.k==="list")&&e.n) return `It lists ${NW(e.n)} ${e.n===1?"sale":"sales"}. ${e.n===1?"It is":"Each one is"} answered in the table above.`;
-  if(e.k==="model"){ if(e.v) o.push(`It gives an online estimate of ${usd(e.v)}.`); return [...o,"An online estimate comes from a computer model. It is not a sale or an appraisal. The Board has recognized that automated online tools do not provide sufficient analysis of market data to support a value for a specific property."].join(" "); }
+  if(e.k==="model"){ if(e.v) o.push(`It gives an online estimate of ${usd(e.v)}.`); return [...o,`State law says the value of real property must be based on sales of the property or of similar properties within the past five years (RCW 84.40.030(3)(a)). Cost and income may be considered in addition to sales (RCW 84.40.030(3)(b)). An online estimate is not a sale. By itself, it does not show which sales it rests on or how they compare with this property, so it does not give the Board what those criteria call for.${G?" The comparable sales in this response do.":""}`].join(" "); }
   if(e.k==="trend") return `The assessment is as of ${vdT()}, so later changes in the market do not affect it. A trend for an area also does not show what one home would sell for.${G?" The comparable sales in this response are the market evidence for this property.":""}`;
   if(e.k==="change") return `The question is what the property was worth on ${vdT()}, not how much the value changed from the year before. Values are updated every year from market sales, so a value can change when nothing was done to the property.`;
   if(e.k==="assess") return `The assessed value of another property is not a sale, so it does not show what the subject would sell for.${G?" The comparable sales in this response are the market evidence for this property.":""}`;

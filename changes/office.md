@@ -2,6 +2,13 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.29 (draft), the online estimate answer rests on state law
+
+Requested by Danny Hagen.
+
+- **When a petition relies on an online estimate, such as Zillow's,** the drafted answer now points to RCW 84.40.030(3), which says real property value must be based on sales of the property or similar properties within the past five years, with cost and income considered in addition. It no longer says what the Board "has recognized," which rested on one 2025 order.
+- It no longer says an estimate is weak because a computer model made it. The statute does not say that, and mass appraisal uses models too.
+
 ## 0.28 (December 28, 2026), the office's own voice and the Board's 2025 orders
 
 Requested by Danny Hagen, who wants the drafts to keep the voice of the office's responses.
