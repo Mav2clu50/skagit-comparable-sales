@@ -2,6 +2,10 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.28 (December 28, 2026)
+
+- **The sale date choice shows in full on the opening screen too.** It lost its last letters there in 0.27.
+
 ## 0.27 (December 28, 2026), distance
 
 Requested by Danny Hagen. The sales picked for some homes changed.
