@@ -2,6 +2,14 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.28 (draft), the office's own voice
+
+Requested by Danny Hagen, who wants the drafts to keep the voice of the office's responses.
+
+- **The drafted comments open the way the office's 2025 responses do:** why the search was made, how many sales it found, how many the appellant supplied, and which of those are in the response. The facts that follow now cover every sale in the grid, the petition's included.
+- **The drafted conclusion closes the same way,** with "the best available market evidence" and a recommendation to sustain the value. It says the value has good support only when it falls within the range of the sales.
+- The town comes from the county file, so it cannot be left over from another packet.
+
 ## 0.27 (December 28, 2026), real appeal packets, distance, and calmer settings
 
 Requested by Danny Hagen, after ten appeals filed this year were run through the page. Before this version three of the ten opened. The other seven stopped at "The parcel number could not be read." Now all ten open to the right property.
