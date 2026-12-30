@@ -1174,6 +1174,8 @@ No other sales fit the choices you made. Press Filters to look at more dates or 
 No sale found|No se encontró ninguna venta
 No sale found.|No se encontró ninguna venta.
 Our file holds only the most recent sale of each property.|Nuestro archivo solo tiene la venta más reciente de cada propiedad.
+This covers the latest sale of each property, and earlier ones since 2023 that the county has listed.|Esto incluye la venta más reciente de cada propiedad y las anteriores desde 2023 que el condado tiene en su lista.
+May have sold with other parcels|Puede haberse vendido con otras parcelas
 Our sales run through {#}|Nuestras ventas llegan hasta el $1
 Our sales run through {#}.|Nuestras ventas llegan hasta el $1.
 None yet.|Ninguna todavía.

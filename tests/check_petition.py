@@ -76,7 +76,7 @@ def state(D,tmp):
     subprocess.run(['pdftoppm','-r','200','-png',tmp+'/s.pdf',tmp+'/s'],check=True); L=[Image.open(f).convert('RGB') for f in sorted(glob.glob(tmp+'/s-*.png'))]; L[0].save(tmp+'/state.pdf',save_all=True,append_images=L[1:],resolution=200); return tmp+'/state.pdf'
 # the page may ask for map pictures, house photos, and the county's whole sales list. Nothing from the petition may be in any address it asks for
 MAP=re.compile(r'^https://(services\.arcgisonline\.com/ArcGIS/rest/services/World_Topo_Map|geo\.skagitcountywa\.gov/server/rest/services/Basemaps/SkagitBasemap)/MapServer/tile/\d+/\d+/\d+$'); PIC=re.compile(r'^https://classic\.skagitcountywa\.gov/Assessor/Images/PublicImages/\d\d/P\d+\.jpg$')
-PACS=re.compile(r'PACS_Sales_Data/MapServer/0/query\?where=1%3D1&outFields=SaleDate,SaleType,SalePrice,maxPNumber&orderByFields=OBJECTID&returnGeometry=false&f=json&resultOffset=\d+&resultRecordCount=2000$')
+PACS=re.compile(r'PACS_Sales_Data/MapServer/0/query\?where=1%3D1&outFields=SaleDate,SaleType,SalePrice,maxPNumber,SumAssessedValueBySaleID&orderByFields=OBJECTID&returnGeometry=false&f=json&resultOffset=\d+&resultRecordCount=2000$')
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q); threading.Thread(target=srv.serve_forever,daemon=True).start(); URL=f'http://127.0.0.1:{srv.server_port}/index.html'; bad=[]
 def ck(n,a,b):
     print('ok  ' if a==b else 'FAIL',n,'' if a==b else f'read {a!r}, should be {b!r}'); a==b or bad.append(n)
