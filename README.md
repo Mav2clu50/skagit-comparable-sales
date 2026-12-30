@@ -20,7 +20,7 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 
 ## What testers should know
 
-- **Sale types come from PACS.** The page matches each sale to the county's list of coded sales, 2023 on. A Valid Sale counts as reviewed. Older sales, and homes on leased land, still go by deed and price rules.
+- **Sale types come from PACS.** The page matches each sale to the county's list of coded sales, 2023 on. A Valid Sale counts as reviewed. The county file keeps only the latest transfer of each parcel, so a sale that a later transfer replaced is added from the same list. Older sales, and homes on leased land, still go by deed and price rules.
 - **Values are the county's own.** Assessed, building, and home site values come straight from the download. The page never makes one up.
 - **Land tables are worked out, not given.** Confirm the 3 digit code in PACS before you rely on it. One that is not settled says it needs appraiser judgment.
 - **The sales did not set anyone's value.** Values come from a ratio study, neighborhood by neighborhood.
@@ -164,6 +164,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_picks.py 61 pacs   the same, with a made up PACS list
     python3 tests/check_picks.py 61 sides  the same, with one more and one less desirable turned on
     python3 tests/check_sale_types.py  works out which sales count a second way
+    python3 tests/check_added.py       checks the sales added from PACS because the county file no longer holds them
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
     python3 tests/check_views.py       checks that the public page has nothing from the office in it

@@ -2,6 +2,19 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.31 (December 30, 2026), sales the county file had lost
+
+Requested by Danny Hagen, who looked up P59589 and did not see the April 2026 sale of P59626 for $2,250,000.
+
+- **A valid sale stays after a later transfer.** The county file keeps one transfer for each parcel, the latest. P59626 went to an LLC for $0 in October, and that took the sale's place. PACS still lists it, so the page now adds it from there. The same goes for a home that sold twice.
+- **How much was missing.** On December 30, 2026, about 980 valid sales of one parcel since 2023 were in PACS and not in the county file. About 210 of them fall in the 9 months on each side of January 1, next to the 2,531 the page already counted there. Their middle ratio of assessed value to price was 0.95.
+- **Sales of several parcels are not guessed at.** PACS names one parcel for each sale. It also gives the assessed value of everything in the sale. When that is more than 2 percent off this parcel's value, the sale is set aside, because it may have sold with other parcels. That was about 55 sales since 2023.
+- **It checks that the two line up.** If the assessed values in PACS and in the county file are from different years, nothing is added.
+- **Sales newer than the county file show too,** once the office codes them.
+- **When the county's sale list cannot be reached,** the page works as it did before, without these sales.
+
+**What was checked.** `tests/check_added.py` is new. With nothing added, all 1,227 homes in `tests/check_split.py` show the same sales as before.
+
 ## 0.30 (December 29, 2026), phones
 
 Requested by Danny Hagen after a deep dive into using this page on a phone. The sales picked for each home did not change. On a computer the page works as before, except that it also loads in order and can be searched sooner.
