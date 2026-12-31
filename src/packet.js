@@ -60,7 +60,7 @@ const PKCY=["Burlington Edison","La Conner and Conway","Anacortes","Sedro Woolle
 const PKDOC={packet:"Appeal packet",stip:"Stipulation",wd:"Withdrawal",ack:"First letter",oral:"Oral testimony only"},isP=()=>PK.doc==="packet",useSales=()=>isP()||PK.doc==="stip";
 const offW=()=>store.get("pkwords")||{},pkw=k=>PK.words[k]??offW()[k]??PKSTD[k];
 /* every fact the scores, the ratings, or the printed pages use. A fact left out here is a fact the packet does not know. tests/check_packet.py compares the ratings with the search page */
-const SNK=["id","addr","city","nb","nbc","reg","use","sub","code","style","heat","view","lm","lb","sf","tsf","bsf","ubs","xf","bd","ba","gar","porch","hm","yb","eyb","q","cd","av","lot","wf","fp","sf0","vt","un","oa","x","y","ls","vg","bk","cy","ob"];
+const SNK=["id","addr","city","nb","nbc","reg","use","sub","code","style","heat","view","lm","lb","sf","tsf","bsf","ubs","xf","xu","bd","ba","gar","porch","hm","yb","eyb","q","cd","av","lot","wf","fp","sf0","vt","un","oa","x","y","ls","vg","bk","cy","ob"];
 /* a copy of the facts, so a saved packet prints the same after the county data is updated */
 function snap(p,s){ const o={}; for(const k of SNK) if(has(p[k])) o[k]=p[k]; if(p.pk) o.pk={ids:[...p.pk.ids],n:p.pk.n,homes:p.pk.homes,parts:p.pk.parts.map(q=>({id:q.id,lot:q.lot,sf:q.sf}))}; if(p.ownSale) o.ownSale=1; if(s){ o.sale={t:s.t,price:s.price,deed:s.deed||"",ok:!!s.ok,why:s.why||"",wk:s.wk||"",pt:s.pt||"",...(s.hand?{hand:1,kd:s.kd||"market",note:s.note||""}:{})}; if(p.pk&&s.pk) o.sale.pk={n:p.pk.n,ids:[...p.pk.ids]}; } return o; }
 const deep=o=>Array.isArray(o)?o.map(deep):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,deep(v)])):o;

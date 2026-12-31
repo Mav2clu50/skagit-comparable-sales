@@ -179,7 +179,7 @@ function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFin
   if(A>0&&B>0){ const p=Math.round(Math.abs(B-A)/A*100); ad("size",g(L.size)/Math.log(1.1)*ln(A,B),p+"% larger",p+"% smaller"); { const x=styleKey(s.style),z=styleKey(c.style); if(x&&z&&x.f==="house"&&z.f==="house"&&has(x.m)&&has(z.m)) ad("one",g(L.one||0)*(x.m-z.m),"One story","Not one story"); } }
   if(s.q&&c.q) ad("qual",g(L.qual)*(c.q-s.q),"Higher quality","Lower quality"); if(s.cd&&c.cd) ad("cond",g(L.cond)*(c.cd-s.cd),"Better condition","Worse condition");
   const y=p=>p.eyb||p.yb; if(y(s)&&y(c)){ const d=y(c)-y(s),r=s.yb&&c.yb?c.yb-s.yb:0,o=Math.abs(r)>=3&&r*d>0; ad("age",g(L.age)*d/10,o?Math.abs(r)+" years newer":"Newer effective year",o?Math.abs(r)+" years older":"Older effective year"); }
-  if(unitDiff(s,c)){ const a=unitsOf(s),b=unitsOf(c); if(a>0&&b>0) s.use===DUO?ad("units",g(L.units)/Math.log(2)*ln(a,b),"More units","Fewer units"):ad("second",g(L.second)*(b-a),"Has another home on it","No second unit"); }
+  if(unitDiff(s,c)){ const a=unitsOf(s),b=unitsOf(c); if(a>0&&b>0) s.use===DUO?ad("units",g(L.units)/Math.log(2)*ln(a,b),"More units","Fewer units"):ad("second",g(L.second)*((b-(c.xu||0))-(a-(s.xu||0))),"Has another home on it","No second unit"); }
   if(s.lot>0&&c.lot>0) ad("lot",g(L.lot)/Math.log(2)*ln(s.lot,c.lot),"More land","Less land");
   /* the recorded home site value already holds its view and its water, so those are not added again. A table price stands in only inside one neighborhood */
   const st=s.ls&&c.ls?[s.ls,c.ls]:s.nb&&s.nb===c.nb&&s.lb&&c.lb&&s.lm===c.lm?[s.lb,c.lb]:null; if(st) ad("site",g(s.nb&&s.nb===c.nb?L.site:L.siteFar??L.site)/Math.log(1.1)*ln(...st),"Better home site","Lesser home site");

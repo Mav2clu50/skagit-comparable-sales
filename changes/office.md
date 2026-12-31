@@ -23,8 +23,9 @@ Requested by Danny Hagen from the office's demo notes. Brian asked for the extra
 
 - **One and a half story, two story, split entry, and tri level count as the same style.** One story stands apart, and is more desirable at the same living area. On 3,789 single family sales from 2023 on, one story brought 6.8% more than two story (95% range 5.6% to 8.1%), holding living area, quality, condition, age, lot, baths, garage, and neighborhood the same. It is a log price regression with neighborhood fixed effects and HC3 errors. One and a half story and tri level were not different from two story. Split entry was 5.0% higher, but with few sales and a wide range. One story with a basement was 9.6% higher, so it counts as one story. The setting is 7%.
 - **Finished garage area (GARFIN) is living area.** So is a room above a garage (LOFT) or a cabin or studio (C-S) when it is finished like an apartment or a house. The county's living area leaves all of these out, so nothing counts twice. 1,577 properties gained 897,260 sq ft. On 336 of them it is the only living area on file. It has its own row, Finished garage, loft, or studio.
+- **A second unit is credited once.** On a 112, 113, or 185 property, when the second unit is a studio, loft, or garage finished like an apartment, only its living area counts toward desirability. The property still ranks behind homes with no second unit.
 - **Decks count as porches.** The row is now Porch and deck sq ft.
-- The middle miss of the market estimate went from 7.0% to 6.9%, so this did not hurt accuracy or help it much.
+- The middle miss of the market estimate stayed at 7.0%, so this did not change accuracy.
 
 **Finding sales**
 
@@ -50,7 +51,7 @@ Requested by Danny Hagen from the office's demo notes. Brian asked for the extra
 
 **What was learned**
 
-- **The suggested outcome sorts work. It does not decide anything.** On 1,351 homes that sold within 9 months of January 1, the middle price of similar sales missed the real price by 6.9% at the middle, and one in ten missed by more than 23%. About half go to an appraiser because the sales point both ways. Of those still called a response packet, 56% belonged there. Of those still called a stipulation, 48% belonged there and 17% belonged at the other end.
+- **The suggested outcome sorts work. It does not decide anything.** On 1,351 homes that sold within 9 months of January 1, the middle price of similar sales missed the real price by 7.0% at the middle, and one in ten missed by more than 23%. About half go to an appraiser because the sales point both ways. Of those still called a response packet, 56% belonged there. Of those still called a stipulation, 48% belonged there and 17% belonged at the other end.
 - The petition's own check boxes sit right under its table of sales, and the page was reading them as three more sales.
 - The county file's finished basement column already leaves out low quality finish (BML), which is how the office wants it. On 1,206 homes with one, 1,199 matched exactly.
 - Most sales the office coded Timber are land with no house on it.
