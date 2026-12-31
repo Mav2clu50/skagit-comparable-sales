@@ -2,6 +2,22 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.36 (December 30, 2026), a simpler appeal packet
+
+Requested by Danny Hagen, for the two people who answer appeals. It is made for a desktop. He chose the layout from three drawings.
+
+- **One screen in place of five steps.** The left side lists what needs a person, then the sales, then everything already filled in. The right side always shows the packet as it will print.
+- **Each sale is one line,** with one button to confirm it. The Sales step used to show 68 buttons and boxes for five sales, 12 on each one. Everything else about a sale opens when its line is pressed, and the rare things are one step further in.
+- **Needs you** goes straight to the box that settles each line, with the cursor in it. Sales waiting to be confirmed share one line. A sale whose rating is too close to call is on the list too, with the two ratings to choose from.
+- **A table to swap or add a sale** lines up the next best sales with this home and the sales already in the packet. The rating in the table is the one the packet will print.
+- **Upload an appeal PDF** is now the main button on the opening screen. Beside it are a batch, starting without a PDF, and going back to the packet still in this browser.
+- **The petition's pages** show on the right while someone checks what was read from them. The taxpayer's own sales show our response, with the boxes for what was read behind Correct what was read.
+- **More of the preview can be clicked:** our response to each of the taxpayer's sales and papers now goes to its box.
+
+Nothing was taken away, and no score, pick, rating, or printed word changed. Packets saved before this version open as they did.
+
+**What was checked.** `tests/check_screen.py` is new. It works a made up appeal from the upload to the final print by pressing the real buttons. On 34 properties the printed words match 0.35 exactly, and so do packets saved by 0.35 and opened here. The picks are the same on all 1,227 properties checked. Nobody in the office has worked a real appeal on this screen yet.
+
 ## 0.35 (December 30, 2026), what the appraisers asked for after the demo
 
 Requested by Danny Hagen from the office's demo notes. Brian asked for the extra kinds of sale.
