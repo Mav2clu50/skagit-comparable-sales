@@ -35,7 +35,7 @@ Office view only, in English, and made for a desktop. There are four ways to sta
 
 - **From an appeal.** Press **Upload an appeal PDF** on the opening screen, or drop the PDF anywhere on the page.
 - **From a property.** You do not need the appeal. Pick a home and press **Appeal packet**, or press **Start without a PDF** and type a parcel number or address. It can be worked on, saved, and printed as a draft. When the petition comes in, add it under Taxpayer and dates or drop it on the page. It joins the packet you started and keeps what you did.
-- **From a stack of appeals.** Press **Upload a batch**. Each one gets a suggested outcome and opens as its own packet.
+- **From a stack of appeals.** Press **Upload a batch**. Each one gets a suggested outcome and opens as its own packet. See Working a neighborhood below.
 - **From where you left off.** The opening screen offers the packet still in this browser.
 
 The packet is one screen. The left side has three parts, and the right side shows the packet as it will print.
@@ -47,6 +47,13 @@ The packet is one screen. The left side has three parts, and the right side show
 Click any part of the packet on the right to go to the box its words come from. While someone checks the petition, its own pages show there instead. The page knows the state's form REV 64 0075 and the county's online petition.
 
 The list at the top switches between the **appeal packet**, the **stipulation**, the **withdrawal of appeal**, the **first letter** to a taxpayer who files, and the **oral testimony only** notice. All of them use the same facts, so nothing is typed twice. The sales grid prints sideways and holds up to 8 sales on a page.
+
+**Working a neighborhood.** The batch list is grouped by neighborhood, because hearings are.
+
+- Every packet is made as its appeal is read, so it is ready when someone opens it. The list says what is left on each one, and the ones with the least left come first.
+- **Set hearing details** puts the hearing date, letter date, and who signs into every packet in that neighborhood, or on the whole list. It shows the last day to send them. A packet where someone typed another hearing date keeps it unless they choose to change it. Appeals added later get the same details.
+- When the same taxpayer sale is in several appeals, an answer that fills the blank in the tool's draft goes to the others. An answer to a draft that compares the sale with the home is only offered, because each home is different. Nothing carried prints as final until someone presses **It fits** or changes the words.
+- Each home still gets its own most similar sales. The list never puts one set of sales in every packet.
 
 What to know:
 
@@ -176,6 +183,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_wider.py       checks the public page's wider search and home links
     python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
+    python3 tests/check_batch.py       works a made up batch from one neighborhood
     python3 tests/check_screen.py      works a made up appeal on the packet screen, from upload to final print
     python3 tests/check_start.py       starts packets from a parcel alone, then adds a made up petition
     python3 tests/check_owner_view.py  checks the owner's view, shared links, and the market change section

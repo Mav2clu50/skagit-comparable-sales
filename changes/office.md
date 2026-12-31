@@ -15,9 +15,16 @@ Requested by Danny Hagen, for the two people who answer appeals. It is made for 
 - **A sale the office already coded as valid counts as confirmed,** from the PACS list or from the county's sales file. When the two differ, PACS decides. Staff confirm only the rest. A sale the sales file codes as anything else says so when its line is opened.
 - **More of the preview can be clicked:** our response to each of the taxpayer's sales and papers now goes to its box.
 
+**Batches from one neighborhood**
+
+- **Packets are ready ahead of time.** Each one is made as its appeal is read. The list is grouped by neighborhood and says what is left on each.
+- **Hearing details are set once** for a neighborhood: the hearing date, the letter date, and who signs.
+- **An answer about the same taxpayer sale carries over** to the other appeals that list it, and waits there for someone to check it. It goes on its own only where the tool's draft left a blank about the sale itself. Where the draft compares the sale with the home, the answer is offered instead.
+- Danny Hagen chose these from four ideas. Printing finished packets together was left out.
+
 Nothing was taken away, and no score, pick, rating, or printed word changed. Packets saved before this version open as they did.
 
-**What was checked.** `tests/check_screen.py` is new. It works a made up appeal from the upload to the final print by pressing the real buttons. On 34 properties the printed words match 0.35 exactly, and so do packets saved by 0.35 and opened here. The picks are the same on all 1,227 properties checked. Nobody in the office has worked a real appeal on this screen yet.
+**What was checked.** `tests/check_screen.py` is new. It works a made up appeal from the upload to the final print by pressing the real buttons. `tests/check_batch.py` does the same for a batch from one neighborhood. On 34 properties the printed words match 0.35, apart from the word Draft where a sale is now confirmed from the start, and so do packets saved by 0.35 and opened here. The picks are the same on all 1,227 properties checked. Nobody in the office has worked a real appeal on this screen yet.
 
 ## 0.35 (December 30, 2026), what the appraisers asked for after the demo
 
