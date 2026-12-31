@@ -2,6 +2,16 @@
 
 The public page, `public.html`, has its own version number, change log, and standard settings. Changes to the office page are in [office.md](office.md). The two shared one number until 0.24. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.32 (December 30, 2026), most similar first
+
+Requested by Danny Hagen after the office's demo. The rules for picking sales are the same as in 0.31. The county data is newer and holds more sales, so many lists changed.
+
+- **The most similar sale is first,** on the screen and in the report. It used to be the highest price.
+- **The similarity score shows on every sale,** with a legend that says what each score means.
+- **Color means desirability:** green for more desirable, gray for about the same, brown for less. The words and an arrow are always there too.
+- **New county data, December 30, 2026.** It includes sales that a later transfer had replaced, 3,314 since 2021 in the whole county, and sales of several parcels are matched by the county's own sale number.
+- The new words are in Spanish as well. A fluent speaker has not checked them.
+
 ## 0.31 (December 30, 2026), sales the county file had lost
 
 Requested by Danny Hagen, who looked up P59589 and did not see the April 2026 sale of P59626 for $2,250,000.

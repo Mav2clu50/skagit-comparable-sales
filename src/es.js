@@ -140,7 +140,7 @@ Fewer baths|Menos baños
 The assessed value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor tasado es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
 The full value is above every sale here. There can be good reasons, and we are glad to look at it with you.|El valor completo es mayor que todas estas ventas. Puede haber buenas razones, y con gusto lo revisamos con usted.
 Similar tells you how close a sale is. This tells you which way it leans. We look at size, quality, condition, age, land, home site, and view, and weigh each one by how much it has mattered in Skagit sales. The price a home sold for is not part of this, and nothing here changes a price.|La similitud le dice qué tan parecida es una venta. Esto le dice hacia qué lado se inclina. Miramos el tamaño, la calidad, la condición, la edad, el terreno, el lugar de la casa y la vista, y damos a cada cosa el peso que ha tenido en las ventas de Skagit. El precio de venta no cuenta en esto, y nada de esto cambia un precio.
-The bars run from the highest price to the lowest. A longer bar is a higher price. The bar with the house is this home. Color shows how similar a sale is, and the words say whether that home is more or less desirable than this one.|Las barras van del precio más alto al más bajo. Una barra más larga es un precio más alto. La barra con la casita es esta casa. El color muestra qué tan parecida es una venta, y las palabras dicen si esa casa es más o menos deseable que esta.
+The most similar sale is first. A longer bar is a higher price. The number is how similar the sale is, out of 100. The color and the words say whether that home is more or less desirable than this one.|La venta más parecida va primero. Una barra más larga es un precio más alto. El número dice qué tan parecida es la venta, de 0 a 100. El color y las palabras dicen si esa casa es más o menos deseable que esta.
 What each home sold for, highest first|Precio de venta de cada casa, del más alto al más bajo
 What the home sold for|Precio de venta de la casa
 This home's assessed value|Valor tasado de esta casa
@@ -257,7 +257,6 @@ Not as good:|No tan bueno:
 Current use sale|Venta con uso actual del terreno
 The land was in a farm, open space, or timber program when it sold.|El terreno estaba en un programa agrícola, de espacio abierto o forestal cuando se vendió.
 This tool compares homes and residential land, and our records show this property as something else.|Esta herramienta compara casas y terrenos residenciales, y nuestros registros muestran esta propiedad como otra cosa.
-Few properties like this one have sold lately, so this list goes back to January {#}.|Pocas propiedades como esta se han vendido últimamente, así que esta lista llega hasta enero de $1.
 Those sales are used only because few farm homes have sold.|Esas ventas se usan solo porque se han vendido pocas casas en terreno agrícola.
 Homes on farm land and homes on their own land.|Casas en terreno agrícola y casas en su propio terreno.
 Lower|Menor
@@ -737,6 +736,8 @@ All parcel numbers|Todos los números de parcela
 Distance, miles|Distancia, millas
 Style|Estilo
 Lot sq ft|Terreno, pies²
+What the scores and colors mean|Qué significan los puntajes y los colores
+Most similar first.|La más parecida primero.
 Similarity, 0 to 100|Parecido, de 0 a 100
 mile|milla
 What did homes like yours sell for?|¿En cuánto se vendieron casas como la suya?
@@ -900,9 +901,12 @@ Report language|Idioma del informe
 prints it in English or Spanish. Turn|lo imprime en inglés o en español. Apague
 `.trim().split("\n").map(l=>{ const i=l.indexOf("|"); return [l.slice(0,i),l.slice(i+1)]; }));
 `
+Few properties like this one have sold lately, so this list goes back to January {#}.|Pocas propiedades como esta se han vendido últimamente, así que esta lista llega hasta enero de $1.
 Prototype with real Skagit homes as of {#}.|Prototipo con casas reales de Skagit al $1.
 Prototype with real Skagit homes.|Prototipo con casas reales de Skagit.
 {#} properties are opening.|Se están abriendo $1 propiedades.
+Out of 100: {#} very similar, {#} similar, {#} somewhat similar|De 100: $1 muy parecida, $2 parecida, $3 algo
+similarity {#}|parecido $1
 Sold in last {#} months|Ventas: últimos $1 meses
 Sold in last {#} years|Ventas: últimos $1 años
 For {#} values (May {#} to Apr {#})|Valores $1 (may $2 a abr $3)
@@ -1284,7 +1288,7 @@ One page|Una página
 Full report|Informe completo
 Every detail for these homes, with a map and what the words mean.|Todos los detalles de estas casas, con un mapa y lo que significan las palabras.
 Bedrooms and baths|Habitaciones y baños
-Sales are listed from the highest price to the lowest.|Las ventas van del precio más alto al más bajo.
+Sales are listed from the most similar to the least similar.|Las ventas van de la más parecida a la menos parecida.
 The search goes back up to five years first, because an older sale of a similar home tells you more than a recent sale of a different one.|La búsqueda primero va hasta cinco años atrás, porque una venta más antigua de una casa parecida dice más que una venta reciente de una casa diferente.
 Then it allows more difference in size, age, land, and kind of property.|Después permite más diferencia en tamaño, antigüedad, terreno y tipo de propiedad.
 If a sale does not fit, press Remove beside it. You can add another one from the list.|Si una venta no sirve, presione Quitar junto a ella. Puede agregar otra de la lista.

@@ -34,7 +34,7 @@ with sync_playwright() as p:
         u.goto("about:blank"); u.goto("file://" + os.path.join(root, "public.html") + q); u.wait_for_function(READY); ok(f"public page stays public with {q}", u.evaluate("() => __app.S.pub"))
     ok("public page has no office functions to call", not u.evaluate("() => ['pkStart','petStart','advise','openSet','openData','setView'].filter(k => k in __app).length"))
     # each page has its own settings, so the office page borrows the public page's here. With the same settings, the shared rules have to give the same sales
-    o.evaluate("c => { Object.assign(__app.S.cfg, c); }", u.evaluate("() => JSON.parse(JSON.stringify(__app.S.cfg))"))
+    o.evaluate("c => { Object.assign(__app.S.cfg, c, {nbg: []}); }", u.evaluate("() => JSON.parse(JSON.stringify(__app.S.cfg))"))
     a, c = o.evaluate(PICKS, 150), u.evaluate(PICKS, 150); call = u.evaluate("ids => ids.filter(i => __app.noCmp(__app.PARC(i)))", list(a)); back = o.evaluate("ids => ids.filter(i => { __app.pick(i, false); return __app.S.rx; })", list(a)); a = {k: v for k, v in a.items() if k not in call and k not in back}; full = [k for k in a if len(a[k]) >= 5]; d = [k for k in full if sorted(a[k]) != sorted(c.get(k))]
     ok("with the same settings, both pages pick the same sales when five are close", not d and len(full) > 100, f"{len(full)} homes, {len(d)} differ")
     # each page looks further in its own way when it comes up short, so homes where the office page did are left out. The public page looks further when the office page comes up short. It only adds, and never drops a close match
@@ -57,10 +57,10 @@ with sync_playwright() as p:
         for k, v in vals.items(): e = g.locator(f"#s-adv_{k}"); e.evaluate("(x, v) => { x.value = v; x.dispatchEvent(new Event('input', {bubbles: true})); x.dispatchEvent(new Event('change', {bubbles: true})); }", v)
         g.evaluate("() => document.querySelector('#dlg [data-d=ok]').click()"); g.wait_for_timeout(200); return g.evaluate("() => __app.HOUSE().adv")
     # made up numbers, not the office's
-    s = setl({"over": "110", "floor": "80", "accept": "70"}); ok("typed lines are saved", s == {"over": 110, "floor": 80, "accept": 70}, str(s))
-    r = g.evaluate(A); ok("no suggestion until the appraiser types a value", not r["unset"] and not r["do"], str(r))
-    r = g.evaluate(A0.replace("MKT", "1.2")); ok("a suggestion shows once both are there", r["do"] == "offer", str(r))
+    s = setl({"over": "110", "floor": "80"}); ok("typed lines are saved", s == {"over": 110, "floor": 80}, str(s))
+    r = g.evaluate(A); ok("a suggestion shows from the similar sales once the lines are set", not r["unset"] and r["do"] in ("respond", "judge", "offer", "none"), str(r))
+    r = g.evaluate(A0.replace("MKT", "1.2")); ok("the appraiser's own value takes over", r["do"] == "offer", str(r))
     g.reload(); g.wait_for_function(READY); ok("they are kept in this browser", g.evaluate("() => __app.HOUSE().adv.floor") == 80)
-    s = setl({"over": "", "floor": "", "accept": ""}); ok("they can be cleared", s == {"over": None, "floor": None, "accept": None}, str(s))
+    s = setl({"over": "", "floor": ""}); ok("they can be cleared", s == {"over": None, "floor": None}, str(s))
     ok("office page ran with no errors", not g.errs and not o.errs, "; ".join(g.errs + o.errs)[:200]); b.close()
 sys.exit(f"{len(bad)} failed" if bad else 0)

@@ -17,7 +17,17 @@ const FARM="Open space, farm or timber",farmHome=s=>s.use===FARM&&liv(s)>0,sameK
 /* a sale PACS codes Open Space: the land was in a current use program when it sold. It counts only for a farm home that came up short */
 const cuSale=c=>!!c.sale&&!c.sale.ok&&c.sale.pt==="OPEN SPACE"&&!c.sale.part&&!c.sale.dup&&c.sale.price>=1000;
 /* the kinds of property with few sales. When one comes up short, its dates reach back on their own */
-const thin3=s=>s.wf===1||s.use==="Residential land"||farmHome(s)||s.use===DUO&&!s.pk&&unitsOf(s)!==2;
+/*OFFICE*//* kinds of sale the office can turn on beside valid sales: new building, estate, current use, and timber. The page says which kind a sale is, and that shows wherever the sale does */
+let KINDOF=()=>"";
+const ALSO=[["new","kNew"],["estate","kEst"],["open","kOpen"],["timber","kTim"],["reason","kRsn"],["imp","kImp"],["ratio","kRat"],["plot","kPlo"]],alsoOK=(c,L)=>{ if(!ALSO.some(a=>L[a[1]])) return false; const k=KINDOF(c),a=ALSO.find(x=>x[0]===k); return !!a&&!!L[a[1]]&&!c.sale.part&&!c.sale.dup&&c.sale.price>=1000; };
+/*/OFFICE*//* the kind of water a waterfront home is on. The land table names the water, such as Campbell Lake in the Fidalgo neighborhood. Without a table, the name of the neighborhood tells. Empty when neither one does */
+const WKN={salt:"Salt water",lake:"Lake",river:"River"},WB=[["river","River","river","471,349,591,344,563,592,269,191,594,403,361",/RIVER|CAPE HORN/],["tyee","Lake Tyee","lake","368",/TYEE/],["cav","Lake Cavanaugh","lake","421,150",/CAVANAUGH/],["big","Big Lake","lake","156",/BIG LAKE/],["clear","Clear Lake","lake","345",/CLEAR LAKE/],["mcm","Lake McMurray","lake","476,577",/MCMURRAY/],["bow","Bow Lake","lake","474",/^$/],["camp","Lake Campbell","lake","492",/CAMPBELL/],["fidl","Other Fidalgo lakes","lake","277,426",/^$/],["sky","Skyline","salt","50,146,514,165",/SKYLINE/],["gue","Guemes Island","salt","367,28,393,283,472",/GUEMES/],["isl","Islands without a ferry","salt","219,10,406",/UNSERVICED ISLAND/],["samish","Samish Island and Bay View","salt","9,565,152,87,247",/BURLINGTON|SAMISH/],["swin","Swinomish and Shelter Bay","salt","366,575",/SWINOMISH|SHELTER BAY|EAGLES NEST/],["fid","Fidalgo Island","salt","98,238,549,168,511,64",/FIDALGO/],["lac","La Conner channel","salt","479",/LA ?CONNER/],["ana","Anacortes","salt","139,226,248",/ANACORTES/]],
+  WBT=new Map(WB.flatMap(w=>w[3].split(",").map(k=>[k,w]))),/* the lakes on Fidalgo share a neighborhood with the salt water, and their land tables are not settled from the download. So the spot on the map tells: middle of the lake in state plane feet, and how far out its lots reach */
+  WAT=[["camp",1208000,530300,3600],["fidl",1201600,535400,2700],["fidl",1200700,529700,1500]],waterBody=p=>{ if(p.wf!==1) return null; const n=(p.nb||"").toUpperCase(),t=WBT.get(String(p.sub||"")),z=!t&&/FIDALGO/.test(n)&&has(p.x)&&WAT.find(q=>Math.hypot(p.x-q[1],p.y-q[2])<=q[3]); return t||z&&WB.find(w=>w[0]===z[0])||WB.find(w=>w[4].test(n))||null; },waterKind=p=>{ const w=waterBody(p); return w?w[2]:""; };
+/*OFFICE*//* what can fill in when the same water has too few sales. Danny Hagen's answers, December 30, 2026: fresh water and salt water never mix, except that Fidalgo salt water can fill in for Lake Campbell. Lakes that are mostly recreational stay apart from full time ones, and rivers stay apart from lakes. Guemes stands alone, because of the ferry */
+const WFULL=["big","clear","mcm","bow","fidl"],WSALT=["fid","swin","samish","lac","ana"],WFILL={sky:["fid","swin","samish"],camp:["fid","big"],isl:["gue"],gue:[],tyee:["cav"],cav:["tyee"],river:[],...Object.fromEntries(WFULL.map(k=>[k,WFULL])),...Object.fromEntries(WSALT.map(k=>[k,WSALT]))};
+const waterFits=(s,c,wide)=>{ const a=waterBody(s),b=waterBody(c); return !a||!b||a===b||!!wide&&WFILL[a[0]].includes(b[0]); };
+/*/OFFICE*/const thin3=s=>s.wf===1||s.use==="Residential land"||farmHome(s)||s.use===DUO&&!s.pk&&unitsOf(s)!==2;
 const FACT=[["size","Total living area"],["distance","Distance"],["location","Neighborhood"],["quality","Quality"],["age","Age"],["condition","Condition"],["style","Building style"],["lot","Lot size"],["date","Sale date"],["view","Home site and view"]];
 const clamp=v=>Math.max(0,Math.min(1,v));
 const has=v=>v!==null&&v!==undefined&&v!=="";
@@ -51,13 +61,15 @@ const simDist=(d,K=DEF.curve)=>d===null?null:clamp(1-Math.log1p(d/MI/.25)/Math.l
 const onWater=p=>p.wf===1;
 function ageOf(p,m=.5){ if(has(p.yb)&&has(p.eyb)) return p.yb*(1-m)+p.eyb*m; return has(p.yb)?p.yb:(has(p.eyb)?p.eyb:null); }
 /* each factor returns 0 to 1, or null when either side is missing */
-function factors(s,c,cfg){
+/*OFFICE*//* neighborhoods the office uses together, such as Alger and Highway 9, count as one area even when they are in different school districts */
+const sameArea=(s,c,G)=>!!G&&!!s.nbc&&!!c.nbc&&G.some(g=>g.k.includes(s.nbc)&&g.k.includes(c.nbc));
+/*/OFFICE*/function factors(s,c,cfg){
   const f={},K=cfg.curve||DEF.curve,pm=(K.sizeMain||0)/100,A=liv(s),B=liv(c);
   const pc=(a,b)=>clamp(1-Math.abs(b-a)/a/(K.sizeZero/100));
   f.size=A&&B?(pm&&s.sf>0&&c.sf>0?(1-pm)*pc(A,B)+pm*pc(s.sf,c.sf):pc(A,B)):null;
   /* distance is its own item. It drops fastest close in, where a few blocks matter, and reaches 0 at K.distZero miles. The neighborhood is scored beside it, because two homes can be close and still be in different markets */
   f.distance=simDist(dist(s,c),K);
-  f.location=s.nb&&s.nb===c.nb?1:s.reg&&s.reg===c.reg?K.regTop/100:Math.min(K.regTop,K.outTop)/100;
+  f.location=s.nb&&s.nb===c.nb?1:s.reg&&s.reg===c.reg/*OFFICE*/||sameArea(s,c,cfg.nbg)/*/OFFICE*/?K.regTop/100:Math.min(K.regTop,K.outTop)/100;
   f.quality=has(s.q)&&has(c.q)?clamp(1-K.qualStep/100*Math.abs(s.q-c.q)):null;
   f.condition=has(s.cd)&&has(c.cd)?clamp(1-K.condStep/100*Math.abs(s.cd-c.cd)):null;
   const a=ageOf(s,K.ageEff/100),b=ageOf(c,K.ageEff/100);
@@ -78,15 +90,16 @@ const own=p=>p.hm||(p.sf>0?1:0),homesOf=p=>p.pk?p.pk.homes:own(p),idsOf=p=>p.pk?
 const LOTS=["Residential land","Single family","Cabin or recreation","Manufactured home"]; /* with no home on it, any of these is a home site */
 const GATES=[
   ["self","The home being compared",()=>true],
-  ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok||!!L.cu&&cuSale(c)],
+  ["verified","Not a verified market sale",(s,c,L,m)=>m==="av"||!L.verified||c.sale.ok||!!L.cu&&cuSale(c)/*OFFICE*/||alsoOK(c,L)/*/OFFICE*/],
   ["multi","Sold with other parcels",(s,c,L,m)=>m==="av"||!c.pk||L.multi],
   ["after","Sold after the valuation date",(s,c,L,m,v)=>L.after!==false||!(v&&c.sale.t>=Date.parse(v)+DAY)],
   ["apart","Sold with land that is not next door",(s,c,L,m)=>m==="av"||!c.pk||c.pk.touch!==false],
-  ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
+  ["homes","A different number of homes in the sale",(s,c,L)=>L.sameHomes===false||!(s.pk||c.pk||s.hm>1||c.hm>1)||homesOf(s)===homesOf(c)/*OFFICE*/||!!L.k112&&c.code===112&&s.use===c.use&&!s.pk&&!c.pk&&homesOf(s)===1&&homesOf(c)===2/*/OFFICE*/||!s.pk&&!c.pk&&(s.use===DUO&&c.use===DUO||L.second!==false&&s.hm>1&&c.sf>0&&homesOf(c)<s.hm)],
   ["use","Different property type",(s,c,L)=>L.sameUse===false||sameKind(s,c,L)||!!L.kin&&L.kin.includes(c.use)||!!L.split&&!(liv(s)>0)&&!(liv(c)>0)&&LOTS.includes(s.use)&&LOTS.includes(c.use)],
   /* land is never compared with a home, or a home with land. On the public page (lotCap), a lot whose price is far over its own recorded value is left out, because it most likely sold with a home that is not on the roll yet. The office page keeps it, since staff can look and a value should not screen their sales */
   ["bare","One has a home and the other does not",(s,c,L)=>!L.split||(liv(s)>0)===(liv(c)>0)&&(liv(s)>0||!L.lotCap||!(c.av>0)||c.sale.price<=2*c.av)],
   ["water","Waterfront does not match",(s,c,L)=>!L.water||onWater(s)===onWater(c)||!!L.dry&&onWater(s)],
+  /*OFFICE*/["shore","On different water",(s,c,L)=>!L.waterKind||waterFits(s,c,L.waterWide)],/*/OFFICE*/
   ["size","Total living area too different",(s,c,L)=>!liv(s)||(liv(c)>0&&Math.abs(liv(c)-liv(s))/liv(s)<=L.sizePct/100+1e-9)],
   ["age","Year built too different",(s,c,L)=>!has(s.yb)||(has(c.yb)&&Math.abs(c.yb-s.yb)<=L.ageYrs)],
   ["quality","Quality too different",(s,c,L)=>!has(s.q)||!has(c.q)||Math.abs(c.q-s.q)<=L.qualSteps],
@@ -147,7 +160,7 @@ function combine(ps,sale){
   const m=[...ps].sort((a,b)=>(b.tsf||0)-(a.tsf||0)||(b.av||0)-(a.av||0)||(b.lot||0)-(a.lot||0)||(a.id<b.id?-1:1))[0],o=[m,...ps.filter(p=>p!==m)],sum=k=>{ const v=o.map(p=>p[k]).filter(has); return v.length?v.reduce((a,b)=>a+b,0):null; },homes=o.reduce((n,p)=>n+own(p),0),u={...m,lot:sum("lot"),av:sum("av")};
   if(o.filter(p=>p.sf>0).length>1) for(const k of ["sf","tsf","bsf","ubs","bd","ba","gar","porch"]) u[k]=sum(k);
   let tv; const calc=()=>{ if(o.some(p=>!p.poly)) return null; const seen=[o[0]],left=o.slice(1); let go=true; while(go&&left.length){ go=false; for(let i=left.length-1;i>=0;i--) if(seen.some(s=>nextDoor(s,left[i]))){ seen.push(...left.splice(i,1)); go=true; } } return !left.length; };
-  u.pk={ids:o.map(p=>p.id),n:o.length,homes,parts:o,get touch(){ if(tv!==undefined) return tv; if(NEAR){ const k=o.map(p=>p.id).sort().join(); if(NEAR.has(k)) return tv=NEAR.get(k); } return LOTSIN?tv=calc():null; }}; if(sale) u.sale=sale; return u; }
+  u.pk={ids:o.map(p=>p.id),n:o.length,homes,parts:o,get touch(){ if(tv!==undefined) return tv; if(NEAR){ const k=o.map(p=>p.id).sort().join(); if(NEAR.has(k)) return tv=NEAR.get(k); } return LOTSIN?tv=calc():null; }}; if(sale) u.sale=sale; const ob=o.map(p=>p.ob).filter(Boolean).join(";"); if(ob) u.ob=ob; return u; }
 /* finds sales recorded on more than one parcel. Excise number first; without one, same date, price and deed */
 function linkSales(P){ LAND=P; LG=null; const G=new Map(),st={packs:0,parcels:0,guess:0,odd:0}; for(const p of P){ p.sales=(p.sales||[]).filter(Boolean).sort((a,b)=>b.t-a.t); for(const s of p.sales){ const k=s.exc?"e"+s.exc:"g"+s.t+"|"+s.price+"|"+(s.deed||""); let g=G.get(k); if(!g) G.set(k,g=[]); if(!g.some(x=>x[0]===p)) g.push([p,s]); } }
   for(const [k,g] of G){ if(g.length<2) continue; const guess=k[0]==="g",ps=g.map(x=>x[0]);

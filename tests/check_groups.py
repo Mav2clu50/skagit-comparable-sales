@@ -9,12 +9,12 @@ import json, os, re, statistics, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); src=open(os.path.join(HERE,'check_picks.py'),encoding='utf-8').read(); cutat=src.index('import sys,json\nPACS=')
 exec(compile(src[:cutat],'check_picks.py','exec'))
 STEP=int(sys.argv[1]) if len(sys.argv)>1 else 61
-KEYS=['id','sf','tsf','x','y','nb','reg','q','cd','yb','eyb','style','lot','view','wf','use','hm','av','lb','lm','vt','ls','vg','bk','cy','gar','ba','un','oa']
-JS="""([K,ST])=>{const A=__app,S=A.S,f=(u,s)=>{const o={};for(const k of K)if(u[k]!==undefined&&u[k]!==null)o[k]=u[k];if(u.pk){o.ids=u.pk.ids;o.homes=u.pk.homes;o.touch=u.pk.touch}if(s)o.sale={t:s.t,price:s.price,ok:s.ok,pt:s.pt,dup:!!s.dup};return o};
- const hi=Date.UTC(2026,8,30),get=lo=>{const pool=[],seen=new Set();for(const p of S.D.parcels){const v=p.sales.filter(s=>s.t>=lo&&s.t<=hi);if(!v.length)continue;const s=v.find(x=>x.ok)||v[0];if(s.pk){if(s.pk.ids[0]===p.id)pool.push(f(s.u,s))}else pool.push(f(p,s))}return pool},pool=get(Date.UTC(2025,3,1)),back=get(Date.UTC(2023,0,1));
+KEYS=['id','sf','tsf','x','y','nb','reg','q','cd','yb','eyb','style','lot','view','wf','use','hm','av','lb','lm','vt','ls','vg','bk','cy','gar','ba','un','oa','nbc','sub','code']
+JS="""([K,ST])=>{const LET=s=>!s.ok&&!s.dup&&!s.part&&s.price>=1000&&['ESTATE','OPEN SPACE','NEW BUILDING','TIMBER'].includes(s.pt||s.ct||'');const A=__app,S=A.S,f=(u,s)=>{const o={};for(const k of K)if(u[k]!==undefined&&u[k]!==null)o[k]=u[k];if(u.pk){o.ids=u.pk.ids;o.homes=u.pk.homes;o.touch=u.pk.touch}if(s)o.sale={t:s.t,price:s.price,ok:s.ok,pt:s.pt,ct:s.ct,part:!!s.part,dup:!!s.dup};return o};
+ const hi=Date.UTC(2026,8,30),get=lo=>{const pool=[],seen=new Set();for(const p of S.D.parcels){const v=p.sales.filter(s=>s.t>=lo&&s.t<=hi);if(!v.length)continue;const s=v.find(x=>x.ok)||v.find(LET)||v[0];if(s.pk){if(s.pk.ids[0]===p.id)pool.push(f(s.u,s))}else pool.push(f(p,s))}return pool},pool=get(Date.UTC(2025,3,1)),back=get(Date.UTC(2023,0,1));
  const P=S.D.parcels.filter(p=>p.av&&p.id.length>2),pk=(g,n)=>{const L=P.filter(g),k=Math.max(1,Math.floor(L.length/n));return L.filter((_,i)=>i%k===0).slice(0,n)};
  const H=[...new Set([...P.filter(p=>p.sf>0).filter((_,i)=>i%ST===7),...pk(p=>p.wf===1,40),...pk(p=>p.use==='Residential land',40),...pk(p=>/^Open space/.test(p.use)&&p.sf>0,40),...pk(p=>p.use==='2 to 4 units',30),...pk(p=>p.hm>1,30)])],O=[];
- for(const h of H){A.pick(h.id,false);const box=document.querySelector('.grp'),rx=S.rx,g={};if(box)for(const tr of box.querySelectorAll('tr:not(.gh)')){const t=tr.querySelector('tbody th');if(t)g[t.textContent]=[...tr.querySelectorAll('td')].map(x=>x.textContent)}O.push([f(h),g,rx?{old:!!rx.old,cu:!!rx.cu}:null,box?[...box.querySelectorAll('dl div')].map(d=>[d.children[0].textContent,d.children[1].textContent]):[]])}
+ for(const h of H){A.pick(h.id,false);const box=document.querySelector('.grp'),rx=S.rx,g={};if(box)for(const tr of box.querySelectorAll('tr:not(.gh)')){const t=tr.querySelector('tbody th');if(t)g[t.textContent]=[...tr.querySelectorAll('td')].map(x=>x.textContent)}O.push([f(h),g,rx?{old:!!rx.old,cu:!!rx.cu,wat:!!rx.wat}:null,box?[...box.querySelectorAll('dl div')].map(d=>[d.children[0].textContent,d.children[1].textContent]):[]])}
  return {pool,back,O}}"""
 half=lambda v:math.floor(v+.5); money=lambda v:'${:,}'.format(int(v))
 with sync_playwright() as p:
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     g.goto('file://'+os.path.join(os.path.dirname(HERE),'index.html')); g.wait_for_function('()=>window.__app&&__app.S.D.parcels.length>5000'); g.wait_for_timeout(1500)
     r=g.evaluate(JS,[KEYS,STEP]); bad=[]; sizes=[]
     for s,page,rx,facts in r['O']:
-        pool=r['back'] if rx and rx['old'] else r['pool']; T=[(sc(s,c),c) for c in pool if ok(s,c,bool(rx and rx['cu']))]; T=[x for x in T if half(round(x[0],9))>=60]; sizes.append(len(T))
+        pool=r['back'] if rx and rx['old'] else r['pool']; T=[(sc(s,c),c) for c in pool if ok(s,c,bool(rx and rx['cu']),bool(rx and rx['wat']))]; T=[x for x in T if half(round(x[0],9))>=60]; sizes.append(len(T))
         if not T:
             if page: bad.append((s['id'],'a summary with no sales'))
             continue

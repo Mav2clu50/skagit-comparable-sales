@@ -73,7 +73,7 @@ sub("the county assessor makes the official determination of assessed value", "t
 sub('NOTAP="From county records.', 'NOTAP="From our office\'s records.')
 sub("comes from county records and real sales.", "comes from our records and real sales.", 2)
 sub("We use county records, such as", "We use our own records, such as", 2)
-sub(">Any part of the county<", ">Any area<"); sub("Pick a part of the county first", "Pick an area first", t.count("Pick a part of the county first"))
+sub("Pick a part of the county first", "Pick an area first", t.count("Pick a part of the county first"))
 sub('LANG==="es"?"es-US":"en-US",{timeZone:"America/Los_Angeles",', 'LANG==="es"?"es-US":"en-US",{', t.count('LANG==="es"?"es-US":"en-US",{timeZone:"America/Los_Angeles",'))
 sub('"January 1, 2026 the home sold', '"January 1, ${O.year} the home sold', 0)
 sub("How long before or after January 1, 2026 the home sold.|", "How long before or after January 1, ${O.year} the home sold.|"); sub("1 de enero de 2026", "1 de enero de ${O.year}", 2); sub("January 1, 2026|", "January 1, ${O.year}|")
@@ -162,7 +162,7 @@ sub(':"PACS could not be reached, so these are sorted by deed and price."}', ':"
 for a, b in (("across the whole county", "across the whole area"), ("in the whole county", "in the whole area"), ("the whole county", "the whole area"), ("Whole county", "Whole area"), ("whole county", "whole area"), ("across the county", "across the whole area"), ("rest of the county", "rest of the area"),
              ("Any part of the county", "Any area"), ("Part of the county", "Area"), ("The county property page", "The office's property page"), ("Open the county property page", "Open the office's property page"), ("See the county photo", "See the office's photo"), ("County photo", "Office photo"),
              ("The county's land value", "The office's land value"), ("The county homes could not be opened in this browser, so this shows the sample.", "The homes could not be opened in this browser. Try a current version of Chrome, Edge, Safari, or Firefox."), ("From county records.", "From our office's records."),
-             ("La ?Conner|Shelter Bay|Swinomish", "All Areas"), ("Mount Vernon Central Area", "-"), ('"All county"', '"All neighborhoods"')):
+             ("La ?Conner|Shelter Bay|Swinomish", "All Areas"), ("Mount Vernon Central Area", "-")):
     if a not in t: sys.exit("build_make.py: nothing says this any more: " + a)
     t = t.replace(a, b)
 t = re.sub(r"/\* RCW 84\.40\.038.*?\*/", "", t, flags=re.S)

@@ -22,7 +22,7 @@ def check(kind,pid,o):
     def ck(c,why):
         if not c: bad.append((kind,pid,why))
     J=o['J']; C=J['comps']; s=J['subj']; t=re.sub(r'\s+',' ',o['text']); word='full value' if s['use']=='Open space, farm or timber' else 'assessed value'
-    ck([c['snap']['id'] for c in C]==o['pic'],'picks differ from the page'); ck(not o['tall'],'runs off a page'); ck('undefined' not in t and 'NaN' not in t and 'null' not in t,'stray word'); ck('Skagit' in t and '26-000' in t,'header')
+    ck(sorted(c['snap']['id'] for c in C)==sorted(o['pic']),'picks differ from the page'); ck([c['snap']['sale']['price'] for c in C]==sorted((c['snap']['sale']['price'] for c in C),reverse=True),'sales are not in price order'); ck(not o['tall'],'runs off a page'); ck('undefined' not in t and 'NaN' not in t and 'null' not in t,'stray word'); ck('Skagit' in t and '26-000' in t,'header')
     ck(not re.search(r'per sq ft|similarity|score',t,re.I),'shows something it should not')
     if not C: ck('comparable sales reflect' not in t,'claims sales with none'); return
     pr=[c['snap']['sale']['price'] for c in C]; av=s['av']; n=len(C)

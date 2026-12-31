@@ -2,6 +2,54 @@
 
 The office page, `index.html`, has its own version number, change log, and standard settings. Changes to the public page are in [public.md](public.md). The two shared one number until 0.24, so it skipped 0.22 and 0.23, which only changed the public page. Up to 0.21 the history is in [CHANGELOG.md](../CHANGELOG.md).
 
+## 0.35 (December 30, 2026), what the appraisers asked for after the demo
+
+Requested by Danny Hagen from the office's demo notes. Brian asked for the extra kinds of sale.
+
+**The list, the comparison, and the report**
+
+- **Most similar first,** on the screen, side by side, and in the report. The response packet runs by sale price, highest first, unless staff move a sale by hand.
+- **The similarity score shows on every sale,** with a legend: 85 to 100 very similar, 72 to 84 similar, 60 to 71 somewhat similar, under 60 a weak match.
+- **Color now means desirability,** not similarity: green for more desirable, gray for about the same, brown for less. The words and an arrow are always there too.
+- **Other structures** is a new row: what it is, square feet, and quality, for carports, machine sheds, general purpose buildings, barns, pools, docks, and the rest. It shows when this home or a sale has one. The names are the ones in the office's appraiser manual. Rooms over a garage, finished garage areas, and yard extras such as hot tubs are left out at the office's request.
+- **Kind of sale** is on the comparison, the report, and the packet whenever a sale is not an ordinary valid sale.
+
+**New county data, December 30, 2026**
+
+- **The page reads the county's sales file now.** It has every transfer with the office's own sale type. The main file keeps only the latest one. That put the office's type on 14,514 sales and brought back 3,314 that a later transfer had replaced. Seller and buyer names are in that file. They are never read and are not in the page.
+- 30 sales of several parcels were left out, because one of their parcels is no longer on file.
+
+**Finding sales**
+
+- **Presets were remade.** Same neighborhood. Tight match, which stays within 3 miles and on the same kind of water. Same kind of waterfront, shown only for waterfront homes. Acreage, shown only for 2 acres and up.
+- **Waterfront goes by the water it is on,** read from the land table, such as Lake McMurray inside Conway waterfront. A waterfront home gets sales on the same water first, then three years back, then water the office said can fill in. Fresh and salt water stay apart, except that Fidalgo salt water can fill in for Lake Campbell. Cavanaugh and Tyee are mostly recreational, so they stay apart from the full time lakes. Guemes and rivers stand alone. The page says when it used other water.
+- **Lake Campbell, Lake Erie, and Trafton Lake** are told from the Fidalgo salt water by where they sit on the map, because their land tables are not settled from the download.
+- **Filters take more than one choice.** Neighborhoods can be saved as a group that crosses a district line, and a group counts as one area in the score. Five come with the page: Alger and Highway 9; La Conner Ag, Conway Ag, and Pleasant Ridge; Mount Vernon Suburban and Big Lake; Concrete West and Lyman/Hamilton; and the Fidalgo, Swinomish, and Samish waterfront.
+- **New building, estate, current use, and timber sales** are used from the start. Staff can also turn on other with a reason, improved after the sale, a ratio under 25 or over 175 percent, and plottage or partial interest. Each one is labeled wherever it shows. Settings, Limits, turns any of them on or off.
+- **A sale of a home with one detached unit (112)** can be used for an ordinary home. It ranks behind one without a second unit, and the page says so.
+- **A sale can be entered by hand** on a parcel with no sale on file. The facts come from our records. It is marked as entered by the office everywhere, and stays in that browser.
+
+**Appeals**
+
+- **A list of appeals.** Add several PDFs at once. Each one gets a suggested outcome, and opens as its own packet. The list can be saved to Excel.
+- **A suggested outcome for each appeal:** response packet, appraiser review, or stipulation, from our value as a percent of the market. It goes to an appraiser when the sales point both ways, when they sent an appraisal, or when something they sent has to be checked first, such as a cost to cure. The two lines are typed in Settings and are not in this public code. The market figure is the middle of up to 12 similar sales, or the appraiser's own number once it is typed.
+- **Appeals that promise evidence later.** When the box that says more evidence is coming is checked and nothing is attached, the page says a response can go ahead, and drafts one that cites WAC 458-14-066.
+- **Agents** print as C/O under the owner's name on every address.
+- **Names, addresses, and reasons get capitals and spacing fixed.** The words are not changed.
+- **Assessed values and the property's facts fill in from our records.**
+- **Press any part of the preview** to go to the box it comes from.
+- **Handwriting gets a best guess,** with how sure the page is and a button to confirm it.
+- **A sale written 12345/23456** is read as one sale of both parcels.
+
+**What was learned**
+
+- **The suggested outcome sorts work. It does not decide anything.** On 1,354 homes that sold within 9 months of January 1, the middle price of similar sales missed the real price by 7.0% at the middle, and one in ten missed by more than 22%. About half go to an appraiser because the sales point both ways. Of those still called a response packet, 57% belonged there. Of those still called a stipulation, 48% belonged there and 16% belonged at the other end.
+- The petition's own check boxes sit right under its table of sales, and the page was reading them as three more sales.
+- The county file's finished basement column already leaves out low quality finish (BML), which is how the office wants it. On 1,206 homes with one, 1,199 matched exactly.
+- Most sales the office coded Timber are land with no house on it.
+
+**What was checked.** `tests/check_feedback.py` is new and covers each item above with made up petitions. Real handwritten appeals have not been tried.
+
 ## 0.34 (December 30, 2026), sales the county file had lost
 
 Requested by Danny Hagen, who looked up P59589 and did not see the April 2026 sale of P59626 for $2,250,000.
