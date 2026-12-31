@@ -37,6 +37,9 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     ck("no box is on the screen twice", not dup(), str(dup()))
     ck("no office line is set, so there is no suggestion", not g.query_selector("#pkneed [data-v=adv]"))
 
+    print("\nWhat counts as confirmed")
+    r = E("""() => { const A = __app, out = []; for (const e of A.pk().comps) { const p = A.S.D.parcels.find(q => q.id === e.snap.id), s = p.sales.find(z => z.t === e.snap.sale.t && z.price === e.snap.sale.price); out.push([!!(s && s.ok && (s.pt || s.ct) === 'VALID SALE'), e.ok]); } return out; }""")
+    ck("a sale coded valid is confirmed from the start, and no other is", all(a == b for a, b in r) and any(a for a, b in r), str(r))
     print("\nSwap and add"); g.click('.pksb[data-i="0"]'); g.wait_for_timeout(500); ck("a sale opens in place", len(g.query_selector_all(".pkse.on")) == 1); g.click('.pksb[data-i="1"]'); g.wait_for_timeout(300); ck("one at a time", len(g.query_selector_all(".pkse.on")) == 1)
     k0 = E("() => __app.pk().comps.map(e => e.snap.id)"); out = k0[1]; g.click(".pkse.on [data-p=swap]"); g.wait_for_timeout(600); shot("w3_swap"); t = g.inner_text(".pktb"); ck("the table shows this home, the sale that would leave, and the packet", "This home" in t and "Sale 2" in t and "Sale 1" in t)
     r = E("() => { const A = __app; return [...document.querySelectorAll('.pktb [data-p=swin]')].slice(0, 4).map(b => [b.dataset.id, b.closest('tr').cells[8].innerText]); }"); into = r[0][0]; g.click(f'.pktb [data-p=swin][data-id="{into}"]'); g.wait_for_timeout(800); k1 = E("() => __app.pk().comps.map(e => [e.snap.id, __app.rateOf(e)])")

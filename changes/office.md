@@ -12,6 +12,7 @@ Requested by Danny Hagen, for the two people who answer appeals. It is made for 
 - **A table to swap or add a sale** lines up the next best sales with this home and the sales already in the packet. The rating in the table is the one the packet will print.
 - **Upload an appeal PDF** is now the main button on the opening screen. Beside it are a batch, starting without a PDF, and going back to the packet still in this browser.
 - **The petition's pages** show on the right while someone checks what was read from them. The taxpayer's own sales show our response, with the boxes for what was read behind Correct what was read.
+- **A sale the office already coded as valid counts as confirmed,** from the PACS list or from the county's sales file. When the two differ, PACS decides. Staff confirm only the rest. A sale the sales file codes as anything else says so when its line is opened.
 - **More of the preview can be clicked:** our response to each of the taxpayer's sales and papers now goes to its box.
 
 Nothing was taken away, and no score, pick, rating, or printed word changed. Packets saved before this version open as they did.
