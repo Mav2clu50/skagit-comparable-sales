@@ -100,7 +100,7 @@ Anything missing is left out of the score, and the page says so for the main one
 | When to respond or stipulate | These start empty. Type your office's own in Settings, on each computer that needs them, or share a settings file inside the office. Do not put them in the code, which is public |
 | Deeds that count as market sales | `goodDeed` in `src/io.js`, or Settings, **Which sales count** |
 | Valuation date, scores, limits, and strengths | Change them in Settings on the page, save the settings file, and before you build put it in `src/house.json` for the office page and `src/house-public.json` for the public page |
-| Appeal packets and letters | `PKOFF` (names, addresses, phone numbers), `PKSTD` (the wording), and `PKCY` (the area revalued each year) in `src/packet.js`. Staff can also change the wording on the page, under Details |
+| Appeal packets and letters | `PKOFF` (names, addresses, phone numbers), `PKSTD` (the wording), and `PKCY` (the area revalued each year) in `src/packet.js`. Staff can also change the wording on the page, under Letter wording and office |
 | Reading petitions | `src/petition.js` knows the state's form REV 64 0075 and Skagit's online petition. Your county's own form may need work |
 | Made up sample homes | `src/sample.js`, set in Skagit towns |
 

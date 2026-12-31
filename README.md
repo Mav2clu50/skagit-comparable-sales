@@ -31,19 +31,29 @@ It is a tool to help an appraiser choose and explain sales. It does not set valu
 
 ## Appeal packets, stipulations, and letters
 
-Office view only, in English. There are two ways to start, and neither one closes off the other.
+Office view only, in English, and made for a desktop. There are four ways to start.
 
-- **From a property.** You do not need the appeal. Pick a home and press **Appeal packet**, or press **Appeal packets** at the top and type a parcel number or address. The packet opens on its sales. It can be worked on, saved, and printed as a draft. When the petition comes in, add it on step 1 or drop it on the page. It joins the packet you started and keeps what you did.
-- **From an appeal.** Press **Appeal packets**, then **Add an appeal PDF**, or drop the PDF anywhere on the page.
-- **From a stack of appeals.** Press **Appeal packets**, then **Work through a batch**. Each one gets a suggested outcome and opens as its own packet.
+- **From an appeal.** Press **Upload an appeal PDF** on the opening screen, or drop the PDF anywhere on the page.
+- **From a property.** You do not need the appeal. Pick a home and press **Appeal packet**, or press **Start without a PDF** and type a parcel number or address. It can be worked on, saved, and printed as a draft. When the petition comes in, add it under Taxpayer and dates or drop it on the page. It joins the packet you started and keeps what you did.
+- **From a stack of appeals.** Press **Upload a batch**. Each one gets a suggested outcome and opens as its own packet. See Working a neighborhood below.
+- **From where you left off.** The opening screen offers the packet still in this browser.
 
-1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075 and the county's online petition. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
-2. **Sales.** Start from the tool's picks, with the taxpayer's own sales beside them. A sale confirmed once stays confirmed for every packet. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
-3. **Details.** Every field fills itself in and can be changed, including facts about the subject and each sale.
-4. **Extra sections.** Text, photos, or a table, anywhere in the packet.
-5. **Check and print.** The sales grid prints sideways and holds up to 8 sales. Pages print with the word Draft until every sale is confirmed and every response is finished.
+The packet is one screen. The left side has three parts, and the right side shows the packet as it will print.
 
-The menu at the top switches between the **appeal packet**, the **stipulation**, the **withdrawal of appeal**, and the **first letter** to a taxpayer who files. All four use the same facts, so nothing is typed twice. Office names, phone numbers, the sales study web page, and the standard wording are under Details.
+1. **Needs you** lists only what a person has to do. Press a line and it goes to the box that settles it. When the list is empty, the packet prints without the word Draft. **Worth a look** holds things that do not stop it.
+2. **Sales** is one line for each. A sale coded as valid in PACS or in the county's sales file is already confirmed. Press **Confirm** on any other once the office has checked it. That holds for every packet. Press the line to open a sale: how it compares, swap it, or remove it. The rest is under **Everything else**: wording, an office note, corrected facts, order, and locking. **Swap it** and **Add a sale** turn the right side into a table that lines up the next best sales with this home and the sales already in the packet. Any other sale can be found by address, parcel number, or on the map. The page says why it passed on it and still lets staff use it.
+3. **Already filled in** holds everything else, closed: the taxpayer and dates, values, our response, the comments, the property, extra sections, and the letter wording. Each one opens when it is needed, one at a time.
+
+Click any part of the packet on the right to go to the box its words come from. While someone checks the petition, its own pages show there instead. The page knows the state's form REV 64 0075 and the county's online petition.
+
+The list at the top switches between the **appeal packet**, the **stipulation**, the **withdrawal of appeal**, the **first letter** to a taxpayer who files, and the **oral testimony only** notice. All of them use the same facts, so nothing is typed twice. The sales grid prints sideways and holds up to 8 sales on a page.
+
+**Working a neighborhood.** The batch list is grouped by neighborhood, because hearings are.
+
+- Every packet is made as its appeal is read, so it is ready when someone opens it. The list says what is left on each one, and the ones with the least left come first.
+- **Set hearing details** puts the hearing date, letter date, and who signs into every packet in that neighborhood, or on the whole list. It shows the last day to send them. A packet where someone typed another hearing date keeps it unless they choose to change it. Appeals added later get the same details.
+- When the same taxpayer sale is in several appeals, an answer that fills the blank in the tool's draft goes to the others. An answer to a draft that compares the sale with the home is only offered, because each home is different. Nothing carried prints as final until someone presses **It fits** or changes the words.
+- Each home still gets its own most similar sales. The list never puts one set of sales in every packet.
 
 What to know:
 
@@ -108,13 +118,13 @@ Nothing you type leaves your browser. The page asks other sites for three things
 
 ## Changing the code
 
-The page is one file, `index.html`, built from the parts in `src/`. Appeal packets are in `src/packet.js` and `src/petition.js`. The files in `reader/` load only when staff add a petition; their sources and licenses are in `reader/README.md`.
+The page is one file, `index.html`, built from the parts in `src/`. Appeal packets are in `src/packet.js` (what prints), `src/packet-screen.js` (the screen), and `src/petition.js`. The files in `reader/` load only when staff add a petition; their sources and licenses are in `reader/README.md`.
 
     python3 src/build.py            the office view, index.html
     python3 src/build.py public     the public view, public.html. Build the office view first
     python3 src/social.py           the picture a texted link shows, social.png. Only needed when the seal or its words change
 
-Build both every time. What only the public page does, the wider search and the link for each home, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js` and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
+Build both every time. What only the public page does, the wider search and the link for each home, is in `src/wider.js`. Office only code sits between `/*OFFICE*/` and `/*/OFFICE*/`, or in `packet.js`, `packet-screen.js`, and `petition.js`, and is cut out of the public page. The build stops if any is left. The public page is one file that works from any web address. If it moves, change `PUBLIC` near the top of `src/app.js` so the office link follows.
 
 **The maker** is `make/index.html`, built from `src/make/`. Build it after the public page, and any time the public page changes:
 
@@ -141,7 +151,7 @@ To change the starting settings for everyone, save a settings file from the offi
 | `county.js` | The PACS sale types |
 | `find.js` | Search |
 | `app.js` | The screens, the map, and settings |
-| `packet.js`, `petition.js` | Appeal packets, stipulations, letters, and reading petitions |
+| `packet.js`, `packet-screen.js`, `petition.js` | Appeal packets, stipulations, letters, and reading petitions |
 | `es.js`, `i18n.js` | Spanish |
 | `base.js`, `sample.js` | The map behind the parcels, and made up sample homes |
 | `tpl.html`, `skagit-tool-style.css`, `look.css` | The page and its look |
@@ -173,6 +183,8 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_wider.py       checks the public page's wider search and home links
     python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
     python3 tests/check_petition.py    checks that a made up petition is read correctly
+    python3 tests/check_batch.py       works a made up batch from one neighborhood
+    python3 tests/check_screen.py      works a made up appeal on the packet screen, from upload to final print
     python3 tests/check_start.py       starts packets from a parcel alone, then adds a made up petition
     python3 tests/check_owner_view.py  checks the owner's view, shared links, and the market change section
     node tests/check_units.js          checks how unit counts are read from made up notes

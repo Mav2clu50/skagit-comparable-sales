@@ -11,7 +11,7 @@ src/house-public.json for the public page. Neither one reaches the other page.
 The respond or stipulate lines are taken out of that file on the way in, because anything built here is public.
 
 The two pages are separate files. Office only code sits between /*OFFICE*/ and /*/OFFICE*/ in src, or in group.js, ownerview.js,
-packet.js, petition.js and batch.js, and is cut out of the public page. The build stops if any of it is left.
+packet.js, petition.js, packet-screen.js and batch.js, and is cut out of the public page. The build stops if any of it is left.
 """
 import base64, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
@@ -96,7 +96,7 @@ t = t.replace("/*TABLES*/", (rd("landtables.js") if view == "office" else stub) 
 t = t.replace("/*MAPCOLOR*/", rd("mapcolor.js"))  # the Color by box, with its editor on the office page
 t = t.replace("/*REPORT*/", rd("report.js"))  # the reports
 t = t.replace("/*WIDER*/", rd("wider.js"))  # the wider search, and links, of the public page
-t = t.replace("/*PACKET*/", rd("group.js") + rd("ownerview.js") + public_rule() + rd("packet.js") + rd("petition.js") + rd("batch.js") if view == "office" else "")  # the sales summary and appeal packets go inside app.js
+t = t.replace("/*PACKET*/", rd("group.js") + rd("ownerview.js") + public_rule() + rd("packet.js") + rd("petition.js") + rd("packet-screen.js") + rd("batch.js") if view == "office" else "")  # the sales summary and appeal packets go inside app.js
 OPEN, SHUT = "/*OFFICE*/", "/*/OFFICE*/"
 def cut(t, keep):
     """Keeps or removes everything between the office marks. The marks themselves never reach the page."""
