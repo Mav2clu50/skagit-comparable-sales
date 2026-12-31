@@ -13,6 +13,7 @@ Requested by Danny Hagen, for the two people who answer appeals. It is made for 
 - **Upload an appeal PDF** is now the main button on the opening screen. Beside it are a batch, starting without a PDF, and going back to the packet still in this browser.
 - **The petition's pages** show on the right while someone checks what was read from them. The taxpayer's own sales show our response, with the boxes for what was read behind Correct what was read.
 - **A sale the office already coded as valid counts as confirmed,** from the PACS list or from the county's sales file. When the two differ, PACS decides. Staff confirm only the rest. A sale the sales file codes as anything else says so when its line is opened.
+- **The packet names the kind of sale from the county's own code,** the same as the search page. Before, an estate sale could print as Other deed, and a timber sale as Current use sale.
 - **More of the preview can be clicked:** our response to each of the taxpayer's sales and papers now goes to its box.
 
 **Batches from one neighborhood**
@@ -22,9 +23,9 @@ Requested by Danny Hagen, for the two people who answer appeals. It is made for 
 - **An answer about the same taxpayer sale carries over** to the other appeals that list it, and waits there for someone to check it. It goes on its own only where the tool's draft left a blank about the sale itself. Where the draft compares the sale with the home, the answer is offered instead.
 - Danny Hagen chose these from four ideas. Printing finished packets together was left out.
 
-Nothing was taken away, and no score, pick, rating, or printed word changed. Packets saved before this version open as they did.
+Nothing was taken away, and no score, pick, or rating changed. Packets saved before this version open as they did.
 
-**What was checked.** `tests/check_screen.py` is new. It works a made up appeal from the upload to the final print by pressing the real buttons. `tests/check_batch.py` does the same for a batch from one neighborhood. On 34 properties the printed words match 0.35, apart from the word Draft where a sale is now confirmed from the start, and so do packets saved by 0.35 and opened here. The picks are the same on all 1,227 properties checked. Nobody in the office has worked a real appeal on this screen yet.
+**What was checked.** `tests/check_screen.py` is new. It works a made up appeal from the upload to the final print by pressing the real buttons. `tests/check_batch.py` does the same for a batch from one neighborhood. On 34 properties the printed words match 0.35, apart from the word Draft where a sale is now confirmed from the start and the kind of sale on 3 of them, and so do packets saved by 0.35 and opened here. The picks are the same on all 1,227 properties checked. Nobody in the office has worked a real appeal on this screen yet.
 
 ## 0.35 (December 30, 2026), what the appraisers asked for after the demo
 
