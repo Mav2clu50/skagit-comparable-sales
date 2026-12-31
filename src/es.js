@@ -325,7 +325,10 @@ Total living area.|Área habitable total.
 Bedrooms|Habitaciones
 Bathrooms|Baños
 Garage sq ft|Garaje, pies²
-Porch sq ft|Porche, pies²
+Porch and deck sq ft|Porche y terraza, pies²
+Finished garage, loft, or studio|Garaje, ático o estudio terminado
+Not one story|No es de un piso
+Not one story.|No es de un piso.
 Lot size|Tamaño del terreno
 Waterfront|Frente al agua
 Waterfront.|Frente al agua.
@@ -572,7 +575,7 @@ No second unit|Sin segunda vivienda
 Other living area on the property|Otra área habitable en la propiedad
 The Assessor's estimate of assessed value as of January 1.|La estimación del Evaluador del valor tasado al 1 de enero.
 Finished living space, not counting any basement or garage.|Espacio habitable terminado, sin contar sótano ni garaje.
-All finished living space: above ground plus any finished basement.|Todo el espacio habitable terminado: sobre el suelo más el sótano terminado, si hay.
+All finished living space: above ground, any finished basement, and any finished garage area, loft, or studio.|Todo el espacio habitable terminado: sobre el suelo, sótano terminado y garaje, ático o estudio terminado, si hay.
 This is the size used to compare homes.|Este es el tamaño que se usa para comparar las casas.
 How well the home was built: its design, materials, and workmanship.|Qué tan bien se construyó la casa: su diseño, materiales y mano de obra.
 It is not about how updated or tidy it is.|No se trata de qué tan remodelada o arreglada está.

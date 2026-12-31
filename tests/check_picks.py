@@ -23,20 +23,27 @@ def sk(s):
     if s in('SW','DW','TW'): return('mh',1,0,s)
     if s=='C': return('condo',1,0,s)
     if s in('TH','DX','TX'): return('att',2,0,s)
-    if s in('SE','TL'): return('house',1.5,1,s)
+    if s in('SE','TL'): return('house',2,None,s)   # split entry and tri level count the same as two story. Their lower floor is part of the style
     import re
     u=s.upper().strip()
     if re.match(r'(SW|DW|TW|PM|PARK|MOD)',u): return('mh',1,0,u)
     if re.fullmatch(r'C|C\d|CA|CB|CC|CD',u): return('condo',1,0,u)
     if re.match(r'TH|DX|TX|FX|DUP|TRI$',u): return('att',2,0,u)
-    if u in('SE','S','B','TL','SL'): return('house',1.5,1,u)
+    if u in('SE','S','B','TL','SL'): return('house',2,None,u)
+    if u.startswith('1.5'): return('house',2,1 if 'B' in u else 0,u)   # so does one and a half story
     m=re.match(r'\d(\.5)?',u); return('house',float(m[0]) if m else 1,1 if 'B' in u else 0,u)
 def sty(a,b):
     p,q=sk(a),sk(b)
     if not p or not q: return None
     if p[3]==q[3]: return 1
     if p[0]!=q[0]: return 0
-    return cl(1-.45*abs(p[1]-q[1])-(.35 if p[2]!=q[2] else 0)-(.1 if p[2] and q[2] else 0))
+    base=0 if p[2] is None or q[2] is None else .35 if p[2]!=q[2] else .1 if p[2] and p[1]!=q[1] else 0
+    return cl(1-.45*abs(p[1]-q[1])-base)
+def levels(s):   # 0 for one story, 1 for more than one, None when it is not a house or the code does not say
+    k=sk(s)
+    if not k or k[0]!='house': return None
+    if k[2] is None: return 1
+    return None if not k[3][:1].isdigit() else 0 if k[3][:1]=='1' and k[3][:3]!='1.5' else 1
 G=lambda p,k:p.get(k)
 def vsim(a,b):
     A=bool(a) and a!='None';B=bool(b) and b!='None'
@@ -149,12 +156,14 @@ def ok(s,c,cuo=False,wide_=False):
         if G(s,n) and G(c,n) and abs(s[n]-c[n])>(2 if wide and n=='cd' else 1): return False
     if farmhome(s) and G(s,'lot') and not G(c,'lot'): return False   # a farm needs to know how much land the sale had
     return not(G(s,'lot') and G(c,'lot')) or max(s['lot'],c['lot'])/min(s['lot'],c['lot'])<=4+1e-9
-LX=dict(size=2.6,qual=15,cond=3,age=5,lot=6,site=3.6,far=2,gar=5,bath=2,water=30,view=4,band=5,second=16,units=17)
+LX=dict(size=2.6,one=7,qual=15,cond=3,age=5,lot=6,site=3.6,far=2,gar=5,bath=2,water=30,view=4,band=5,second=16,units=17)
 def lean(s,c):
     t=0;n=0;lg=math.log;GG={k:lg(1+v/100) for k,v in {**LX,**(MV if cy(s)==6 else CL.get(cy(s),{}))}.items()}
     if ud(s,c) and units(s)>0 and units(c)>0: t+=GG['units']*lg(units(c)/units(s))/lg(2) if s['use']=='2 to 4 units' else GG['second']*(units(c)-units(s))
     a=s.get('tsf') or s.get('sf') or 0; b=c.get('tsf') or c.get('sf') or 0
-    if a>0 and b>0: t+=GG['size']*lg(b/a)/lg(1.1)
+    if a>0 and b>0:
+        t+=GG['size']*lg(b/a)/lg(1.1); x,z=levels(G(s,'style')),levels(G(c,'style'))
+        if x is not None and z is not None: t+=GG['one']*(x-z)   # one story is worth more
     if s.get('q') and c.get('q'): t+=GG['qual']*(c['q']-s['q'])
     if s.get('cd') and c.get('cd'): t+=GG['cond']*(c['cd']-s['cd'])
     ys=s.get('eyb') or s.get('yb'); yc=c.get('eyb') or c.get('yb')

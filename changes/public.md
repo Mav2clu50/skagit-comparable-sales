@@ -4,11 +4,13 @@ The public page, `public.html`, has its own version number, change log, and stan
 
 ## 0.32 (December 30, 2026), most similar first
 
-Requested by Danny Hagen after the office's demo. The rules for picking sales are the same as in 0.31. The county data is newer and holds more sales, so many lists changed.
+Requested by Danny Hagen after the office's demo. The county data is newer and holds more sales, and what counts as living area and as the same style changed, so many lists changed.
 
 - **The most similar sale is first,** on the screen and in the report. It used to be the highest price.
 - **The similarity score shows on every sale,** with a legend that says what each score means.
 - **Color means desirability:** green for more desirable, gray for about the same, brown for less. The words and an arrow are always there too.
+- **One and a half story, two story, split entry, and tri level count as the same style.** One story stands apart, and is more desirable at the same size.
+- **Finished garage area is living area.** So is a room above a garage, a cabin, or a studio when it is finished like an apartment. Decks count as porches.
 - **New county data, December 30, 2026.** It includes sales that a later transfer had replaced, 3,314 since 2021 in the whole county, and sales of several parcels are matched by the county's own sale number.
 - The new words are in Spanish as well. A fluent speaker has not checked them.
 

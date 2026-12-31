@@ -38,15 +38,16 @@ function styleKey(s){ // stories, basement, family
   if(/^(SW|DW|TW|PM|PARK|MOD)/.test(s)) return {f:"mh",st:1,b:0,s};
   if(/^(C|C\d|CA|CB|CC|CD)$/.test(s)) return {f:"condo",st:1,b:0,s};
   if(/^(TH|DX|TX|FX|DUP|TRI$)/.test(s)) return {f:"attached",st:2,b:0,s};
-  if(/^(SE|S|B|TL|SL)$/.test(s)) return {f:"house",st:1.5,b:1,s};
-  const m=s.match(/^(\d(?:\.5)?)/);
-  return {f:"house",st:m?+m[1]:1,b:/B/.test(s)?1:0,s};
+  if(/^(SE|S|B|TL|SL|TRI)$/.test(s)) return {f:"house",st:2,b:null,s,m:1};
+  const m=s.match(/^(\d(?:\.5)?)/); if(m&&m[1]==="1.5") return {f:"house",st:2,b:/B/.test(s)?1:0,s,m:1};
+  return {f:"house",st:m?+m[1]:1,b:/B/.test(s)?1:0,s,m:m?+m[1]>1?1:0:null};
 }
+/* one and a half story, two story, split entry, and tri level count as the same. One story stands apart. The lower floor of a split entry or a tri level is part of the style, so it is not a missing or an extra basement */
 function simStyle(a,b,K=DEF.curve){
   const p=styleKey(a),q=styleKey(b); if(!p||!q) return null;
   if(p.s===q.s) return 1;
   if(p.f!==q.f) return 0;
-  return clamp(1-K.storyDrop/100*Math.abs(p.st-q.st)-(p.b!==q.b?K.bsmtDrop/100:0)-(p.b&&q.b?0.1:0));
+  return clamp(1-K.storyDrop/100*Math.abs(p.st-q.st)-(p.b===null||q.b===null?0:p.b!==q.b?K.bsmtDrop/100:p.b&&p.st!==q.st?0.1:0));
 }
 /* a view that is not noted is unknown, not "no view", so two homes with nothing noted leave this item out */
 function simView(a,b,K=DEF.curve){ const k=v=>has(v)&&v!=="None",A=k(a),B=k(b); if(!A&&!B) return a==="None"&&b==="None"?1:null; if(A!==B) return K.viewMiss/100; const t=v=>v.split(",")[0],l=v=>/limited/.test(v); return (t(a)===t(b)?1:K.viewDiff/100)-(l(a)!==l(b)?.25:0); }
@@ -158,7 +159,7 @@ const NEXT=80;
 /* one property made of several parcels. The home comes from the parcel that has it, land and value are added up */
 function combine(ps,sale){
   const m=[...ps].sort((a,b)=>(b.tsf||0)-(a.tsf||0)||(b.av||0)-(a.av||0)||(b.lot||0)-(a.lot||0)||(a.id<b.id?-1:1))[0],o=[m,...ps.filter(p=>p!==m)],sum=k=>{ const v=o.map(p=>p[k]).filter(has); return v.length?v.reduce((a,b)=>a+b,0):null; },homes=o.reduce((n,p)=>n+own(p),0),u={...m,lot:sum("lot"),av:sum("av")};
-  if(o.filter(p=>p.sf>0).length>1) for(const k of ["sf","tsf","bsf","ubs","bd","ba","gar","porch"]) u[k]=sum(k);
+  if(o.filter(p=>p.sf>0).length>1) for(const k of ["sf","tsf","bsf","ubs","xf","bd","ba","gar","porch"]) u[k]=sum(k);
   let tv; const calc=()=>{ if(o.some(p=>!p.poly)) return null; const seen=[o[0]],left=o.slice(1); let go=true; while(go&&left.length){ go=false; for(let i=left.length-1;i>=0;i--) if(seen.some(s=>nextDoor(s,left[i]))){ seen.push(...left.splice(i,1)); go=true; } } return !left.length; };
   u.pk={ids:o.map(p=>p.id),n:o.length,homes,parts:o,get touch(){ if(tv!==undefined) return tv; if(NEAR){ const k=o.map(p=>p.id).sort().join(); if(NEAR.has(k)) return tv=NEAR.get(k); } return LOTSIN?tv=calc():null; }}; if(sale) u.sale=sale; const ob=o.map(p=>p.ob).filter(Boolean).join(";"); if(ob) u.ob=ob; return u; }
 /* finds sales recorded on more than one parcel. Excise number first; without one, same date, price and deed */
@@ -175,7 +176,7 @@ const WHYT={part:"PACS gives a different assessed value for what sold than this 
 function screen(P,Q=DEF.screen){ let n=0; const rec=Date.now()-3*365.25*DAY,seen=new Set(); for(const p of P) for(const s of p.sales){ if(seen.has(s)) continue; seen.add(s); if(s.src!=="deed") continue; const w=s.wk=saleWhy(s,p,Q); s.ok=!w; s.why=!w?"":w==="pacs"?"PACS sale type: "+nice(s.pt):w==="deed"?"Deed type: "+(s.deed?nice(s.deed):"unknown"):WHYT[w]; if(["built","low","high"].includes(w)&&s.t>rec) n++; } return n; }
 /* which way a sale leans against the subject. Strengths are percent of price, fitted on Skagit sales. This only sorts a sale into more, about as, or less desirable. It never changes a price */
 function lean(s,c,L=DEF.lean){ let seen=0; const w=[],ad=(k,v,up,dn)=>{ if(isFinite(v)) seen++; if(isFinite(v)&&Math.abs(v)>1e-9) w.push([k,v,v>0?up:dn]); },ln=(a,b)=>Math.log(b/a),g=p=>Math.log(1+p/100),A=liv(s),B=liv(c);
-  if(A>0&&B>0){ const p=Math.round(Math.abs(B-A)/A*100); ad("size",g(L.size)/Math.log(1.1)*ln(A,B),p+"% larger",p+"% smaller"); }
+  if(A>0&&B>0){ const p=Math.round(Math.abs(B-A)/A*100); ad("size",g(L.size)/Math.log(1.1)*ln(A,B),p+"% larger",p+"% smaller"); { const x=styleKey(s.style),z=styleKey(c.style); if(x&&z&&x.f==="house"&&z.f==="house"&&has(x.m)&&has(z.m)) ad("one",g(L.one||0)*(x.m-z.m),"One story","Not one story"); } }
   if(s.q&&c.q) ad("qual",g(L.qual)*(c.q-s.q),"Higher quality","Lower quality"); if(s.cd&&c.cd) ad("cond",g(L.cond)*(c.cd-s.cd),"Better condition","Worse condition");
   const y=p=>p.eyb||p.yb; if(y(s)&&y(c)){ const d=y(c)-y(s),r=s.yb&&c.yb?c.yb-s.yb:0,o=Math.abs(r)>=3&&r*d>0; ad("age",g(L.age)*d/10,o?Math.abs(r)+" years newer":"Newer effective year",o?Math.abs(r)+" years older":"Older effective year"); }
   if(unitDiff(s,c)){ const a=unitsOf(s),b=unitsOf(c); if(a>0&&b>0) s.use===DUO?ad("units",g(L.units)/Math.log(2)*ln(a,b),"More units","Fewer units"):ad("second",g(L.second)*(b-a),"Has another home on it","No second unit"); }
