@@ -11,7 +11,7 @@ src/house-public.json for the public page. Neither one reaches the other page.
 The respond or stipulate lines are taken out of that file on the way in, because anything built here is public.
 
 The two pages are separate files. Office only code sits between /*OFFICE*/ and /*/OFFICE*/ in src, or in group.js, ownerview.js,
-packet.js and petition.js, and is cut out of the public page. The build stops if any of it is left.
+packet.js, petition.js and batch.js, and is cut out of the public page. The build stops if any of it is left.
 """
 import base64, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here)
@@ -33,11 +33,12 @@ def public_data(d):
     raw = gzip.decompress(base64.b64decode(d)); n = struct.unpack("<I", raw[:4])[0]; J = json.loads(raw[4:4 + n])
     if J["id"] != r["id"]: sys.exit("The office page holds different homes. Run python3 src/build.py first.")
     for k in ("lf", "lh", "bv"): J["c"].pop(k, None)
-    for k in ("sub", "pl"): J["w"].pop(k, None)
+    for k in ("sub", "pl", "ob"): J["w"].pop(k, None)
     for k in ("ls", "vg", "bk", "cy", "vt"): J["c"][k] = r[k]
     W = [None]; at = {None: 0}
     for v in r["view"]:
         if v not in at: at[v] = len(W); W.append(v)
+    J["s"] = [x[:6] if len(x) > 5 and x[5] else x[:5] for x in J["s"]]; J.pop("t", None)  # the office's sale types stay in the office page
     J["w"]["view"] = [[at[v] for v in r["view"]], W]; J["pub"] = 1
     j = json.dumps(J, separators=(",", ":"), ensure_ascii=False).encode()
     return base64.b64encode(gzip.compress(struct.pack("<I", len(j)) + j + raw[4 + n:], 9, mtime=0)).decode(), r["near"]
@@ -95,7 +96,7 @@ t = t.replace("/*TABLES*/", (rd("landtables.js") if view == "office" else stub) 
 t = t.replace("/*MAPCOLOR*/", rd("mapcolor.js"))  # the Color by box, with its editor on the office page
 t = t.replace("/*REPORT*/", rd("report.js"))  # the reports
 t = t.replace("/*WIDER*/", rd("wider.js"))  # the wider search, and links, of the public page
-t = t.replace("/*PACKET*/", rd("group.js") + rd("ownerview.js") + public_rule() + rd("packet.js") + rd("petition.js") if view == "office" else "")  # the sales summary and appeal packets go inside app.js
+t = t.replace("/*PACKET*/", rd("group.js") + rd("ownerview.js") + public_rule() + rd("packet.js") + rd("petition.js") + rd("batch.js") if view == "office" else "")  # the sales summary and appeal packets go inside app.js
 OPEN, SHUT = "/*OFFICE*/", "/*/OFFICE*/"
 def cut(t, keep):
     """Keeps or removes everything between the office marks. The marks themselves never reach the page."""

@@ -35,6 +35,7 @@ Office view only, in English. There are two ways to start, and neither one close
 
 - **From a property.** You do not need the appeal. Pick a home and press **Appeal packet**, or press **Appeal packets** at the top and type a parcel number or address. The packet opens on its sales. It can be worked on, saved, and printed as a draft. When the petition comes in, add it on step 1 or drop it on the page. It joins the packet you started and keeps what you did.
 - **From an appeal.** Press **Appeal packets**, then **Add an appeal PDF**, or drop the PDF anywhere on the page.
+- **From a stack of appeals.** Press **Appeal packets**, then **Work through a batch**. Each one gets a suggested outcome and opens as its own packet.
 
 1. **Petition.** Add the taxpayer's petition as a PDF or photos. The page reads it, finds the home, fills in the packet, and drafts a response to each sale and each piece of evidence. It knows the state's form REV 64 0075 and the county's online petition. Typed and filled in forms read well. Handwriting often does not, so the petition's pages show beside the fields to check them.
 2. **Sales.** Start from the tool's picks, with the taxpayer's own sales beside them. A sale confirmed once stays confirmed for every packet. Swap, add, remove, reorder, and lock them, or add any sale by address, parcel number, or from the map. The page says why it passed on a sale and still lets staff use it. Locked sales stay when filters or settings change.
@@ -47,26 +48,26 @@ The menu at the top switches between the **appeal packet**, the **stipulation**,
 What to know:
 
 - **Nothing is sent anywhere.** The petition is read by files in `reader/`, inside the browser. Names, petition numbers, and notes stay in that browser and in the file staff save. The petition's pages are not put in the saved file.
-- **Respond or stipulate** is a suggestion for the office. It never prints. It waits until the appraiser types an opinion of market value. The middle price of the sales is shown, but it is too rough to decide this. The lines it uses start empty, because this page and its code are public. Type the office's own in Settings, or load a settings file from someone who has them. Never put them in this repository.
+- **Respond or stipulate** is a suggestion for the office. It never prints. It compares our value with the market: the appraiser's own number when there is one, or the middle of up to 12 similar sales. That middle put 51% of 1,351 sold homes in the right one of three groups, so an appraiser has to look at every one. The lines it uses start empty, because this page and its code are public. Type the office's own in Settings, or load a settings file from someone who has them. Never put them in this repository.
 - **The agreed value on a stipulation is never filled in.** Staff enter it.
 - **Lock the sales** only keeps the sales in a packet from being changed by accident. Keep track of appeals where you do now.
 - **A packet never changes a score, a limit, or a pick.** Corrections in a packet stay in that packet.
 - **Ratings come from the direction strengths.** Within 5 percent is comparable, up to 15 percent is slightly superior or inferior, and past that is superior or inferior. Staff can change any of them.
 - **The send by date** counts back 21 business days from the hearing without legal holidays (RCW 84.48.150, RCW 1.16.050). Staff should check it.
 - Words in [brackets] in a drafted response are questions for staff. The packet stays a draft until they are gone.
-- **Scanned appeals work.** Typed forms, the Notice of Value, county printouts, an agent's list of sales, and appraisals read well. Handwriting mostly does not, and is left blank for staff.
+- **Scanned appeals work.** Typed forms, the Notice of Value, county printouts, an agent's list of sales, and appraisals read well. Handwriting gets a best guess, marked with how sure the page is, for staff to confirm.
 - Reading a petition works from the web address, not from a copy of the page opened from a folder.
 
 ## How the top five are picked
 
 1. **Limits.** A sale has to be the same kind of property, close in size, age, quality, condition, and lot size, and match on waterfront. Property with no living area on record is compared only with other property that has none, and a home site can match any other home site.
-2. **Score.** What is left is scored from 0 to 100 on total living area (above ground plus finished basement), distance, neighborhood, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Distance scores 100 next door, 57 at one mile, and 0 at ten. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
+2. **Score.** What is left is scored from 0 to 100 on total living area (above ground, finished basement, and finished garage area, loft, or studio), distance, neighborhood, quality, age, condition, building style, lot size, sale date, home site, and view. The same neighborhood comes first. Distance scores 100 next door, 57 at one mile, and 0 at ten. The home site is compared by the value the county recorded for it, after modifiers, because land table prices are only fair to compare inside one neighborhood. The total assessed value is never part of the score. Sales within 2 points of each other count as even, and the one closest to January 1 goes first.
 3. **Balance.** The five try to include one sale above and one below the property's assessed value, when a real match exists. The rest are the most similar sales, the same on both pages. The office page can also try to include one more desirable and one less desirable home. That is a setting, off since office page 0.32. An appeal packet leaves out the first half of that, because its conclusion says where the value falls among the sales. **Settings, Appeal packets** turns it back on.
 4. **Direction.** More or less desirable comes from strengths fitted on 2,984 Skagit home sales. It only sorts a sale. It never changes a price. The page lists what is better and what is not as good, both, for every sale.
 
 **When a list comes up short.** A home on farm, open space, or timber land is compared with homes on their own land as well. If that finds fewer than five, it also takes sales PACS codes Open Space, and labels each one a current use sale. Waterfront, land, farm homes, and triplexes and larger then look back three years before January 1. Each step is kept only if it finds more, the page says when it was used, and none of it happens when someone has set filters.
 
-A home's own sale is in the list when it sold inside the sales window. Every list runs from the highest price to the lowest, so a sale has the same number on the screen, on the map, and in a report. Appeal packets keep the order staff put them in. Properties with 5 or more units, and commercial and other property that is neither a home nor residential land, get no comparables. The page gives the office's phone number instead. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
+A home's own sale is in the list when it sold inside the sales window. Every list runs from the most similar to the least, so a sale has the same number on the screen, on the map, and in a report. Appeal packets run from the highest price to the lowest, unless staff move a sale by hand. Properties with 5 or more units, and commercial and other property that is neither a home nor residential land, get no comparables. The page gives the office's phone number instead. For 2 to 4 units, the count comes from the building style or description, then the appraiser's note, then separate main areas. If none gives a count, the page says "2 to 4 units". Every number above can be changed in Settings, for the whole county or for one inspection cycle.
 
 La Conner/Conway and Concrete use wider limits. Anacortes, Sedro Woolley, Concrete, and Mount Vernon use their own direction strengths. Anacortes, Sedro Woolley, and Concrete give living area half its usual weight, and Concrete gives quality more. Burlington follows the county standard.
 
@@ -86,17 +87,17 @@ The look is the Skagit Tool Style, which grows out of the county's levy rate she
 
 ## Data
 
-Everything in the page comes from Skagit County's free public downloads: the December 2026 assessor files and the two parcel map files, lot shapes and parcel number points. **Owner names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds each property's full value, the Total Market Value column. The page calls it the assessed value, which it equals on about nine properties in ten. Farm, open space, and timber land is assessed lower by law, so there the page says full value. A home with a frozen value also has a lower assessed value on its notice. The page does not mark which homes those are, because that would show who has an exemption.
+Everything in the page comes from Skagit County's free public downloads: the assessor files and sales file of December 30, 2026 and the two parcel map files, lot shapes and parcel number points. **Owner, seller, and buyer names and exemptions are never read and are not in the file.** The page does show addresses, sale prices, sale dates, and property details, and the file holds each property's full value, the Total Market Value column. The page calls it the assessed value, which it equals on about nine properties in ten. Farm, open space, and timber land is assessed lower by law, so there the page says full value. A home with a frozen value also has a lower assessed value on its notice. The page does not mark which homes those are, because that would show who has an exemption.
 
 Nothing you type leaves your browser. The page asks other sites for three things: a house photo from the county's website when one is shown, map pictures from the county's map server and Esri for the part of the county on the screen, and the whole list of coded sales from the county's map server. The list has no names. It is kept in the browser for a day.
 
 ## Updating the data
 
-1. Download the new assessor files and both map files from the county: Assessor Tax Parcels (lot shapes) and Assessor Parcel Numbers (a spot for each account, which places condos and manufactured homes that have no lot of their own).
+1. Download the new assessor files and both map files from the county. [docs/where-county-data-lives.md](docs/where-county-data-lives.md) has every address. The map files are Assessor Tax Parcels (lot shapes) and Assessor Parcel Numbers (a spot for each account, which places condos and manufactured homes that have no lot of their own).
 2. Open the office page, go to **Settings**, then **County data, backup, or start over**, choose **Load county data**, and pick the files. That updates your own view.
 3. To update it for everyone, pack the same files into the page and build it again. This needs Python 3 and the one time setup at the top of `src/pack_data.py`.
 
-       python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Parcels.zip ParcelNumbers.zip
+       python3 src/pack_data.py --date 2026-12-11 "Assessor Data.zip" Improvements.zip Land.zip Sales.zip Parcels.zip ParcelNumbers.zip
        python3 src/build.py
        python3 src/build.py public
 
@@ -167,6 +168,7 @@ Run these after a change. They need `pip install playwright` and `playwright ins
     python3 tests/check_added.py       checks the sales added from PACS because the county file no longer holds them
     python3 tests/check_land_note.py   checks that the note about land is true
     python3 tests/check_packet.py      checks the numbers and claims in appeal packets
+    python3 tests/check_feedback.py    checks what the appraisers asked for after the demo, with made up petitions
     python3 tests/check_views.py       checks that the public page has nothing from the office in it
     python3 tests/check_wider.py       checks the public page's wider search and home links
     python3 tests/check_report.py      checks what the reports say and that they fit their pages. About 8 minutes
